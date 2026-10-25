@@ -209,6 +209,22 @@
   const chatEl = $('chat');
   const SAMPLE_RATE = 24000;
 
+  // ==================== debug log (frontend tool) ============================
+  // Every undesired event (stale/lost audio ownership, footer parse failure,
+  // barge-in, dropped mic segment, fetch errors, silent turns...) goes to the
+  // console AND into a ring buffer. In devtools run:  copy(dumpDebug())
+  const __dbgBuf = [];
+  window.dumpDebug = () => __dbgBuf.join('\n');
+  function dbg(tag, data) {
+    let s = '';
+    try { s = data === undefined ? '' : ' ' + JSON.stringify(data); }
+    catch (e) { s = ' [unserializable]'; }
+    const line = 't=' + Math.round(performance.now()) + ' [' + tag + ']' + s;
+    try { console.debug(line); } catch (e) {}
+    __dbgBuf.push(line);
+    if (__dbgBuf.length > 600) __dbgBuf.shift();
+  }
+
   fetch('/health').then(r => r.json()).then(h => {
     $('deviceBadge').textContent = 'GPU ' + h.device.toUpperCase() + (h.fp16 ? ' · fp16' : '') +
       (h.warmed ? ' · warmed ✓' : '');
@@ -380,9 +396,14 @@ and end with [HANGUP].` },
   }
   const activeSources = [];
   function ensureCtx() {
-    if (!audioCtx || audioCtx.state === 'closed')
+    if (!audioCtx || audioCtx.state === 'closed') {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+      dbg('ctx-new', { state: audioCtx.state });
+    }
+    if (audioCtx.state === 'suspended') {
+      dbg('ctx-resume', {});   // autoplay policy blocked audio — undesired
+      audioCtx.resume();
+    }
     return audioCtx;
   }
   function playPCM(int16) {
@@ -401,10 +422,12 @@ and end with [HANGUP].` },
     nextStart += buf.duration;
   }
   function armPlayback() {
-    if (playbackArmed || !prebuf.length) return;
+    if (playbackArmed) return;
+    if (!prebuf.length) { dbg('arm-empty', {}); return; }   // stream ended with no audio
     playbackArmed = true; nextStart = 0;
     playStartAt = performance.now();   // the moment samples start playing
     const held = prebuf; prebuf = []; prebufSamples = 0;
+    dbg('audio-armed', { chunks: held.length, queuedMs: Math.round(held.reduce((n, c) => n + c.length, 0) / 24) });
     for (const c of held) playPCM(c);
   }
   function resetPrebuffer() { prebuf = []; prebufSamples = 0; playbackArmed = false; nextStart = 0; }
@@ -413,6 +436,7 @@ and end with [HANGUP].` },
               (prebufSamples > 0 || nextStart > audioCtx.currentTime + 0.35));
   }
   function cleanupAudio() {    // kill every scheduled source — end of call
+    dbg('audio-cleanup', { sources: activeSources.length });
     for (const s of [...activeSources]) { try { s.stop(); } catch (e) {} try { s.disconnect(); } catch (e) {} }
     activeSources.length = 0;
     resetPrebuffer();
@@ -442,20 +466,23 @@ and end with [HANGUP].` },
   // ---- barge-in: caller talks over the agent, the agent yields (Orvera) ----
   let currentAbort = null, bargeArmed = false, bargeFrames = 0;
   function stopAgentAudio() {
+    if (activeSources.length || prebufSamples)
+      dbg('audio-stop', { sources: activeSources.length,
+                          prebufMs: Math.round(prebufSamples / 24) });
     for (const s of [...activeSources]) { try { s.stop(); } catch (e) {} try { s.disconnect(); } catch (e) {} }
     activeSources.length = 0;
     resetPrebuffer();
     nextStart = 0;
   }
   function bargeIn() {
-    // instrumentation first (overlap/echo brief): every cut is logged with
-    // how long the agent had been speaking — self-triggered barge-ins from
-    // speaker echo show up as tiny spokeForMs right after playback starts
+    // every cut is logged with how long the agent had been speaking —
+    // self-triggered barge-ins from speaker echo show up as tiny
+    // spokeForMs right after playback starts
     bargeCount++;
-    console.info('[barge] cutting agent audio',
-                 { n: bargeCount, spokeForMs: playStartAt ? Math.round(performance.now() - playStartAt) : null,
-                   frames: bargeFrames, at: Math.round(performance.now()) });
     turnSeq++;                 // invalidate any in-flight audio producer
+    dbg('barge', { n: bargeCount,
+                   spokeForMs: playStartAt ? Math.round(performance.now() - playStartAt) : null,
+                   frames: bargeFrames, turnSeq });
     stopAgentAudio();
     if (currentAbort) { try { currentAbort.abort(); } catch (e) {} }
     bargeArmed = true; bargeFrames = 0;
@@ -502,7 +529,11 @@ and end with [HANGUP].` },
     }
 
     if (!callOpen || micMuted) { resetSeg(); return; }
-    if (busy && !bargeArmed) { resetSeg(); return; }  // brief abort window still captures
+    if (busy && !bargeArmed) {          // brief abort window still captures
+      if (segLen > 0) dbg('seg-dropped', { reason: 'busy', sec: +(segLen / 16000).toFixed(2) });
+      resetSeg();
+      return;
+    }
 
     const sr = micCtx.sampleRate;
     const step = Math.max(1, Math.round(sr / 16000));
@@ -514,14 +545,17 @@ and end with [HANGUP].` },
     const voiced = rms > Math.max(noiseFloor * 3.2, 0.012);
     if (!inSpeech) {
       if (voiced) { inSpeech = true; quiet = 0; seg = [out]; segLen = out.length;
-                    lastVoicedAt = performance.now(); updateMicUI('🎧 …'); }
+                    lastVoicedAt = performance.now(); updateMicUI('🎧 …');
+                    dbg('speech-start', { rms: +rms.toFixed(4),
+                                          agentSpeaking: agentSpeaking() }); }
       return;
     }
     seg.push(out); segLen += out.length;
     if (voiced) { quiet = 0; lastVoicedAt = performance.now(); } else quiet++;
     if (segLen >= MAX_PCM) { endTurn(); return; }
     if (quiet >= HANG_FRAMES) {
-      if (segLen >= MIN_TURN_PCM) endTurn(); else resetSeg();
+      if (segLen >= MIN_TURN_PCM) endTurn();
+      else { dbg('seg-dropped', { reason: 'too-short', sec: +(segLen / 16000).toFixed(2) }); resetSeg(); }
     }
   }
   function updateMicUI(txt) {
@@ -529,6 +563,7 @@ and end with [HANGUP].` },
   }
   micBtn.addEventListener('click', () => {
     micMuted = !micMuted;
+    dbg('mic-toggle', { muted: micMuted });
     micBtn.textContent = micMuted ? '🎙 Mic: Off' : '🎙 Mic: On';
     micBtn.classList.toggle('off', micMuted);
     if (micMuted) resetSeg();
@@ -537,14 +572,16 @@ and end with [HANGUP].` },
   function endTurn() {
     const total = segLen;
     const parts = seg; resetSeg();
-    if (total < MIN_TURN_PCM) return;
+    if (total < MIN_TURN_PCM) {
+      dbg('seg-dropped', { reason: 'min-turn', sec: +(total / 16000).toFixed(2) });
+      return;
+    }
     turnSpeechEnd = lastVoicedAt || performance.now();  // e2e clock starts HERE
     const pcm = new Int16Array(total);
     let o = 0; for (const p of parts) { pcm.set(p, o); o += p.length; }
-    console.info('[turn] mic segment ready',
-                 { sec: +(total / 16000).toFixed(2),
-                   gapMs: Math.round(performance.now() - turnSpeechEnd),
-                   bargeN: bargeCount });
+    dbg('seg-ready', { sec: +(total / 16000).toFixed(2),
+                       gapMs: Math.round(performance.now() - turnSpeechEnd),
+                       bargeN: bargeCount, turnSeq: turnSeq + 1 });
     const fd = new FormData();
     fd.append('audio', new File([wavFromInt16(pcm)], 'turn.wav', { type: 'audio/wav' }));
     updateMicUI('⏳ समझ रहा हूँ…');
@@ -577,6 +614,7 @@ and end with [HANGUP].` },
     callState.className = 'callstate';
     callState.innerHTML = '<span class="spin"></span>starting the call (bakes the greeting ~5–15 s)…';
     sessionOpen = true; renderLibrary();
+    dbg('call-begin', { profile: p.name || p.id, persona: p.persona });
     try {
       const res = await fetch('/agent/session/start', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -587,6 +625,8 @@ and end with [HANGUP].` },
       sessionId = data.session_id;
       callOpen = true;
       bargeCount = 0; turnSeq++;   // fresh call: no stale producers/counters
+      dbg('call-started', { sid: sessionId, start_ms: data.start_ms,
+                            lang: data.language, turnSeq });
       chatEl.classList.remove('hidden'); $('sendRow').classList.remove('hidden');
       chatEl.innerHTML = '';
       endBtn.classList.remove('hidden');
@@ -598,14 +638,17 @@ and end with [HANGUP].` },
       liveEl.className = 'status ok';
       liveEl.textContent = 'Ready in ' + data.start_ms + ' ms — speak after the greeting.';
       const g = await fetch(`/agent/session/${sessionId}/greeting.pcm`);
+      dbg('greet-fetch', { ok: g.ok, status: g.status });
       if (g.ok) {
         stopAgentAudio(); ensureCtx();   // fresh call owns ALL audio
         await feedPCMResponse(g);
         resetPrebuffer();
       }
       await micStart();
+      dbg('mic-started', {});
       callState.textContent = '🎧 आपकी बारी — bol sakte hain…';
     } catch (e) {
+      dbg('call-error', { err: e.message });
       callState.className = 'callstate err';
       callState.textContent = '✗ ' + e.message;
       sessionOpen = false; callBtn.disabled = false; renderLibrary();
@@ -620,6 +663,7 @@ and end with [HANGUP].` },
     // unguarded, leftover greeting chunks re-armed the prebuffer and
     // played OVER the user's turn (one source of "two voices")
     const myTurn = turnSeq;
+    dbg('greet-feed-begin', { turn: myTurn });
     const reader = res.body.getReader();
     let pending = new Uint8Array(0);
     while (true) {
@@ -633,12 +677,14 @@ and end with [HANGUP].` },
       pending = merged.subarray(usable);   // consume — never re-feed old bytes
       queuePCM(new Int16Array(merged.buffer, 0, usable / 2));
     }
-    if (myTurn === turnSeq) armPlayback();
+    if (myTurn === turnSeq) { dbg('greet-feed-done', { turn: myTurn }); armPlayback(); }
+    else dbg('greet-feed-lost', { turn: myTurn, turnSeq });   // barge/newer turn won
   }
 
   endBtn.addEventListener('click', () => endCall('ended by you'));
   async function endCall(reason) {
     if (!callOpen && !sessionId) return;
+    dbg('call-end', { reason, bargeN: bargeCount, turnSeq });
     callOpen = false;
     micStop();
     cleanupAudio();
@@ -680,7 +726,11 @@ and end with [HANGUP].` },
   }
 
   async function say(payload, fromMic) {
-    if (!sessionId || !callOpen || busy) return;
+    if (!sessionId || !callOpen || busy) {
+      // input silently dropped (e.g. typed while the agent still answers)
+      dbg('say-skipped', { sessionId: !!sessionId, callOpen, busy, mic: fromMic });
+      return;
+    }
     busy = true; $('sendBtn').disabled = true;
     // EXCLUSIVE audio ownership: kill every already-scheduled source from
     // the greeting or the previous reply BEFORE this turn queues a byte —
@@ -689,6 +739,7 @@ and end with [HANGUP].` },
     stopAgentAudio(); ensureCtx();
     bargeArmed = false; bargeFrames = 0;
     const myTurn = ++turnSeq;   // this stream OWNS the audio until it ends
+    dbg('say-begin', { turn: myTurn, mic: fromMic });
     const ctrl = new AbortController(); currentAbort = ctrl;
     const t0 = performance.now();
     let firstAt = null, firstChunkAt = 0, heardShown = false;
@@ -697,6 +748,7 @@ and end with [HANGUP].` },
       const res = await fetch(`/agent/session/${sessionId}/say`, { method: 'POST', body: payload, signal: ctrl.signal });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
+        dbg('say-http-error', { status: res.status, err: err.error || null });
         if (res.status === 429) { liveEl.className = 'status'; liveEl.textContent = err.error || 'wait…'; return; }
         throw new Error(err.error || '/say failed (' + res.status + ')');
       }
@@ -725,6 +777,7 @@ and end with [HANGUP].` },
           if (firstAt === null) {
             firstAt = performance.now() - t0;
             firstChunkAt = performance.now();
+            dbg('say-first-audio', { turn: myTurn, ms: Math.round(firstAt) });
             liveEl.className = 'status ok';
             liveEl.innerHTML = '<span class="bars"><span></span><span></span><span></span><span></span></span>' +
               `reply streaming · first audio ${firstAt.toFixed(0)} ms`;
@@ -734,15 +787,31 @@ and end with [HANGUP].` },
           consumed += usable;
         }
       }
-      if (myTurn !== turnSeq) return;   // stale turn: a newer producer owns
+      if (myTurn !== turnSeq) {   // stale turn: a newer producer owns the audio
+        dbg('say-stale', { turn: myTurn, turnSeq, consumed });
+        return;
+      }
       if (footerStart >= 0) {
-        try { footer = parseFooter(pending.subarray(consumed), footerStart - consumed); } catch (e) {}
+        try { footer = parseFooter(pending.subarray(consumed), footerStart - consumed); }
+        catch (e) { dbg('footer-parse-fail', { err: String(e && e.message || e), bytes: pending.length - consumed }); }
+      } else {
+        dbg('footer-missing', { bytes: pending.length, consumed });   // stream ended markerless
       }
       armPlayback();
+      dbg('say-done', { turn: myTurn, firstMs: firstAt != null ? Math.round(firstAt) : null,
+                        playMs: playStartAt ? Math.round(playStartAt - t0) : null,
+                        source: footer ? footer.source : null,
+                        replyLen: footer && footer.reply ? footer.reply.length : 0,
+                        holdAt: footer && footer.ack_ms != null ? Math.round(footer.ack_ms) : null,
+                        tid: footer ? footer.turn_id : null });
       // playback timing beacon: e2e (speech-end -> audible) and the
       // prebuffer delay are only measurable on the client clock
       if (playStartAt && sessionId) {
         const e2eBase = (fromMic && turnSpeechEnd) ? turnSpeechEnd : t0;
+        dbg('beacon', { e2e_ms: Math.round(playStartAt - e2eBase),
+                        prebuffer_ms: firstChunkAt ? Math.round(playStartAt - firstChunkAt) : null,
+                        req_to_first_ms: firstAt != null ? Math.round(firstAt) : null,
+                        barge_n: bargeCount });
         fetch(`/agent/session/${sessionId}/timing`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -760,16 +829,19 @@ and end with [HANGUP].` },
           bubble('user', footer.transcript, fromMic ? 'mic' : 'typed');
         bubble('agent', footer.reply || '(no reply)',
                `${footer.source || 'brain'} · ${footer.lang}` +
+               (footer.ack_ms != null ? ` · hold@${Math.round(footer.ack_ms)}ms` : '') +
                (footer.tts_first_audio_ms != null ? ` · first-audio ${Math.round(footer.tts_first_audio_ms)} ms` : '') +
                (playStartAt ? ` · playback ${Math.round(playStartAt - t0)} ms` : ''));
-        if (footer.closed) { endCall('agent said goodbye'); return; }
+        if (footer.closed) { dbg('agent-hangup', { turn: myTurn }); endCall('agent said goodbye'); return; }
       }
-      if (firstAt === null) { liveEl.className = 'status'; liveEl.textContent = '(no audio)'; }
+      if (firstAt === null) { dbg('say-no-audio', { turn: myTurn, source: footer ? footer.source : null }); liveEl.className = 'status'; liveEl.textContent = '(no audio)'; }
     } catch (e) {
       if (e.name === 'AbortError') {
         // barge-in: the user cut the agent off — this is normal, not an error
+        dbg('say-aborted', { turn: myTurn, bargeN: bargeCount });
         liveEl.className = 'status'; liveEl.textContent = 'सुन रही हूँ…';
       } else {
+        dbg('say-error', { err: e.message, turn: myTurn });
         liveEl.className = 'status err';
         liveEl.textContent = '✗ ' + e.message;
       }
@@ -784,6 +856,7 @@ and end with [HANGUP].` },
     const t = $('typebox').value.trim();
     if (!t) return;
     $('typebox').value = '';
+    dbg('send', { text: t.slice(0, 60) });
     const fd = new FormData(); fd.append('text', t);
     say(fd, false);
   });

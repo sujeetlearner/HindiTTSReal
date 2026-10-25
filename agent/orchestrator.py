@@ -11,7 +11,6 @@
 # > Brain + clause-streamed TTS. Half-duplex v1: mic muted while speaking.
 
 import os
-import random
 import re
 import sys
 import time
@@ -60,32 +59,17 @@ _TURN_FALLBACK = {
     "en": "Sorry, I couldn't answer that one. What else can I help you with?",
 }
 
-# hold-phrase gating: OFF by default — the caller explicitly asked for no
-# random hold/apology voices ("remove that"). Set AGENT_FILLERS=1 to
-# re-enable (measurement/debug only); the delayed single-ack logic below
-# then applies when the reply is STILL not out FILLER_DELAY_S after t0.
-FILLERS_ON = os.environ.get("AGENT_FILLERS", "0") == "1"
+# default hold phrase (explicit requirement): ONE fixed reassurance line per
+# language — "please be on the line, we are checking" — prewarmed into the
+# phrase cache at session start (BOTH Hindi and English baked, disk-cached
+# after the first ever synthesis), played at most ONCE per turn and only when
+# the reply is STILL not out after FILLER_DELAY_S (default 800ms). Never
+# randomized, never synthesized on the critical path. AGENT_FILLERS=0 off.
+FILLERS_ON = os.environ.get("AGENT_FILLERS", "1") == "1"
 FILLER_DELAY_S = float(os.environ.get("AGENT_FILLER_DELAY_MS", "800")) / 1000.0
-
-# instant acknowledgment played while the Brain streams (perception trick:
-# dead air > 1s reads as "broken"; a half-second filler reads as "thinking")
-# — only replayed when PRE-WARMED, never synthesized on the critical path
-_SENDING_ACKS = {
-    # Real agents vary their hold phrase; one canned line every turn reads
-    # robotic. Short Devanagari (pronunciation-safe) + a couple of English
-    # ones so the caller hears a natural mix. Only replayed when prewarmed.
-    "hi": [
-        "जी, एक मिनट रुकिए, मैं देख रही हूँ।",
-        "ज़रूर, चेक करके बताती हूँ।",
-        "एक पल रुकिए, अभी बताती हूँ।",
-        "एक मिनट सर, मैं चेक कर रही हूँ।",
-    ],
-    "en": [
-        "Sure, give me a moment.",
-        "Let me check that for you.",
-        "One second please.",
-        "Alright, just a moment.",
-    ],
+HOLD_PHRASE = {
+    "hi": "कृपया लाइन पर बने रहिए, हम जाँच कर रहे हैं।",
+    "en": "Please be on the line, we are checking.",
 }
 
 
@@ -114,11 +98,14 @@ class Orchestrator:
         self._last_collect: list = []
         self._last_ack_text: str | None = None
         self._last_brain_first_ms: float | None = None
-        # prewarm greeting + closings into the phrase cache (instant first
-        # turn); hold phrases are NOT prewarmed — fillers are off by default
+        # prewarm greeting + closings + the default hold phrase (both
+        # languages) into the phrase cache (instant first turn); hold audio
+        # must exist before the 800ms threshold can fire — disk-cached, so
+        # the synthesis cost is paid once ever
         if not os.environ.get("XTTS_NO_PREWARM"):
             warm = [(_GREETINGS[language], language),
                     (_CLOSINGS[language], language)]
+            warm += [(t, l) for l, t in HOLD_PHRASE.items()]
             if language != "en":
                 warm.append((_GREETINGS["en"], "en"))
             else:
@@ -142,43 +129,28 @@ class Orchestrator:
     # ---- reply pipeline -------------------------------------------------------
     def _pick_fillers(self, expected_wait_ms: float | None = None,
                       max_count: int = 1) -> list[tuple]:
-        """[(pcm, text), ...] cached hold phrases sized to cover the wait.
+        """[(pcm, text)] — the single cached default hold phrase
+        ('please be on the line, we are checking') in the session language.
 
-        AT MOST ONE short acknowledgment per turn (double-question brief:
-        repeated hold phrases stacked back to back) — picked only when the
-        expected wait is real. The pacing layer (reply_events) further
-        delays it: the ack is emitted only if the reply is still not out
-        after FILLER_DELAY_S, and cut the instant main audio starts."""
+        AT MOST ONE per turn (max_count), only when the expected wait can
+        actually outlive FILLER_DELAY_S, and only when PRE-WARMED — never
+        synthesized here. The pacing layer (reply_events) emits it only if
+        the reply is still not out after FILLER_DELAY_S, and cuts it the
+        instant main audio starts. Returns [] when AGENT_FILLERS=0."""
+        if not FILLERS_ON or max_count < 1:
+            return []
         if expected_wait_ms is None:
             expected_wait_ms = ((self._last_brain_first_ms
                                  if self._last_brain_first_ms is not None
                                  else 3500) + 1000)
-        if expected_wait_ms < 900:      # the wait is real only when >0.9s
-            return []
-        other = "en" if self.language != "en" else "hi"
-        pools = [(self.language, _SENDING_ACKS.get(self.language, []))]
-        if random.random() < 0.25:
-            pools.insert(0, (other, _SENDING_ACKS.get(other, [])))
-        out: list[tuple] = []
-        seen: set = {self._last_ack_text}
-        total_ms = 0.0
-        for lang, texts in pools:
-            for t in texts:
-                if t in seen:
-                    continue
-                pcm = self.voice.lookup(t, lang)
-                if pcm is None:          # only PRE-WARMED phrases — never
-                    continue             # synthesized on the critical path
-                seen.add(t)
-                out.append((pcm, t))
-                total_ms += len(pcm) / 24.0   # 24000 Hz -> samples/ms /1000
-                if total_ms >= expected_wait_ms or len(out) >= max_count:
-                    break
-            if total_ms >= expected_wait_ms or len(out) >= max_count:
-                break
-        if out:
-            self._last_ack_text = out[0][1]
-        return out
+        if expected_wait_ms < FILLER_DELAY_S * 1000 + 100:
+            return []          # the reply is expected before the threshold
+        text = HOLD_PHRASE.get(self.language) or HOLD_PHRASE["en"]
+        pcm = self.voice.lookup(text, self.language)
+        if pcm is None:
+            return []          # only PRE-WARMED phrases — never synthesized
+        self._last_ack_text = text
+        return [(pcm, text)]
 
     # ---- stage 1: LLM text -> complete speakable clauses --------------------
     def _brain_clauses(self, user_text: str, stats: dict, t0: float):
@@ -288,9 +260,10 @@ class Orchestrator:
 
           1. brain thread — LLM tokens -> complete clauses, handed over a
              queue as soon as one exists (never waits for the full reply)
-          2. filler stage — DISABLED by default (FILLERS_ON=0: no random
-             hold phrases, ever); with AGENT_FILLERS=1 it plays at most one
-             delayed cached ack, cut the instant main audio starts
+          2. hold stage — the ONE cached default phrase ('please be on the
+             line, we are checking', hi + en prewarmed) plays when the reply
+             is STILL not out after FILLER_DELAY_S (800ms) — cut the instant
+             main audio starts; AGENT_FILLERS=0 disables it entirely
           3. TTS stage — per-clause XTTS inference_stream; chunks are
              synthesized ahead of playback into the queue
 
@@ -502,23 +475,23 @@ class Orchestrator:
                           + 2200.0
                           + (self._last_brain_first_ms
                              if self._last_brain_first_ms is not None else 3500))
-                # hold phrases are OFF by default — no random "ek minute"
-                # voices unless AGENT_FILLERS=1 explicitly re-enables them
-                fillers = (self._pick_fillers(expected_wait_ms=exp_ms)
-                           if FILLERS_ON else [])
+                # ONE default hold phrase ('please be on the line') in the
+                # session language — emitted only past FILLER_DELAY_S
+                # (800ms) and cut the instant main audio starts
+                fillers = self._pick_fillers(expected_wait_ms=exp_ms)
 
                 def filler_stop() -> bool:
                     return (cancel.is_set() or main_started.is_set()
                             or tts_done.is_set())
 
-                # one SHORT ack, and only if the reply is still not out
-                # after the delay — a fast turn never hears a hold phrase
+                # hold fires only when the reply is STILL not out after the
+                # 800ms threshold — a fast turn never hears it
                 t_delay = time.perf_counter() + FILLER_DELAY_S
                 while fillers and not filler_stop() \
                         and time.perf_counter() < t_delay:
                     time.sleep(0.03)
                 if fillers and not filler_stop():
-                    print(f"[ack] turn={turn_id or '-'} play "
+                    print(f"[hold] turn={turn_id or '-'} play "
                           f"lang={self.language} "
                           f"voice_id={self.voice.voice_id!r} "
                           f"delay={FILLER_DELAY_S * 1000:.0f}ms "

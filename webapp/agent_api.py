@@ -393,14 +393,18 @@ def session_start():
         return jsonify({"error": f"failed to start agent: {e!r}"}), 500
     greeting = _format_greeting(cfg["greeting"], business, name).strip() \
         or _default_greeting(lang, business, name)
-    # Bake ONLY the greeting (instant call answer). Hold phrases are gone
-    # (caller removed the random ack/apology voices) — nothing else to warm.
+    # Bake greeting + the default hold phrase in BOTH languages (hi + en):
+    # the 'please be on the line' audio must exist before the 800ms
+    # threshold can fire — cached on disk after the first ever synthesis,
+    # never synthesized on the critical path of a turn.
     try:
-        print(f"[start] prewarm: greeting={greeting[:24]!r} lang={lang}",
-              flush=True)
-        orch.voice.prewarm([(greeting, lang)])
+        from orchestrator import HOLD_PHRASE
+        pairs = [(greeting, lang)] + [(t, l) for l, t in HOLD_PHRASE.items()]
+        print(f"[start] prewarm: greeting={greeting[:24]!r} lang={lang} "
+              f"+ hold(hi,en)", flush=True)
+        orch.voice.prewarm(pairs)
     except Exception as _e:
-        print(f"[start] greeting prewarm skipped: {_e!r}", flush=True)
+        print(f"[start] prewarm skipped: {_e!r}", flush=True)
     if cfg["brain"] == "ollama":
         _warm_llm_async(cfg.get("model") or None)
     # session name vocabulary: profile-declared names + names learned from

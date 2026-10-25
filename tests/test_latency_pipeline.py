@@ -1,10 +1,10 @@
 # Latency-pipeline tests — no XTTS, no Ollama, no microphone.
 # voice is stubbed BEFORE importing orchestrator (the real webapp/voice.py
-# imports the XTTS engine at module level). Covers: filler planning (fillers
-# OFF by default — no random hold voices), the paced filler -> main PCM
-# handoff when AGENT_FILLERS=1, pre= (in-stream STT) with SILENCE on an
-# unusable transcript, clause splitting, and the streaming decision
-# assembly (mocked Ollama SSE).
+# imports the XTTS engine at module level). Covers: the single default hold
+# phrase ('please be on the line', both languages cached, ON by default,
+# played once past the 800ms threshold), the paced hold -> main PCM handoff,
+# pre= (in-stream STT) with SILENCE on an unusable transcript, clause
+# splitting, and the streaming decision assembly (mocked Ollama SSE).
 import json
 import os
 import sys
@@ -99,10 +99,11 @@ def make_orch(brain=None, language="hi", prewarm_acks=True, ack_sec=1.0):
     o.brain = brain or ScriptedBrain(["नमस्ते जी। ", "मैं रिया हूँ।"], delay=0.3)
     pre = {}
     if prewarm_acks:
-        for lang in ("hi", "en"):
-            for t in O._SENDING_ACKS.get(lang, []):
-                pre[(t, lang)] = np.full(int(24000 * ack_sec), FILLER_VAL,
-                                         np.int16)
+        # both language variants of the default hold phrase, as the real
+        # session start prewarms them
+        for lang, t in O.HOLD_PHRASE.items():
+            pre[(t, lang)] = np.full(int(24000 * ack_sec), FILLER_VAL,
+                                     np.int16)
     o.voice = FakeVoice(pre)
     o.semcache = FakeSem()
     o._last_brain_first_ms = None
@@ -128,41 +129,41 @@ def pcm_values(events):
     return [int(p[0]) for k, p in events if k == "pcm"]
 
 
-# ---- _pick_fillers ---------------------------------------------------------
+# ---- _pick_fillers (single default hold phrase) -----------------------------
 
-def test_pick_fillers_plans_enough_audio_and_caps():
+def test_pick_fillers_returns_single_default_hold_phrase():
     o = make_orch()
-    plan = o._pick_fillers(expected_wait_ms=2000)     # 1s phrases, capped at 1
-    assert len(plan) == 1                             # ONE ack per turn (brief)
-    for pcm, text in plan:
-        assert pcm is not None and text
-        assert pcm[0] == FILLER_VAL                   # prewarmed only
-    assert o._pick_fillers(expected_wait_ms=500) == []  # tiny wait -> no ack
+    plan = o._pick_fillers(expected_wait_ms=2000)     # wait well past 800ms
+    assert len(plan) == 1                             # exactly ONE phrase
+    pcm, text = plan[0]
+    assert text == O.HOLD_PHRASE["hi"]                # the fixed default line
+    assert pcm is not None and pcm[0] == FILLER_VAL   # prewarmed only
+    # same fixed phrase every turn (no randomness, no repetition suppression)
+    assert o._pick_fillers(expected_wait_ms=2000)[0][1] == text
+    assert o._pick_fillers(expected_wait_ms=500) == []   # reply expected <800ms
+    # an English session gets the English phrase
+    en = make_orch(language="en")
+    assert en._pick_fillers(expected_wait_ms=2000)[0][1] == O.HOLD_PHRASE["en"]
 
 
 def test_pick_fillers_empty_when_wait_is_tiny_or_cold():
     o = make_orch()
     assert o._pick_fillers(expected_wait_ms=800) == []
     cold = make_orch(prewarm_acks=False)
-    assert cold._pick_fillers(expected_wait_ms=5000) == []
+    assert cold._pick_fillers(expected_wait_ms=5000) == []   # not cached
 
 
-def test_pick_fillers_never_repeats_last_phrase():
+def test_pick_fillers_disabled_when_env_off(monkeypatch):
+    monkeypatch.setattr(O, "FILLERS_ON", False)
     o = make_orch()
-    p1 = o._pick_fillers(expected_wait_ms=1000)
-    assert p1
-    o._last_ack_text = p1[0][1]
-    p2 = o._pick_fillers(expected_wait_ms=1000)
-    if len(O._SENDING_ACKS["hi"]) >= 2:
-        assert p2[0][1] != p1[0][1]
+    assert o._pick_fillers(expected_wait_ms=5000) == []
 
 
 # ---- reply_events: filler -> main ordering ---------------------------------
 
-def test_filler_plays_during_slow_brain_then_main_audio_follows(monkeypatch):
-    # AGENT_FILLERS=1 (opt-in) + brain slower than FILLER_DELAY (0.8s)
-    # -> exactly one delayed ack plays, then main audio follows
-    monkeypatch.setattr(O, "FILLERS_ON", True)
+def test_filler_plays_during_slow_brain_then_main_audio_follows():
+    # reply not out past the 800ms threshold -> the default hold phrase
+    # plays once, then main audio follows (hold never trails main)
     o = make_orch(brain=ScriptedBrain(["पहला वाक्य। ", "दूसरा वाक्य।"],
                                       delay=1.2))
     ev = drain(o, "kya tum hotel ho")
@@ -334,24 +335,11 @@ def test_generate_decision_records_timings(monkeypatch):
     assert b.last_timings["decision_ms"] >= b.last_timings["llm_ttft_ms"]
 
 
-# ---- delayed ack gate + turn ids (double-question brief) -------------------
+# ---- delayed default hold phrase + turn ids ---------------------------------
 
-def test_slow_turn_gets_no_hold_phrase_by_default():
-    # the caller removed the random hold voices: fillers are OFF by default
-    # — even a 2s brain wait must produce ZERO ack audio
-    o = make_orch(brain=ScriptedBrain(["जी बताइए। ", "जवाब तैयार है।"],
-                                      delay=2.0))
-    ev = drain(o, "kya tum hotel ho")
-    st = stats_of(ev)
-    assert st["filler_n"] == 0
-    assert st.get("ack_ms") is None
-    assert FILLER_VAL not in pcm_values(ev)
-    assert "जी बताइए" in st["reply"]                   # the reply itself is fine
-
-
-def test_slow_turn_gets_at_most_one_ack_phrase(monkeypatch):
-    # AGENT_FILLERS=1 re-enables the (single, delayed) ack for measurement
-    monkeypatch.setattr(O, "FILLERS_ON", True)
+def test_slow_turn_gets_one_default_hold_phrase():
+    # reply STILL not out after the 800ms threshold (2s brain) -> exactly
+    # ONE 'please be on the line' phrase, contiguous, then the reply
     o = make_orch(brain=ScriptedBrain(["जी बताइए। ", "जवाब तैयार है।"],
                                       delay=2.0))
     ev = drain(o, "kya tum hotel ho")
@@ -359,9 +347,24 @@ def test_slow_turn_gets_at_most_one_ack_phrase(monkeypatch):
     vals = pcm_values(ev)
     runs = sum(1 for i, v in enumerate(vals)
                if v == FILLER_VAL and (i == 0 or vals[i - 1] != FILLER_VAL))
-    assert st["filler_n"] == 1                        # one ack, ever
+    assert st["filler_n"] == 1                        # one hold, ever
     assert runs == 1                                  # one contiguous run
     assert st["ack_ms"] is not None
+    assert st["ack_ms"] >= 800 - 1                    # fired at the threshold
+    assert o._last_ack_text == O.HOLD_PHRASE["hi"]    # the fixed line
+    assert "जी बताइए" in st["reply"]                   # the reply itself is fine
+
+
+def test_fillers_can_be_disabled_for_a_turn(monkeypatch):
+    # AGENT_FILLERS=0 -> no hold phrase even on a 2s wait
+    monkeypatch.setattr(O, "FILLERS_ON", False)
+    o = make_orch(brain=ScriptedBrain(["जी बताइए। ", "जवाब तैयार है।"],
+                                      delay=2.0))
+    ev = drain(o, "kya tum hotel ho")
+    st = stats_of(ev)
+    assert st["filler_n"] == 0
+    assert st.get("ack_ms") is None
+    assert FILLER_VAL not in pcm_values(ev)
 
 
 def test_fast_turn_gets_no_hold_phrase():
