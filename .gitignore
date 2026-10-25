@@ -19,3 +19,6 @@ out_*.wav
 
 # OS
 .DS_Store
+
+# Runtime conversation cache (regenerated per process)
+agent/semantic_cache_store.jsonl

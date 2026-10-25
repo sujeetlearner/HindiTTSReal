@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Agents — build any phone agent from the browser</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#1a2129; --panel2:#212b36; --text:#e7ecf1;
+    --muted:#8b98a5; --accent:#3fb27f; --accent2:#4a9eff; --border:#2c3743;
+    --err:#ff6b6b; --warn:#e0b34d;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:32px 20px 64px}
+  header{display:flex; align-items:center; gap:12px; margin-bottom:8px}
+  .logo{font-size:26px}
+  h1{font-size:22px; margin:0}
+  h2{font-size:15px; margin:0 0 12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+  .sub{color:var(--muted); font-size:13px; margin:0 0 24px}
+  a.hlink{color:var(--accent2); font-size:13px; text-decoration:none; margin-left:auto}
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px}
+  label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px; font-weight:600}
+  textarea, input[type=text]{
+    width:100%; resize:vertical; background:var(--panel2);
+    color:var(--text); border:1px solid var(--border); border-radius:10px;
+    padding:11px; font-size:14px; font-family:inherit;
+  }
+  textarea:focus, select:focus, input:focus{outline:2px solid var(--accent2); border-color:transparent}
+  .row{display:flex; gap:14px; flex-wrap:wrap}
+  .field{flex:1; min-width:180px}
+  select{
+    width:100%; background:var(--panel2); color:var(--text);
+    border:1px solid var(--border); border-radius:10px; padding:10px; font-size:14px;
+  }
+  .status{margin-top:12px; font-size:14px; color:var(--muted); min-height:20px}
+  .status.err{color:var(--err)} .status.ok{color:var(--accent)}
+  .status.wait{color:var(--accent); animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+  .spin{display:inline-block; width:14px; height:14px; border:2px solid var(--muted);
+    border-top-color:transparent; border-radius:50%; animation:sp 1s linear infinite; vertical-align:-2px; margin-right:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hidden{display:none}
+  .note{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.4}
+  .note code{color:var(--warn)}
+  .pill{display:inline-block; font-size:11px; background:var(--panel2); color:var(--muted);
+    border:1px solid var(--border); border-radius:999px; padding:2px 9px}
+
+  .agents{display:flex; flex-direction:column; gap:10px}
+  .agent-row{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:12px 14px;
+  }
+  .agent-row .nm{font-weight:700; font-size:15px}
+  .agent-row .badges{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px}
+  .agent-row .spacer{flex:1}
+  button{font-family:inherit}
+  button.big{padding:12px 22px; font-size:15px; font-weight:700; border:none; border-radius:12px; cursor:pointer}
+  button.call{background:var(--accent); color:#04150e}
+  button.end{background:var(--err); color:#fff}
+  button.edit{background:var(--accent2); color:#04122a}
+  button.ghost{background:transparent; color:var(--muted); border:1px solid var(--border);
+    border-radius:10px; padding:6px 12px; font-size:12px; cursor:pointer}
+  button.ghost:hover{color:var(--text); border-color:var(--accent2)}
+  button:disabled{opacity:.45; cursor:not-allowed}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .chip{background:var(--panel2); border:1px solid var(--border); color:var(--muted);
+    border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer}
+  .chip:hover{color:var(--text); border-color:var(--accent2)}
+  .editor-actions{display:flex; gap:10px; margin-top:16px}
+
+  .callbar{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:6px}
+  button.talk{
+    background:var(--accent2); color:#04122a; padding:12px 20px; font-size:15px;
+    font-weight:700; border:none; border-radius:12px; cursor:pointer;
+  }
+  button.talk.off{background:var(--panel2); color:var(--muted); border:1px solid var(--border)}
+  .callstate{font-size:14px; color:var(--muted); min-height:22px}
+  .callstate.live{color:var(--accent)}
+  .callstate.err{color:var(--err)}
+  .chat{margin-top:14px; display:flex; flex-direction:column; gap:10px; max-height:44vh; overflow-y:auto}
+  .bubble{max-width:78%; padding:10px 14px; border-radius:14px; font-size:15px; line-height:1.45}
+  .bubble.agent{align-self:flex-start; background:var(--panel2); border:1px solid var(--border)}
+  .bubble.user{align-self:flex-end; background:#17324d; border:1px solid #24486b}
+  .meta{font-size:11px; color:var(--muted); margin-top:4px}
+  .endline{align-self:center; color:var(--err); font-size:12px; border:1px dashed var(--err);
+    border-radius:999px; padding:3px 12px}
+  .sendrow{display:flex; gap:10px; margin-top:14px}
+  .sendrow input{flex:1}
+  .bars{display:inline-flex; gap:3px; align-items:flex-end; height:14px; margin-right:6px}
+  .bars span{width:3px; background:var(--accent); border-radius:2px; animation:bar .9s ease-in-out infinite}
+  .bars span:nth-child(2){animation-delay:.15s}
+  .bars span:nth-child(3){animation-delay:.3s}
+  .bars span:nth-child(4){animation-delay:.45s}
+  @keyframes bar{0%,100%{height:3px}50%{height:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo">☎️</span>
+    <h1>Voice Agents</h1>
+    <a class="hlink" href="/">plain TTS demo →</a>
+  </header>
+  <p class="sub">Create any kind of phone agent from the browser — hotel desk, restaurant, clinic,
+    collection calls, interviews — then call it and talk. Local LLM + local GPU TTS; nothing leaves your machine.
+    <span class="pill" id="deviceBadge">checking GPU…</span></p>
+
+  <!-- ============ LIBRARY ==================================================== -->
+  <div class="card">
+    <h2>Agent library</h2>
+    <div class="agents" id="agents"><span class="spin"></span> loading…</div>
+    <div class="note" style="margin-top:14px">
+      <button class="big call" id="newBtn">＋ Create new agent</button>
+      &nbsp; Pick a template — everything is editable; any kind of agent is possible.
+    </div>
+  </div>
+
+  <!-- ============ EDITOR ===================================================== -->
+  <div class="card hidden" id="editorCard">
+    <h2 id="editorTitle">New agent</h2>
+    <div class="chips" id="presetChips"></div>
+    <div class="row">
+      <div class="field">
+        <label>Agent type / label</label>
+        <input type="text" id="fName" placeholder="Hotel front desk">
+      </div>
+      <div class="field">
+        <label>Agent name (speaks as)</label>
+        <input type="text" id="fPersona" placeholder="Riya">
+      </div>
+      <div class="field">
+        <label>Business / organization (optional)</label>
+        <input type="text" id="fBusiness" placeholder="Royal Heritage Hotel">
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <div class="field">
+        <label>Default language</label>
+        <select id="fLanguage">
+          <option value="hi">Hindi (hi)</option>
+          <option value="en">English (en)</option>
+          {% for lang in languages %}
+          {% if lang not in ('hi','en') %}
+          <option value="{{ lang }}">{{ lang }}</option>
+          {% endif %}
+          {% endfor %}
+        </select>
+        <p class="note">The agent re-detects the caller's language every turn and follows it.</p>
+      </div>
+      <div class="field">
+        <label>Voice</label>
+        <select id="fSpeaker">
+          {% for s in speakers %}
+          <option value="{{ s }}" {% if s == 'Claribel Dervla' %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Brain</label>
+        <select id="fBrain">
+          <option value="ollama">Local LLM (Ollama)</option>
+          <option value="canned">Canned playbook (no LLM)</option>
+        </select>
+      </div>
+      <div class="field" id="modelField">
+        <label>LLM model</label>
+        <input type="text" id="fModel" value="qwen2.5:7b-instruct">
+      </div>
+    </div>
+    <label style="margin-top:14px">Greeting <span style="color:var(--muted)">(empty = default; use <code>{agent}</code> and <code>{business}</code>)</span></label>
+    <textarea id="fGreeting" style="min-height:64px" placeholder="नमस्ते! {business} में आपका स्वागत है। मैं {agent} बोल रही हूँ…"></textarea>
+    <label style="margin-top:14px">What this agent does — the policy it must follow</label>
+    <textarea id="fInstructions" style="min-height:150px" placeholder="You are taking bookings for… Room options… Refund policy… Ask these details… End with [HANGUP] when done."></textarea>
+    <p class="note">The agent speaks 1–2 short spoken sentences per reply automatically; your rules always win.
+      Write <code>[HANGUP]</code> rules (e.g. “end with [HANGUP] after confirming the order”).</p>
+    <div class="editor-actions">
+      <button class="big call" id="saveBtn">💾 Save agent</button>
+      <button class="big ghost" id="cancelBtn">Cancel</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <!-- ============ LIVE CALL ================================================== -->
+  <div class="card" id="callCard">
+    <h2>Live call</h2>
+    <div class="callbar">
+      <button class="big edit hidden" id="callBtn">📞 Start call</button>
+      <button class="big end hidden" id="endBtn">■ End call</button>
+      <button class="big talk hidden" id="micBtn">🎙 Mic: On</button>
+      <span class="callstate" id="callState">pick an agent above and press “Call”</span>
+    </div>
+    <div class="status" id="callStatus"></div>
+    <div class="chat hidden" id="chat"></div>
+    <div class="sendrow hidden" id="sendRow">
+      <input type="text" id="typebox" placeholder='…or type what the "caller" says (नमस्ते मैं बुकिंग करना चाहता हूँ)'>
+      <button class="ghost" id="sendBtn">Send</button>
+    </div>
+    <p class="note">The mic listens continuously for your pauses (like a real call), waits while the agent
+      speaks (so it never hears its own voice), and sends your sentence the moment you stop talking.</p>
+  </div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const statusEl = $('status'), liveEl = $('callStatus'), callState = $('callState');
+  const chatEl = $('chat');
+  const SAMPLE_RATE = 24000;
+
+  fetch('/health').then(r => r.json()).then(h => {
+    $('deviceBadge').textContent = 'GPU ' + h.device.toUpperCase() + (h.fp16 ? ' · fp16' : '') +
+      (h.warmed ? ' · warmed ✓' : '');
+  }).catch(() => { $('deviceBadge').textContent = 'GPU ?'; });
+
+  // ==================== templates (presets) ==================================
+  const PRESETS = [
+    { label: '🏨 Hotel receptionist', persona: 'Riya', business: 'Royal Heritage Hotel', language: 'hi',
+      greeting: 'नमस्ते! {business} में आपका स्वागत है। मैं {agent} बोल रही हूँ। मैं आपकी क्या मदद कर सकती हूँ?',
+      instructions: `You are the front-desk agent taking a phone booking.
+Room menu: Deluxe garden view Rs.2500/night, Family suite Rs.4000/night, Executive suite Rs.6000/night.
+Check-in 12:00, check-out 11:00. Free cancellation till 24h before check-in.
+Booking flow: ask (1) room type (2) how many nights (3) guest name, then confirm the total and
+say the booking is confirmed. If asked about something you cannot do, politely redirect.
+When the user is done or says goodbye, thank them and end with [HANGUP].` },
+    { label: '🍽 Restaurant booking', persona: 'Aarav', business: 'Spice Garden Restaurant', language: 'hi',
+      greeting: 'नमस्ते! {business} में आपका स्वागत है। मैं {agent} बोल रहा हूँ। आपको टेबल बुक करनी है क्या?',
+      instructions: `You take table reservations over the phone. Tables for 2, 4 or 8 people; open 12:00-15:00
+and 19:00-23:00. Ask (1) how many guests (2) which date and time (3) a name for the reservation, then
+confirm clearly. If the slot is full, offer the nearest alternative. When the caller is done, thank
+them and end with [HANGUP].` },
+    { label: '🩺 Clinic appointment', persona: 'Dr. Meera', business: 'Sunrise Family Clinic', language: 'hi',
+      greeting: 'नमस्ते! {business} में आपका स्वागत है। मैं {agent} बोल रही हूँ। आपको डॉक्टर का अपॉइंटमेंट चाहिए क्या?',
+      instructions: `You schedule patient appointments. Consultation Rs.500, open 9:00-13:00 and 17:00-20:00,
+Mon-Sat. Ask (1) patient name and age (2) the problem in one line (3) preferred day/time, then confirm.
+You never give medical advice — say to discuss it with the doctor at the visit. When fixed, thank the
+caller and end with [HANGUP].` },
+    { label: '🚕 Cab booking', persona: 'Vinay', business: 'Metro Cabs', language: 'hi',
+      greeting: 'नमस्ते! {business} की ओर से {agent} बोल रहा हूँ। कैब किस जगह से चाहिए?',
+      instructions: `You book local rides. Fare: Rs.12 per km plus Rs.60 base. Cars: sedan (4 seats) and
+SUV (6 seats). Ask (1) pickup (2) destination (3) time, then confirm with an estimated fare. When the
+booking is done, thank them and end with [HANGUP].` },
+    { label: '🎧 Customer support', persona: 'Neha', business: 'BrightWash Appliances', language: 'en',
+      greeting: 'Hello! This is {agent} from {business} support. How can I help you today?',
+      instructions: `You are a polite support agent for washing machines and dishwashers. Offer: (1) warranty
+status by asking the model number and purchase month, (2) service visit booking, (3) simple tips like
+restarting the machine. Never promise refunds yourself. Confirm what was decided, thank the caller and
+end with [HANGUP].` },
+    { label: '🗣 Interview screener', persona: 'Ananya', business: 'NXT Labs', language: 'en',
+      greeting: 'Hello! This is {agent} from {business}. Am I speaking with the candidate? Great — let us begin!',
+      instructions: `You conduct a 5-question phone screening, one question at a time: (1) name and years of
+experience, (2) why they left their last job, (3) a time they handled an angry customer, (4) expected
+salary, (5) joining date. Never hire or reject on the call; say the team will call back within two days.
+After question 5, thank them and end with [HANGUP].` },
+    { label: '🧾 Payment reminder', persona: 'Vikram', business: 'Sunlight Finance', language: 'hi',
+      greeting: 'नमस्ते! {business} की ओर से {agent}. क्या मैं आपसे दो मिनट बात कर सकता हूँ?',
+      instructions: `You make polite payment reminder calls. Ask if the caller can pay this week; offer the
+payment link over SMS. If they promise a date, note it and say you will call after. Never argue or
+threaten — stay courteous. When done, thank them and end with [HANGUP].` },
+    { label: '🎁 Loyalty callback', persona: 'Kirti', business: 'Aura Salon', language: 'hi',
+      greeting: 'नमस्ते! {business} से {agent} बोल रही हूँ। आपके बर्थडे की 20% छूट अगले हफ्ते तक चलेगी!',
+      instructions: `You call salon members about their birthday discount (20%, this week). Ask which weekday
+suits a visit and book a slot (10:00-19:30, closed Monday). Keep the call short. When done, thank them
+and end with [HANGUP].` },
+  ];
+
+  // ==================== library UI ============================================
+  let profiles = [], editingId = null, sessionOpen = false;
+
+  async function loadProfiles() {
+    try {
+      const r = await fetch('/agent/profiles');
+      profiles = (await r.json()).profiles || [];
+      renderLibrary();
+    } catch (e) {
+      $('agents').innerHTML = '<div class="note">could not load agents: ' + e.message + '</div>';
+    }
+  }
+  function mkBtn(label, cls) { const b = document.createElement('button'); b.className = cls; b.textContent = label; return b; }
+  function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+
+  function renderLibrary() {
+    const box = $('agents');
+    if (!profiles.length) { box.innerHTML = '<div class="note">No agents yet — create one from a template ↓</div>'; return; }
+    box.innerHTML = '';
+    for (const p of profiles) {
+      const row = document.createElement('div'); row.className = 'agent-row';
+      const main = document.createElement('div');
+      main.innerHTML = `<div class="nm">${esc(p.name || p.id)}</div>` +
+        `<div class="badges">` +
+        `<span class="pill">${esc(p.persona || 'agent')}${p.business ? ' · ' + esc(p.business) : ''}</span>` +
+        `<span class="pill">${(p.language || 'hi').toUpperCase()}</span>` +
+        `<span class="pill">${esc(p.speaker || '')}</span>` +
+        `<span class="pill">${p.brain === 'canned' ? 'canned' : 'LLM · ' + esc(p.model || '')}</span></div>`;
+      row.appendChild(main);
+      const sp = document.createElement('div'); sp.className = 'spacer'; row.appendChild(sp);
+      const bCall = mkBtn('📞 Call', 'big call'), bEdit = mkBtn('✎ Edit', 'big edit'),
+            bDel = mkBtn('🗑', 'ghost');
+      bCall.disabled = sessionOpen;
+      bCall.onclick = () => startCall(p);
+      bEdit.onclick = () => openEditor(p);
+      bDel.onclick = async () => {
+        if (!confirm('Delete agent "' + (p.name || p.id) + '"?')) return;
+        await fetch('/agent/profiles/' + p.id, { method: 'DELETE' });
+        loadProfiles();
+      };
+      row.appendChild(bCall); row.appendChild(bEdit); row.appendChild(bDel);
+      box.appendChild(row);
+    }
+  }
+
+  // ==================== editor ================================================
+  $('newBtn').addEventListener('click', () => openEditor(null));
+  $('cancelBtn').addEventListener('click', () => { $('editorCard').classList.add('hidden'); statusEl.textContent = ''; });
+  function chips() {
+    const box = $('presetChips'); box.innerHTML = '';
+    for (const p of PRESETS) {
+      const c = document.createElement('div'); c.className = 'chip'; c.textContent = p.label;
+      c.onclick = () => fillEditor(p);
+      box.appendChild(c);
+    }
+  }
+  chips();
+  function fillEditor(src) {
+    $('fName').value = (src && src.label ? src.label.replace(/^\S+\s/, '') : '') || '';
+    $('fPersona').value = src?.persona || '';
+    $('fBusiness').value = src?.business || '';
+    $('fLanguage').value = src?.language || 'hi';
+    $('fGreeting').value = src?.greeting || '';
+    $('fInstructions').value = src?.instructions || '';
+    $('fBrain').value = 'ollama'; $('fModel').value = 'qwen2.5:7b-instruct';
+  }
+  function openEditor(p) {
+    editingId = p ? p.id : null;
+    $('editorTitle').textContent = p ? ('Edit agent — ' + p.name) : 'New agent';
+    fillEditor(p || PRESETS[0]);
+    $('editorCard').classList.remove('hidden');
+    $('editorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('fBrain').addEventListener('change', () => {
+    $('modelField').style.opacity = $('fBrain').value === 'ollama' ? 1 : .4;
+  });
+  $('saveBtn').addEventListener('click', async () => {
+    const body = {
+      id: editingId || undefined,
+      name: $('fName').value.trim(), persona: $('fPersona').value.trim(),
+      business: $('fBusiness').value.trim(), language: $('fLanguage').value,
+      speaker: $('fSpeaker').value, brain: $('fBrain').value,
+      model: $('fBrain').value === 'ollama' ? $('fModel').value.trim() : '',
+      greeting: $('fGreeting').value.trim(), instructions: $('fInstructions').value.trim()
+    };
+    if (!body.name) { statusEl.className = 'status err'; statusEl.textContent = 'Name the agent first.'; return; }
+    statusEl.className = 'status'; statusEl.innerHTML = '<span class="spin"></span>saving…';
+    try {
+      const r = await fetch('/agent/profiles', { method: 'POST',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'save failed');
+      statusEl.className = 'status ok'; statusEl.textContent = '✓ Saved — "Call" it from the library.';
+      $('editorCard').classList.add('hidden');
+      loadProfiles();
+    } catch (e) { statusEl.className = 'status err'; statusEl.textContent = '✗ ' + e.message; }
+  });
+
+  // ==================== audio out (gapless WebAudio) ===========================
+  let audioCtx = null, nextStart = 0;
+  let prebuf = [], prebufSamples = 0, playbackArmed = false;
+  let playStartAt = 0;        // absolute perf-now when audio actually started
+  let PREBUFFER_SEC = 1.1;   // cover per-clause ~0.9s TTS start latency
+  let lastQueueAt = 0;       // burst detection: the cached ack floods in fast
+  function queuePCM(int16) {
+    if (playbackArmed) { playPCM(int16); return; }
+    const now = performance.now();
+    const burst = now - lastQueueAt < 300 && prebufSamples > 0;  // flood = ack
+    lastQueueAt = now;
+    const target = burst ? 0.25 : PREBUFFER_SEC;   // ack: play ~now, no 1.1s wait
+    prebuf.push(int16); prebufSamples += int16.length;
+    if (prebufSamples / SAMPLE_RATE >= target) armPlayback();
+  }
+  const activeSources = [];
+  function ensureCtx() {
+    if (!audioCtx || audioCtx.state === 'closed')
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function playPCM(int16) {
+    const ctx = ensureCtx();
+    if (!int16 || !int16.length) return;
+    const f32 = new Float32Array(int16.length);
+    for (let i = 0; i < int16.length; i++) f32[i] = int16[i] / 32768;
+    const buf = ctx.createBuffer(1, f32.length, SAMPLE_RATE);
+    buf.copyToChannel(f32, 0);
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.connect(ctx.destination);
+    src.onended = () => { const i = activeSources.indexOf(src); if (i >= 0) activeSources.splice(i, 1); };
+    activeSources.push(src);
+    if (nextStart < ctx.currentTime) nextStart = ctx.currentTime;
+    src.start(nextStart);
+    nextStart += buf.duration;
+  }
+  function armPlayback() {
+    if (playbackArmed || !prebuf.length) return;
+    playbackArmed = true; nextStart = 0;
+    playStartAt = performance.now();   // the moment samples start playing
+    const held = prebuf; prebuf = []; prebufSamples = 0;
+    for (const c of held) playPCM(c);
+  }
+  function resetPrebuffer() { prebuf = []; prebufSamples = 0; playbackArmed = false; nextStart = 0; }
+  function agentSpeaking() {   // echo guard; +0.35s covers device playback tail
+    return !!(audioCtx && !audioCtx.closed &&
+              (prebufSamples > 0 || nextStart > audioCtx.currentTime + 0.35));
+  }
+  function cleanupAudio() {    // kill every scheduled source — end of call
+    for (const s of [...activeSources]) { try { s.stop(); } catch (e) {} try { s.disconnect(); } catch (e) {} }
+    activeSources.length = 0;
+    resetPrebuffer();
+    if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+    nextStart = 0;
+  }
+
+  // ==================== transcript ============================================
+  function bubble(kind, text, meta) {
+    const b = document.createElement('div');
+    b.className = 'bubble ' + kind;
+    b.textContent = text;
+    if (meta) { const m = document.createElement('div'); m.className = 'meta'; m.textContent = meta; b.appendChild(m); }
+    chatEl.appendChild(b);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  // ==================== continuous mic (JS VAD) ================================
+  let micMuted = false, micStream = null, micCtx = null, micSrc = null, micProc = null, micSink = null;
+  let seg = [], segLen = 0, inSpeech = false, quiet = 0, noiseFloor = 0.004;
+  let lastVoicedAt = 0;        // perf-now of the last voiced frame (speech end)
+  const HANG_FRAMES = 16;        // ~0.68 s of silence ends the utterance
+  const MIN_FRAMES = 6;          // ~0.26 s: short answers ("नहीं") survive
+  const MIN_TURN_PCM = 16000 * 0.25;
+  const MAX_PCM = 16000 * 15;    // hard cap
+
+  // ---- barge-in: caller talks over the agent, the agent yields (Orvera) ----
+  let currentAbort = null, bargeArmed = false, bargeFrames = 0;
+  function stopAgentAudio() {
+    for (const s of [...activeSources]) { try { s.stop(); } catch (e) {} try { s.disconnect(); } catch (e) {} }
+    activeSources.length = 0;
+    resetPrebuffer();
+    nextStart = 0;
+  }
+  function bargeIn() {
+    // instrumentation first (overlap/echo brief): every cut is logged with
+    // how long the agent had been speaking — self-triggered barge-ins from
+    // speaker echo show up as tiny spokeForMs right after playback starts
+    bargeCount++;
+    console.info('[barge] cutting agent audio',
+                 { n: bargeCount, spokeForMs: playStartAt ? Math.round(performance.now() - playStartAt) : null,
+                   frames: bargeFrames, at: Math.round(performance.now()) });
+    turnSeq++;                 // invalidate any in-flight audio producer
+    stopAgentAudio();
+    if (currentAbort) { try { currentAbort.abort(); } catch (e) {} }
+    bargeArmed = true; bargeFrames = 0;
+    liveEl.className = 'status'; liveEl.textContent = 'सुन रही हूँ…';
+  }
+
+  async function micStart() {
+    if (micCtx) return;
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    });
+    micCtx = new (window.AudioContext || window.webkitAudioContext)();
+    micSrc = micCtx.createMediaStreamSource(micStream);
+    micProc = micCtx.createScriptProcessor ? micCtx.createScriptProcessor(2048, 1, 1)
+                                           : micCtx.createJavaScriptNode(2048, 1, 1);
+    micProc.onaudioprocess = micFrame;
+    micSink = micCtx.createGain(); micSink.gain.value = 0;   // silence out, keeps node running
+    micSrc.connect(micProc); micProc.connect(micSink); micSink.connect(micCtx.destination);
+  }
+  function micStop() {
+    if (micProc) { micProc.onaudioprocess = null; try { micProc.disconnect(); } catch (e) {} micProc = null; }
+    if (micSrc) { try { micSrc.disconnect(); } catch (e) {} micSrc = null; }
+    if (micSink) { try { micSink.disconnect(); } catch (e) {} micSink = null; }
+    if (micStream) micStream.getTracks().forEach(t => t.stop());
+    if (micCtx) { try { micCtx.close(); } catch (e) {} }
+    micStream = micCtx = null;
+    resetSeg();
+  }
+  function resetSeg() { seg = []; segLen = 0; inSpeech = false; quiet = 0; }
+
+  function micFrame(e) {
+    const f32 = e.inputBuffer.getChannelData(0);
+    const sr0 = micCtx ? micCtx.sampleRate : 48000;
+    let rms0 = 0;
+    for (let i = 0; i < f32.length; i++) rms0 += f32[i] * f32[i];
+    rms0 = Math.sqrt(rms0 / f32.length);
+
+    // barge-in watch: the user speaks while the agent is talking
+    if (callOpen && !micMuted && agentSpeaking()) {
+      bargeFrames = rms0 > Math.max(noiseFloor * 4, 0.02) ? bargeFrames + 1 : 0;
+      if (bargeFrames >= 5) { bargeIn(); }   // ~0.21 s of speech cuts in
+      resetSeg();
+      return;
+    }
+
+    if (!callOpen || micMuted) { resetSeg(); return; }
+    if (busy && !bargeArmed) { resetSeg(); return; }  // brief abort window still captures
+
+    const sr = micCtx.sampleRate;
+    const step = Math.max(1, Math.round(sr / 16000));
+    const rms = rms0;
+    const out = new Int16Array(Math.floor(f32.length / step));
+    for (let i = 0, j = 0; j < out.length; i += step, j++)
+      out[j] = Math.max(-32768, Math.min(32767, f32[i] * 32767));
+    if (!inSpeech) noiseFloor = noiseFloor * 0.97 + rms * 0.03;
+    const voiced = rms > Math.max(noiseFloor * 3.2, 0.012);
+    if (!inSpeech) {
+      if (voiced) { inSpeech = true; quiet = 0; seg = [out]; segLen = out.length;
+                    lastVoicedAt = performance.now(); updateMicUI('🎧 …'); }
+      return;
+    }
+    seg.push(out); segLen += out.length;
+    if (voiced) { quiet = 0; lastVoicedAt = performance.now(); } else quiet++;
+    if (segLen >= MAX_PCM) { endTurn(); return; }
+    if (quiet >= HANG_FRAMES) {
+      if (segLen >= MIN_TURN_PCM) endTurn(); else resetSeg();
+    }
+  }
+  function updateMicUI(txt) {
+    if (callOpen) callState.textContent = txt;
+  }
+  micBtn.addEventListener('click', () => {
+    micMuted = !micMuted;
+    micBtn.textContent = micMuted ? '🎙 Mic: Off' : '🎙 Mic: On';
+    micBtn.classList.toggle('off', micMuted);
+    if (micMuted) resetSeg();
+  });
+
+  function endTurn() {
+    const total = segLen;
+    const parts = seg; resetSeg();
+    if (total < MIN_TURN_PCM) return;
+    turnSpeechEnd = lastVoicedAt || performance.now();  // e2e clock starts HERE
+    const pcm = new Int16Array(total);
+    let o = 0; for (const p of parts) { pcm.set(p, o); o += p.length; }
+    console.info('[turn] mic segment ready',
+                 { sec: +(total / 16000).toFixed(2),
+                   gapMs: Math.round(performance.now() - turnSpeechEnd),
+                   bargeN: bargeCount });
+    const fd = new FormData();
+    fd.append('audio', new File([wavFromInt16(pcm)], 'turn.wav', { type: 'audio/wav' }));
+    updateMicUI('⏳ समझ रहा हूँ…');
+    say(fd, true);
+  }
+  function wavFromInt16(pcm) {
+    const bytes = pcm.length * 2;
+    const ab = new ArrayBuffer(44 + bytes);
+    const v = new DataView(ab);
+    const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    ws(0, 'RIFF'); v.setUint32(4, 36 + bytes, true); ws(8, 'WAVE');
+    ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true); v.setUint32(24, 16000, true);
+    v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    ws(36, 'data'); v.setUint32(40, bytes, true);
+    new Int16Array(ab, 44).set(pcm);
+    return ab;
+  }
+
+  // ==================== call session ==========================================
+  const callBtn = $('callBtn'), endBtn = $('endBtn');
+  let sessionId = null, callOpen = false, busy = false, activeProfile = null;
+  let turnSpeechEnd = 0;       // when the caller actually stopped speaking (perf-now)
+  let turnSeq = 0;             // audio-producer generation: greeting feed vs /say stream
+  let bargeCount = 0;          // per-call barge-in counter (beacon + logs)
+
+  async function startCall(p) {
+    activeProfile = p;
+    callBtn.disabled = true;
+    callState.className = 'callstate';
+    callState.innerHTML = '<span class="spin"></span>starting the call (bakes the greeting ~5–15 s)…';
+    sessionOpen = true; renderLibrary();
+    try {
+      const res = await fetch('/agent/session/start', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ profile_id: p.id })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'start failed');
+      sessionId = data.session_id;
+      callOpen = true;
+      bargeCount = 0; turnSeq++;   // fresh call: no stale producers/counters
+      chatEl.classList.remove('hidden'); $('sendRow').classList.remove('hidden');
+      chatEl.innerHTML = '';
+      endBtn.classList.remove('hidden');
+      micBtn.classList.remove('hidden');
+      micBtn.textContent = '🎙 Mic: On'; micMuted = false; micBtn.classList.remove('off');
+      callBtn.classList.add('hidden'); callBtn.textContent = '📞 Start call';
+      callState.className = 'callstate live';
+      callState.textContent = '📞 connected';
+      liveEl.className = 'status ok';
+      liveEl.textContent = 'Ready in ' + data.start_ms + ' ms — speak after the greeting.';
+      const g = await fetch(`/agent/session/${sessionId}/greeting.pcm`);
+      if (g.ok) {
+        stopAgentAudio(); ensureCtx();   // fresh call owns ALL audio
+        await feedPCMResponse(g);
+        resetPrebuffer();
+      }
+      await micStart();
+      callState.textContent = '🎧 आपकी बारी — bol sakte hain…';
+    } catch (e) {
+      callState.className = 'callstate err';
+      callState.textContent = '✗ ' + e.message;
+      sessionOpen = false; callBtn.disabled = false; renderLibrary();
+    }
+  }
+
+  callBtn.addEventListener('click', () => { if (activeProfile) startCall(activeProfile); });
+
+  async function feedPCMResponse(res) {
+    // greeting playback is an audio producer too: bound to turnSeq so a
+    // barge-in (or the first /say) can never resume it mid-reply —
+    // unguarded, leftover greeting chunks re-armed the prebuffer and
+    // played OVER the user's turn (one source of "two voices")
+    const myTurn = turnSeq;
+    const reader = res.body.getReader();
+    let pending = new Uint8Array(0);
+    while (true) {
+      if (myTurn !== turnSeq || !callOpen) break;
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (myTurn !== turnSeq || !callOpen) break;   // lost ownership mid-read
+      const merged = new Uint8Array(pending.length + value.length);
+      merged.set(pending); merged.set(value, pending.length);
+      const usable = merged.length - (merged.length % 2);
+      pending = merged.subarray(usable);   // consume — never re-feed old bytes
+      queuePCM(new Int16Array(merged.buffer, 0, usable / 2));
+    }
+    if (myTurn === turnSeq) armPlayback();
+  }
+
+  endBtn.addEventListener('click', () => endCall('ended by you'));
+  async function endCall(reason) {
+    if (!callOpen && !sessionId) return;
+    callOpen = false;
+    micStop();
+    cleanupAudio();
+    micBtn.classList.add('hidden'); endBtn.classList.add('hidden');
+    $('sendRow').classList.add('hidden');
+    const e = document.createElement('div'); e.className = 'endline';
+    e.textContent = '— call ended · ' + reason + ' —';
+    chatEl.appendChild(e); chatEl.scrollTop = chatEl.scrollHeight;
+    callState.className = 'callstate';
+    callState.textContent = 'call over — press “Call again”';
+    liveEl.className = 'status'; liveEl.textContent = '';
+    try { if (sessionId) await fetch(`/agent/session/${sessionId}/end`, { method: 'POST' }); } catch (e) {}
+    sessionId = null; sessionOpen = false;
+    if (activeProfile) {
+      callBtn.classList.remove('hidden');
+      callBtn.textContent = '📞 Call again · ' + (activeProfile.name || '');
+      callBtn.disabled = false;
+    }
+    renderLibrary();
+  }
+
+  // ==================== turn streaming ========================================
+  const FOOTER = [35,35,65,71,84,70,49,35,35]; // "##AGTF1##"
+  function footerAt(u8, from) {
+    for (let i = from; i <= u8.length - 9; i++) {
+      let ok = true;
+      for (let j = 0; j < 9; j++) if (u8[i + j] !== FOOTER[j]) { ok = false; break; }
+      if (ok) return i;
+    }
+    return -1;
+  }
+  function parseFooter(u8, start) {
+    // server emits URL-safe b64 ('-'/'_') — atob needs the standard alphabet
+    const raw = new TextDecoder().decode(u8.subarray(start + 9)).trim();
+    const b64 = raw.replace(/-/g, '+').replace(/_/g, '/')
+      + '='.repeat((4 - raw.replace(/=+$/, '').length % 4) % 4);
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  async function say(payload, fromMic) {
+    if (!sessionId || !callOpen || busy) return;
+    busy = true; $('sendBtn').disabled = true;
+    // EXCLUSIVE audio ownership: kill every already-scheduled source from
+    // the greeting or the previous reply BEFORE this turn queues a byte —
+    // resetPrebuffer() alone left old sources sounding under the new
+    // reply (greeting tail / reply tail = the double-voice reports)
+    stopAgentAudio(); ensureCtx();
+    bargeArmed = false; bargeFrames = 0;
+    const myTurn = ++turnSeq;   // this stream OWNS the audio until it ends
+    const ctrl = new AbortController(); currentAbort = ctrl;
+    const t0 = performance.now();
+    let firstAt = null, firstChunkAt = 0, heardShown = false;
+    playStartAt = 0;   // per-turn playback clock (armPlayback rewrites it)
+    try {
+      const res = await fetch(`/agent/session/${sessionId}/say`, { method: 'POST', body: payload, signal: ctrl.signal });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        if (res.status === 429) { liveEl.className = 'status'; liveEl.textContent = err.error || 'wait…'; return; }
+        throw new Error(err.error || '/say failed (' + res.status + ')');
+      }
+      const heard = decodeURIComponent(res.headers.get('X-Transcript') || '');
+      // voice turns: header is empty (transcript not known before the stream)
+      // — the bubble is rendered from the FOOTER after the reply lands
+      if (heard) { bubble('user', heard, fromMic ? 'mic' : 'typed'); heardShown = true; }
+      const reader = res.body.getReader();
+      if (firstAt === null) { liveEl.className = 'status wait'; liveEl.textContent = 'सोच रही हूँ…'; }
+      let pending = new Uint8Array(0), footerStart = -1, footer = null, consumed = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (myTurn !== turnSeq) break;   // barge-in/newer producer owns audio
+        if (done) break;
+        const merged = new Uint8Array(pending.length + value.length);
+        merged.set(pending); merged.set(value, pending.length);
+        pending = merged;
+        if (footerStart < 0) footerStart = footerAt(pending, 0);
+        // audio = everything before the footer marker; when the marker lands
+        // inside the same read we still queue that portion (short replies
+        // carry audio + footer in ONE chunk — the old loop skipped them)
+        const limit = footerStart >= 0 ? footerStart : pending.length;
+        const available = limit - consumed;
+        const usable = available - (available % 2);
+        if (usable > 0) {
+          if (firstAt === null) {
+            firstAt = performance.now() - t0;
+            firstChunkAt = performance.now();
+            liveEl.className = 'status ok';
+            liveEl.innerHTML = '<span class="bars"><span></span><span></span><span></span><span></span></span>' +
+              `reply streaming · first audio ${firstAt.toFixed(0)} ms`;
+          }
+          const ab = pending.subarray(consumed, consumed + usable).slice().buffer;
+          queuePCM(new Int16Array(ab, 0, usable / 2));
+          consumed += usable;
+        }
+      }
+      if (myTurn !== turnSeq) return;   // stale turn: a newer producer owns
+      if (footerStart >= 0) {
+        try { footer = parseFooter(pending.subarray(consumed), footerStart - consumed); } catch (e) {}
+      }
+      armPlayback();
+      // playback timing beacon: e2e (speech-end -> audible) and the
+      // prebuffer delay are only measurable on the client clock
+      if (playStartAt && sessionId) {
+        const e2eBase = (fromMic && turnSpeechEnd) ? turnSpeechEnd : t0;
+        fetch(`/agent/session/${sessionId}/timing`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            turn: footer ? footer.turn : null,
+            turn_id: footer ? footer.turn_id : null,
+            e2e_ms: Math.round(playStartAt - e2eBase),
+            prebuffer_ms: firstChunkAt ? Math.round(playStartAt - firstChunkAt) : null,
+            req_to_first_ms: firstAt != null ? Math.round(firstAt) : null,
+            barge_n: bargeCount
+          })
+        }).catch(() => {});
+      }
+      if (footer) {
+        if (!heardShown && footer.transcript)
+          bubble('user', footer.transcript, fromMic ? 'mic' : 'typed');
+        bubble('agent', footer.reply || '(no reply)',
+               `${footer.source || 'brain'} · ${footer.lang}` +
+               (footer.tts_first_audio_ms != null ? ` · first-audio ${Math.round(footer.tts_first_audio_ms)} ms` : '') +
+               (playStartAt ? ` · playback ${Math.round(playStartAt - t0)} ms` : ''));
+        if (footer.closed) { endCall('agent said goodbye'); return; }
+      }
+      if (firstAt === null) { liveEl.className = 'status'; liveEl.textContent = '(no audio)'; }
+    } catch (e) {
+      if (e.name === 'AbortError') {
+        // barge-in: the user cut the agent off — this is normal, not an error
+        liveEl.className = 'status'; liveEl.textContent = 'सुन रही हूँ…';
+      } else {
+        liveEl.className = 'status err';
+        liveEl.textContent = '✗ ' + e.message;
+      }
+    } finally {
+      if (currentAbort === ctrl) currentAbort = null;
+      busy = false; $('sendBtn').disabled = false;
+      if (!bargeArmed && callOpen) callState.textContent = '🎧 आपकी बारी — bol sakte hain…';
+    }
+  }
+
+  $('sendBtn').addEventListener('click', () => {
+    const t = $('typebox').value.trim();
+    if (!t) return;
+    $('typebox').value = '';
+    const fd = new FormData(); fd.append('text', t);
+    say(fd, false);
+  });
+  $('typebox').addEventListener('keydown', e => { if (e.key === 'Enter') $('sendBtn').click(); });
+
+  loadProfiles();
+</script>
+</body>
+</html>

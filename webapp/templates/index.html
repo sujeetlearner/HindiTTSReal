@@ -115,6 +115,7 @@
   <header>
     <span class="logo">🐸</span>
     <h1>Coqui XTTS v2 — Speech Quality Test</h1>
+    <span class="status" id="deviceBadge" style="font-size:12px; margin-left:auto; color:var(--muted)">checking GPU…</span>
   </header>
   <p class="sub">Model: <strong>{{ speakers|length }}</strong> built-in voices · <strong>{{ languages|length }}</strong> languages · Hindi &amp; English included</p>
 
@@ -184,8 +185,8 @@
         <label>Latency vs smoothness
           <span class="lat-val" id="latVal">fast · 0.7s first audio</span>
         </label>
-        <input type="range" id="chunkSize" min="1" max="20" value="4" step="1">
-        <div class="lat-scale"><span>lower = faster start</span><span>higher = smoother</span></div>
+        <input type="range" id="chunkSize" min="1" max="20" value="12" step="1">
+        <div class="lat-scale"><span>lower = faster start (may lag on long text)</span><span>higher = smoother</span></div>
       </div>
     </div>
 
@@ -383,8 +384,8 @@
 
   const chunkSlider = document.getElementById('chunkSize');
   const latVal = document.getElementById('latVal');
-  const LAT_LABEL = { 1:'fastest · 0.35s', 2:'very fast · 0.5s', 3:'fast · 0.6s', 4:'fast · 0.7s',
-                      6:'balanced · 0.9s', 8:'balanced · 1.2s', 12:'smooth · 1.8s', 16:'smoother · 2.4s', 20:'smoothest · 3s' };
+  const LAT_LABEL = { 1:'fastest · ~0.4s', 2:'very fast · ~0.45s', 3:'fast · ~0.5s', 4:'fast · ~0.5s',
+                      6:'balanced · ~0.6s', 8:'balanced · ~0.7s', 12:'smooth · ~0.8s', 16:'smoother · ~0.85s', 20:'smoothest · ~0.9s · real-time' };
   function updateLatLabel() {
     const v = +chunkSlider.value;
     latVal.textContent = (LAT_LABEL[v] || (v + ' tokens')) ;
@@ -467,6 +468,42 @@
     nextStart += buf.duration;
   }
 
+  // ---- Continuity layer: prebuffer before playback --------------------------
+  // XTTS on CPU generates slower than 1x playback for long text; starting
+  // immediately makes every late chunk an audible hole. Hold audio back for
+  // PREBUFFER_SEC, then play from the buffer so arrival jitter stays hidden.
+  let prebuf = [];
+  let prebufSamples = 0;
+  let playbackArmed = false;
+  let PREBUFFER_SEC = 0.75;          // CPU default; GPU is faster (see /health)
+  fetch('/health').then(r => r.json()).then(h => {
+    if (h.device === 'mps' && h.fp16) PREBUFFER_SEC = 0.25;
+    const badge = document.getElementById('deviceBadge');
+    if (badge) badge.textContent =
+      'GPU ' + h.device.toUpperCase() + (h.fp16 ? ' · fp16' : '') +
+      (h.warmed ? ' · warmed ✓' : '');
+  }).catch(() => {});
+
+  function queueStreamPCM(int16) {
+    if (playbackArmed) { playPCM(int16); return; }
+    prebuf.push(int16);
+    prebufSamples += int16.length;
+    if (prebufSamples / SAMPLE_RATE >= PREBUFFER_SEC) armPlayback();
+  }
+
+  function armPlayback() {
+    if (playbackArmed || !prebuf.length) return;
+    playbackArmed = true;
+    nextStart = 0;
+    const held = prebuf;
+    prebuf = []; prebufSamples = 0;
+    for (const c of held) playPCM(c);
+  }
+
+  function resetPrebuffer() {
+    prebuf = []; prebufSamples = 0; playbackArmed = false; nextStart = 0;
+  }
+
   async function startStreaming(fd) {
     fd.append('chunk_size', chunkSlider.value);
     go.disabled = true;
@@ -475,12 +512,12 @@
     statusEl.className = 'status';
     statusEl.innerHTML = '<span class="spin"></span>Streaming…';
     liveEl.innerHTML = '<span class="bars"><span></span><span></span><span></span><span></span></span>buffering…';
-    nextStart = 0; ensureCtx();
+    resetPrebuffer(); ensureCtx();
 
     streamAbort = new AbortController();
     streamActive = true;
     const t0 = performance.now();
-    let firstAt = null, bytes = 0, chunks = 0;
+    let firstAt = null, bytes = 0, chunks = 0, armedAt = null;
 
     try {
       const res = await fetch('/stream', { method: 'POST', body: fd, signal: streamAbort.signal });
@@ -505,16 +542,37 @@
         const int16 = new Int16Array(merged.buffer, 0, usable / 2);
         if (firstAt === null && usable > 0) {
           firstAt = performance.now() - t0;
-          statusEl.className = 'status ok';
-          statusEl.textContent = `🔊 Live — first audio in ${firstAt.toFixed(0)} ms`;
+          statusEl.className = 'status';
+          statusEl.textContent = `⚡ first chunk in ${firstAt.toFixed(0)} ms — prebuffering…`;
         }
         chunks++;
-        playPCM(int16);
-        const played = Math.max(0, nextStart - audioCtx.currentTime);
-        liveEl.innerHTML =
-          `<span class="bars"><span></span><span></span><span></span><span></span></span>` +
-          `streaming · first audio <b>${firstAt ? firstAt.toFixed(0) + ' ms' : '…'}</b>` +
-          ` · ${chunks} chunks · ${(bytes/1024).toFixed(0)} KB · buffer ${played.toFixed(1)}s`;
+        queueStreamPCM(int16);
+        if (playbackArmed && armedAt === null) {
+          armedAt = performance.now() - t0;
+          statusEl.className = 'status ok';
+          statusEl.textContent = `🔊 Playing — first audio in ${armedAt.toFixed(0)} ms`;
+        }
+        const audioSecs = bytes / (SAMPLE_RATE * 2);
+        const elapsed = (performance.now() - t0) / 1000;
+        const factor = audioSecs / elapsed;      // >1 = generating faster than playback
+        const bars = '<span class="bars"><span></span><span></span><span></span><span></span></span>';
+        if (!playbackArmed) {
+          liveEl.innerHTML = bars +
+            `prebuffering <b>${(prebufSamples / SAMPLE_RATE).toFixed(1)}s</b>` +
+            ` · ${chunks} chunks · gen ${factor.toFixed(2)}x`;
+        } else {
+          const queued = Math.max(0, nextStart - audioCtx.currentTime);
+          const warn = factor < 1
+            ? ` · <b style="color:var(--err)">⚠ gen ${factor.toFixed(2)}x — slower than playback</b>` : '';
+          liveEl.innerHTML = bars +
+            `buffer ${queued.toFixed(1)}s · ${chunks} chunks · gen ${factor.toFixed(2)}x` + warn;
+        }
+      }
+      armPlayback();   // flush any tail still held in prebuffer (short replies)
+      if (armedAt === null && playbackArmed) {
+        armedAt = performance.now() - t0;
+        statusEl.className = 'status ok';
+        statusEl.textContent = `🔊 Played — first audio in ${armedAt.toFixed(0)} ms`;
       }
       if (streamActive) {
         statusEl.textContent = `✓ Stream complete in ${(performance.now()-t0)/1000 | 0}s`;
@@ -532,6 +590,7 @@
   stopBtn.addEventListener('click', () => {
     streamActive = false;
     if (streamAbort) streamAbort.abort();
+    resetPrebuffer();
     if (audioCtx) { try { audioCtx.suspend(); } catch(e){} nextStart = 0; }
     statusEl.className = 'status';
     statusEl.textContent = '⏹ Stopped';
