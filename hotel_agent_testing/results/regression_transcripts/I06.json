@@ -1,0 +1,144 @@
+{
+  "scenario_id": "I06",
+  "name": "Housekeeping plus maintenance",
+  "category": "multi_intent",
+  "persona": "Reena, room guest",
+  "description": "Towels and AC issue should create two service tasks and collect room number.",
+  "tags": [
+    "multi_intent",
+    "service"
+  ],
+  "status": "passed",
+  "duration_ms": 22.8,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "79838304"
+  },
+  "transcript": [
+    {
+      "user_text": "I need extra towels and my AC is not working",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 11.0,
+      "response_text": "I can help with both requests. I’ll pass this to the housekeeping team. Please share your room number and the items or service you need. Please share: room number. I’ll raise a maintenance request with the hotel team. What is your room number and what needs repair? Please share: room number.",
+      "intent": "housekeeping_request",
+      "sub_intent": "multi_intent",
+      "extracted_slots": {
+        "T1": {
+          "issue": "I need extra towels"
+        },
+        "T2": {
+          "issue": "my AC is not working"
+        }
+      },
+      "missing_slots": [
+        "room_number"
+      ],
+      "normalized_slots": {},
+      "state": {
+        "current_intent": "housekeeping_request",
+        "language": "en",
+        "normalized_slots": {},
+        "pending_intent": "housekeeping_request",
+        "pending_slots": [
+          "room_number"
+        ],
+        "room_options_offered": false,
+        "slots": {},
+        "tasks": [
+          {
+            "intent": "housekeeping_request",
+            "missing_slots": [
+              "room_number"
+            ],
+            "status": "needs_slots",
+            "task_id": "T1"
+          },
+          {
+            "intent": "maintenance_request",
+            "missing_slots": [
+              "room_number"
+            ],
+            "status": "needs_slots",
+            "task_id": "T2"
+          }
+        ],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "c6d151492093bb1c5c24ef53f5e6c8165c002faf8ca66e0622e43787cde7b5d1",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "dea8ffddfb1575db6a1d7a479e90f28269426f3d7843561bc3497d586d301ca8",
+            "pcm_url": "/speech/dea8ffddfb1575db6a1d7a479e90f28269426f3d7843561bc3497d586d301ca8.pcm",
+            "prebuilt": true,
+            "text": "I can help with both requests."
+          },
+          {
+            "cache_key": "85f398c429be636aeb520e91dbeea366f6401ec07562037f4f85bce9da22b1ae",
+            "pcm_url": "/speech/85f398c429be636aeb520e91dbeea366f6401ec07562037f4f85bce9da22b1ae.pcm",
+            "prebuilt": true,
+            "text": "I’ll pass this to the housekeeping team. Please share your room number and the items or service you need."
+          },
+          {
+            "cache_key": "533df531c00c28e433cdfdb3ab72207078081b77c12d0b2b7180c749ad7bc880",
+            "pcm_url": "/speech/533df531c00c28e433cdfdb3ab72207078081b77c12d0b2b7180c749ad7bc880.pcm",
+            "prebuilt": true,
+            "text": "Please share: room number."
+          },
+          {
+            "cache_key": "8136edaa819fe7d126b17ed5eeca6b58b4fcc0589e4f3ddd23f8fc45a2ca2f25",
+            "pcm_url": "/speech/8136edaa819fe7d126b17ed5eeca6b58b4fcc0589e4f3ddd23f8fc45a2ca2f25.pcm",
+            "prebuilt": true,
+            "text": "I’ll raise a maintenance request with the hotel team. What is your room number and what needs repair?"
+          },
+          {
+            "cache_key": "533df531c00c28e433cdfdb3ab72207078081b77c12d0b2b7180c749ad7bc880",
+            "pcm_url": "/speech/533df531c00c28e433cdfdb3ab72207078081b77c12d0b2b7180c749ad7bc880.pcm",
+            "prebuilt": true,
+            "text": "Please share: room number."
+          }
+        ],
+        "segments_prebuilt": true,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "I can help with both requests. I’ll pass this to the housekeeping team. Please share your room number and the items or service you need. Please share: room number. I’ll raise a maintenance request with the hotel team. What is your room number and what needs repair? Please share: room number.",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "create_housekeeping_request",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "5e064c15",
+      "error": null
+    }
+  ],
+  "failures": []
+}

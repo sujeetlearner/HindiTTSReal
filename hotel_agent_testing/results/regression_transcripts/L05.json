@@ -1,0 +1,92 @@
+{
+  "scenario_id": "L05",
+  "name": "Hindi parking information",
+  "category": "multilingual",
+  "persona": "हिंदी ग्राहक, Pune",
+  "description": "Hindi parking query returns Hindi safe information without invented fees.",
+  "tags": [
+    "hindi",
+    "information"
+  ],
+  "status": "passed",
+  "duration_ms": 24.7,
+  "greeting": {
+    "response_text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "hi",
+    "speech": {
+      "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+      "compose_url": "/speech/compose",
+      "language": "hi",
+      "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+          "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+          "prebuilt": true,
+          "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "hi",
+      "stream_url": "/stream",
+      "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "7e1e52a5"
+  },
+  "transcript": [
+    {
+      "user_text": "क्या पार्किंग उपलब्ध है?",
+      "language": "hi",
+      "http_status": 200,
+      "latency_ms": 12.1,
+      "response_text": "पार्किंग की उपलब्धता और शुल्क होटल पर निर्भर करते हैं। क्या आपको सेल्फ-पार्किंग चाहिए या वैलेट?",
+      "intent": "parking_information",
+      "sub_intent": "hotel_facilities",
+      "extracted_slots": {},
+      "missing_slots": [],
+      "normalized_slots": {},
+      "state": {
+        "current_intent": "parking_information",
+        "language": "hi",
+        "normalized_slots": {},
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {},
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "760c9ec9d52e7d8c7faf8d55247222e69d304bbe5ad2af91fa3ed38f00c04594",
+        "compose_url": "/speech/compose",
+        "language": "hi",
+        "pcm_url": "/speech/760c9ec9d52e7d8c7faf8d55247222e69d304bbe5ad2af91fa3ed38f00c04594.pcm",
+        "prebuilt": true,
+        "segments": [
+          {
+            "cache_key": "760c9ec9d52e7d8c7faf8d55247222e69d304bbe5ad2af91fa3ed38f00c04594",
+            "pcm_url": "/speech/760c9ec9d52e7d8c7faf8d55247222e69d304bbe5ad2af91fa3ed38f00c04594.pcm",
+            "prebuilt": true,
+            "text": "पार्किंग की उपलब्धता और शुल्क होटल पर निर्भर करते हैं। क्या आपको सेल्फ-पार्किंग चाहिए या वैलेट?"
+          }
+        ],
+        "segments_prebuilt": true,
+        "source_language": "hi",
+        "stream_url": "/stream",
+        "text": "पार्किंग की उपलब्धता और शुल्क होटल पर निर्भर करते हैं। क्या आपको सेल्फ-पार्किंग चाहिए या वैलेट?",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "provide_verified_parking_information",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "e7c1ee98",
+      "error": null
+    }
+  ],
+  "failures": []
+}

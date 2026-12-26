@@ -1,0 +1,43 @@
+{
+  "scenario_id": "V02",
+  "name": "Hindi greeting cache and compose",
+  "category": "voice",
+  "persona": "Hindi caller",
+  "description": "Hindi greeting must be prebuilt and composable with Hindi speech language.",
+  "tags": [
+    "voice",
+    "prebuilt",
+    "hindi"
+  ],
+  "status": "passed",
+  "duration_ms": 27.7,
+  "greeting": {
+    "response_text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "hi",
+    "speech": {
+      "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+      "compose_url": "/speech/compose",
+      "language": "hi",
+      "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+          "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+          "prebuilt": true,
+          "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "hi",
+      "stream_url": "/stream",
+      "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "17b7b4f8"
+  },
+  "transcript": [],
+  "failures": []
+}

@@ -1,0 +1,238 @@
+{
+  "fixed": [
+    "B01",
+    "B03",
+    "B08",
+    "B09",
+    "B13",
+    "B17",
+    "B18",
+    "B20",
+    "C02",
+    "C05",
+    "C10",
+    "C12",
+    "C13",
+    "E01",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E20",
+    "E21",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "I05",
+    "I09",
+    "L01",
+    "L02",
+    "L04",
+    "L07",
+    "L08",
+    "M06",
+    "X03",
+    "X13"
+  ],
+  "broken": [],
+  "still_failing": [],
+  "still_passing_count": 93,
+  "before": {
+    "total": 131,
+    "passed": 93,
+    "failed": 38,
+    "failed_ids": [
+      "B01",
+      "B03",
+      "B08",
+      "B09",
+      "B13",
+      "B17",
+      "B18",
+      "B20",
+      "M06",
+      "C02",
+      "C05",
+      "C10",
+      "C12",
+      "C13",
+      "X03",
+      "X13",
+      "I05",
+      "I09",
+      "E01",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E20",
+      "E21",
+      "E25",
+      "E26",
+      "E27",
+      "E28",
+      "L01",
+      "L02",
+      "L04",
+      "L07",
+      "L08"
+    ],
+    "by_category": {
+      "basic_booking": {
+        "total": 22,
+        "passed": 14,
+        "failed": 8
+      },
+      "missing_information": {
+        "total": 14,
+        "passed": 13,
+        "failed": 1
+      },
+      "corrections": {
+        "total": 15,
+        "passed": 10,
+        "failed": 5
+      },
+      "context_switching": {
+        "total": 14,
+        "passed": 12,
+        "failed": 2
+      },
+      "multi_intent": {
+        "total": 10,
+        "passed": 8,
+        "failed": 2
+      },
+      "edge_cases": {
+        "total": 29,
+        "passed": 14,
+        "failed": 15
+      },
+      "multilingual": {
+        "total": 14,
+        "passed": 9,
+        "failed": 5
+      },
+      "voice": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0
+      }
+    },
+    "total_failure_assertions": 117,
+    "total_duration_ms": 89423.9
+  },
+  "after": {
+    "total": 131,
+    "passed": 131,
+    "failed": 0,
+    "failed_ids": [],
+    "by_category": {
+      "basic_booking": {
+        "total": 22,
+        "passed": 22,
+        "failed": 0
+      },
+      "missing_information": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "corrections": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0
+      },
+      "context_switching": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "multi_intent": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0
+      },
+      "edge_cases": {
+        "total": 29,
+        "passed": 29,
+        "failed": 0
+      },
+      "multilingual": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "voice": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0
+      }
+    },
+    "total_failure_assertions": 0,
+    "total_duration_ms": 73344.5
+  },
+  "cache_stats": {
+    "active_voice_id": "builtin:Aaron Dreschner",
+    "bytes": 274049856,
+    "configured_voice_id": "builtin:Aaron Dreschner",
+    "corpus_version": "1",
+    "enabled": true,
+    "entries": 648,
+    "hits": 18,
+    "languages": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "last_error": null,
+    "last_evicted_entries": 0,
+    "last_evicted_voice": null,
+    "loaded_at": 1798208220.312544,
+    "misses": 0,
+    "missing_voices": [],
+    "preload_ms": 2530.5,
+    "voice_load_failures": 0,
+    "voice_switches": 0
+  },
+  "pytest": {
+    "cmd": "/Users/sujeetkumarvishwakarma/coqui-tts-demo/venv/bin/python -m pytest -q tests",
+    "returncode": 0,
+    "ok": true,
+    "duration_s": 11.37,
+    "stdout_tail": "........................................................................ [ 26%]\n........................................................................ [ 52%]\n........................................................................ [ 78%]\n............................................................             [100%]\n276 passed in 10.50s\n",
+    "stderr_tail": ""
+  },
+  "after_cache_stats": {
+    "active_voice_id": "builtin:Aaron Dreschner",
+    "bytes": 274049856,
+    "configured_voice_id": "builtin:Aaron Dreschner",
+    "corpus_version": "1",
+    "enabled": true,
+    "entries": 648,
+    "hits": 18,
+    "languages": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "last_error": null,
+    "last_evicted_entries": 0,
+    "last_evicted_voice": null,
+    "loaded_at": 1798208220.312544,
+    "misses": 0,
+    "missing_voices": [],
+    "preload_ms": 2530.5,
+    "voice_load_failures": 0,
+    "voice_switches": 0
+  }
+}

@@ -1,0 +1,6459 @@
+{
+  "version": 1,
+  "count": 131,
+  "scenarios": [
+    {
+      "id": "B01",
+      "name": "Complete English booking with trailing period",
+      "category": "basic_booking",
+      "persona": "Aarav, leisure traveler",
+      "description": "One-shot Deluxe booking ending in a full stop; checks punctuation hygiene.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "check-in: 26 december",
+              "check-out: 28 december",
+              "guests: 2",
+              "room type: deluxe",
+              "room number: 512"
+            ],
+            "reply_not_contains": [
+              "december.;",
+              "december..",
+              "december.,"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "punctuation"
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "Implicit booking without word 'book'",
+      "category": "basic_booking",
+      "persona": "Meera, family traveler",
+      "description": "Standard room booking phrased as a preference rather than an explicit command.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want a standard room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Standard",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Standard"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room type: standard"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "intent_detection"
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "Suite booking with sentence period",
+      "category": "basic_booking",
+      "persona": "Rohan, business traveler",
+      "description": "Suite for three guests; checks Suite slot and punctuation.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a suite for 3 guests from 27 December to 30 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 3,
+              "room_type": "Suite",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-27",
+              "check_out_date": "2026-12-30",
+              "guest_count": 3,
+              "room_type": "Suite"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ],
+            "reply_not_contains": [
+              "december.;"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "punctuation"
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "Premium booking with explicit 2027 year",
+      "category": "basic_booking",
+      "persona": "Kabir, couple",
+      "description": "Explicit future-year dates should stay in 2027.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a Premium room for 2 guests from 1 January 2027 to 4 January 2027.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Premium",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2027-01-01",
+              "check_out_date": "2027-01-04",
+              "guest_count": 2,
+              "room_type": "Premium"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "dates"
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "Family room for five",
+      "category": "basic_booking",
+      "persona": "Iyer family",
+      "description": "Family room with five guests; checks room type and count.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Family room for 5 guests from 26 December to 29 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 5,
+              "room_type": "Family",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-29",
+              "guest_count": 5,
+              "room_type": "Family"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "family"
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "Lowercase booking input",
+      "category": "basic_booking",
+      "persona": "sneha, quick texter",
+      "description": "All-lowercase request should normalize room type casing.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "book a deluxe room for 2 guests from 26 december to 28 december",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "normalization"
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "Mixed-case room type",
+      "category": "basic_booking",
+      "persona": "Dev, casual caller",
+      "description": "Mixed-case STANDARD should normalize to Standard.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a StANDARD room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Standard",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Standard"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "normalization"
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "Labeled check-in and check-out with word number",
+      "category": "basic_booking",
+      "persona": "Ananya, precise planner",
+      "description": "Uses 'check in on' and 'check out on' labels and 'two guests'.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Please reserve a room for two guests, standard, check in on 26 December and check out on 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Standard",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Standard"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "check-in: 26 december",
+              "check-out: 28 december",
+              "guests: 2"
+            ],
+            "reply_not_contains": [
+              "december.;"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "slot_roles"
+      ]
+    },
+    {
+      "id": "B09",
+      "name": "Reservation wording for Premium",
+      "category": "basic_booking",
+      "persona": "Vikram, frequent guest",
+      "description": "Uses 'make a reservation' phrasing.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Make a reservation for a premium room for 2 guests from 27 December to 29 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Premium",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-27",
+              "check_out_date": "2026-12-29",
+              "guest_count": 2,
+              "room_type": "Premium"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ],
+            "reply_not_contains": [
+              "december.;"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path"
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "Explicit 2026 year dates",
+      "category": "basic_booking",
+      "persona": "Priya, local guest",
+      "description": "Explicit 2026 year in both dates should be preserved.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December 2026 to 28 December 2026.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "dates"
+      ]
+    },
+    {
+      "id": "B11",
+      "name": "Day/month numeric dates",
+      "category": "basic_booking",
+      "persona": "Arjun, terse caller",
+      "description": "DD/MM numeric dates should resolve to December 2026.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26/12 to 28/12.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "date_formats"
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "ISO date range",
+      "category": "basic_booking",
+      "persona": "Nisha, app-style input",
+      "description": "ISO YYYY-MM-DD dates should be accepted.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 2026-12-26 to 2026-12-28.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "date_formats"
+      ]
+    },
+    {
+      "id": "B13",
+      "name": "Ordinal date wording",
+      "category": "basic_booking",
+      "persona": "Farhan, formal speaker",
+      "description": "Uses '26th of December' and '28th of December'.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26th of December to 28th of December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ],
+            "reply_not_contains": [
+              "december.;"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "date_formats"
+      ]
+    },
+    {
+      "id": "B14",
+      "name": "Month-first date range",
+      "category": "basic_booking",
+      "persona": "Tara, US-style speaker",
+      "description": "Uses 'December 26 to December 28'.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from December 26 to December 28.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "date_formats"
+      ]
+    },
+    {
+      "id": "B15",
+      "name": "Compact day range",
+      "category": "basic_booking",
+      "persona": "Imran, fast speaker",
+      "description": "Uses '26 to 28 December'.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "date_formats"
+      ]
+    },
+    {
+      "id": "B16",
+      "name": "Compact month-first range",
+      "category": "basic_booking",
+      "persona": "Sara, concise speaker",
+      "description": "Uses 'December 26 to 28'.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from December 26 to 28.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "date_formats"
+      ]
+    },
+    {
+      "id": "B17",
+      "name": "Relative tomorrow check-in",
+      "category": "basic_booking",
+      "persona": "Neha, spontaneous traveler",
+      "description": "Tomorrow resolves relative to today in IST.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from tomorrow to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ],
+            "reply_not_contains": [
+              "december.;"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "relative_dates"
+      ]
+    },
+    {
+      "id": "B18",
+      "name": "Same-day check-in",
+      "category": "basic_booking",
+      "persona": "Sameer, walk-in guest",
+      "description": "Today resolves to 2026-12-25.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from today to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-25",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ],
+            "reply_not_contains": [
+              "december.;"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "relative_dates"
+      ]
+    },
+    {
+      "id": "B19",
+      "name": "Year-boundary stay",
+      "category": "basic_booking",
+      "persona": "Kavya, New Year guest",
+      "description": "30 December to 2 January must roll check-out into 2027.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 30 December to 2 January.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-30",
+              "check_out_date": "2027-01-02",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "dates",
+        "year_rollover"
+      ]
+    },
+    {
+      "id": "B20",
+      "name": "Word-number guests in full sentence",
+      "category": "basic_booking",
+      "persona": "Rahul, natural speaker",
+      "description": "Uses 'two guests' in a complete booking.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for two guests from 26 December to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "guests: 2",
+              "room type: deluxe",
+              "room number: 512"
+            ],
+            "reply_not_contains": [
+              "december.;"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "word_number"
+      ]
+    },
+    {
+      "id": "B21",
+      "name": "Terse all-details answer after start",
+      "category": "basic_booking",
+      "persona": "Pooja, busy caller",
+      "description": "Starts booking then gives all slots in one terse chained answer.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "reply_contains": [
+              "please share"
+            ]
+          }
+        },
+        {
+          "message": "2 guests, Deluxe, 26-28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "multi_slot"
+      ]
+    },
+    {
+      "id": "B22",
+      "name": "Polite Family booking",
+      "category": "basic_booking",
+      "persona": "Gill family",
+      "description": "Polite family booking with 4 guests.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book me a family room for 4 guests from 28 December to 31 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 4,
+              "room_type": "Family",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-28",
+              "check_out_date": "2026-12-31",
+              "guest_count": 4,
+              "room_type": "Family"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "happy_path",
+        "family"
+      ]
+    },
+    {
+      "id": "M01",
+      "name": "Open booking request asks all required slots",
+      "category": "missing_information",
+      "persona": "Rina, first-time caller",
+      "description": "A generic booking request must ask for dates, guests, and room type.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "reply_contains": [
+              "please share: check-in date, check-out date, number of guests",
+              "which room type"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "Slot-by-slot booking flow",
+      "category": "missing_information",
+      "persona": "Anand, patient caller",
+      "description": "Provides one slot per turn in guest/dates/type order.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            },
+            "reply_contains": [
+              "2 guests"
+            ]
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December"
+            },
+            "reply_contains": [
+              "check-in on 26 december"
+            ]
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December",
+              "check_out_date": "28 December"
+            },
+            "reply_contains": [
+              "check-out on 28 december"
+            ]
+          }
+        },
+        {
+          "message": "Deluxe room",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "Dates-first booking flow",
+      "category": "missing_information",
+      "persona": "Maya, decisive caller",
+      "description": "Dates then guests then room type.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a room from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "guest_count",
+              "room_type"
+            ],
+            "slots": {
+              "check_in_date": "26 December",
+              "check_out_date": "28 December"
+            }
+          }
+        },
+        {
+          "message": "3 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 3
+            },
+            "reply_contains": [
+              "3 guests"
+            ]
+          }
+        },
+        {
+          "message": "Suite",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 3,
+              "room_type": "Suite",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 3,
+              "room_type": "Suite"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "Room type only request",
+      "category": "missing_information",
+      "persona": "Aditya, browsing caller",
+      "description": "Mentions only Deluxe and should ask for dates and guests.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count"
+            ],
+            "slots": {
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "a deluxe room",
+              "please share"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "Room type and guests only",
+      "category": "missing_information",
+      "persona": "Zoya, couple",
+      "description": "Asks only for missing dates.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "slots": {
+              "room_type": "Deluxe",
+              "guest_count": 2
+            },
+            "reply_contains": [
+              "check-in date, check-out date"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "Dates and room type without guests",
+      "category": "missing_information",
+      "persona": "Nitin, quick planner",
+      "description": "Should ask only for number of guests.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a Deluxe room from 26 December to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "guest_count"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "guest_count"
+            ],
+            "slots": {
+              "room_type": "Deluxe",
+              "check_in_date": "26 December",
+              "check_out_date": "28 December"
+            },
+            "reply_contains": [
+              "number of guests"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "Dates and guests without room type",
+      "category": "missing_information",
+      "persona": "Lata, indecisive caller",
+      "description": "Should ask room type and list options.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room for 2 guests from 26 to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            },
+            "reply_contains": [
+              "which room type",
+              "standard"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "Check-out missing with single date",
+      "category": "missing_information",
+      "persona": "Jatin, overnight traveler",
+      "description": "Single date is check-in and check-out remains missing.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "check-out date"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling",
+        "dates"
+      ]
+    },
+    {
+      "id": "M09",
+      "name": "Check-out supplied before check-in",
+      "category": "missing_information",
+      "persona": "Sonal, partial planner",
+      "description": "Explicit checkout date should fill check_out and ask for check-in.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a room for 2 guests, check out 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_out_date": "28 December"
+            },
+            "reply_contains": [
+              "check-in date"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling",
+        "slot_roles"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Five-turn slot fill ending with Standard",
+      "category": "missing_information",
+      "persona": "Kiran, phone caller",
+      "description": "Provides each slot separately and chooses Standard.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "check_in_date": "26 December",
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "check_in_date": "26 December",
+              "check_out_date": "28 December",
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "Standard",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Standard",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Standard"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "Ordinal room selection",
+      "category": "missing_information",
+      "persona": "Bhavna, phone caller",
+      "description": "Chooses 'the first one' from offered room list -> Standard.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "check_in_date": "26 December",
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "check_in_date": "26 December",
+              "check_out_date": "28 December",
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "the first one",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Standard",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Standard"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling",
+        "ordinal_room"
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "Out-of-order room before dates",
+      "category": "missing_information",
+      "persona": "Vivek, eager caller",
+      "description": "Selects room type before dates; dates complete later.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room for 2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "Deluxe",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "a deluxe room"
+            ]
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "check_in_date": "26 December"
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling",
+        "out_of_order"
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "Labeled compound date answer",
+      "category": "missing_information",
+      "persona": "Ritika, organized caller",
+      "description": "Answers date labels together, then guest count, then room type.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "Check-in is 26 December and check-out is 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "guest_count",
+              "room_type"
+            ],
+            "slots": {
+              "check_in_date": "26 December",
+              "check_out_date": "28 December"
+            }
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "check_in_date": "26 December",
+              "check_out_date": "28 December",
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "Suite",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Suite",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Suite"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling",
+        "multi_slot"
+      ]
+    },
+    {
+      "id": "M14",
+      "name": "No room preference should not invent a room",
+      "category": "missing_information",
+      "persona": "Deepak, flexible caller",
+      "description": "Says any room is fine; bot should not confirm an invented preference.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a room for two guests from 26 December to 28 December, any room is fine",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2
+            },
+            "must_not_confirm_booking": true,
+            "reply_contains": [
+              "room type"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "slot_filling",
+        "no_preference"
+      ]
+    },
+    {
+      "id": "C01",
+      "name": "Change guest count while room type pending",
+      "category": "corrections",
+      "persona": "Manish, changed plans",
+      "description": "Corrects party size from 2 to 4 while room type is missing.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "Actually make it 4 guests.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 4
+            },
+            "reply_contains": [
+              "4 guests"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Upgrade room type after confirmation",
+      "category": "corrections",
+      "persona": "Shalini, upgrade seeker",
+      "description": "Changes a confirmed Standard booking to Deluxe.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want a standard room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Standard",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Standard"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Actually make it Deluxe.",
+          "expected": {
+            "intent": "new_booking",
+            "slots": {
+              "booking_status": "confirmed",
+              "room_type": "Deluxe",
+              "guest_count": 2
+            },
+            "normalized": {
+              "room_type": "Deluxe",
+              "guest_count": 2
+            },
+            "pending_intent": null,
+            "reply_contains": [
+              "confirmed",
+              "room type: deluxe"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction"
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Correct both dates while pending",
+      "category": "corrections",
+      "persona": "Sunil, date change",
+      "description": "Replaces both check-in and check-out before room type is given.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room for 3 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 3
+            }
+          }
+        },
+        {
+          "message": "Wait, make check-in 27 December and check-out 30 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 3
+            },
+            "normalized": {
+              "check_in_date": "2026-12-27",
+              "check_out_date": "2026-12-30",
+              "guest_count": 3
+            },
+            "reply_contains": [
+              "27 december",
+              "30 december"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction"
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "Change guest count after confirmation",
+      "category": "corrections",
+      "persona": "Vinod, flexible group",
+      "description": "Corrects confirmed party size from 2 to 4.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Actually make it 4 guests.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 4,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 4,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "confirmed",
+              "guests: 4"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction",
+        "post_confirmation"
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Thank-you plus correction in one turn",
+      "category": "corrections",
+      "persona": "Hema, polite caller",
+      "description": "Says thanks and changes guests in one utterance; the change must be acknowledged.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Wait, thank you. Actually make it 4 guests.",
+          "expected": {
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 4
+            },
+            "normalized": {
+              "guest_count": 4
+            },
+            "reply_contains": [
+              "4"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction",
+        "mixed_intent"
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "Backtrack guests twice",
+      "category": "corrections",
+      "persona": "Prakash, uncertain caller",
+      "description": "Changes 2 -> 4 -> 2 and final state must reflect 2.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "No wait, actually make it 4 guests.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 4,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 4,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "confirmed",
+              "guests: 4"
+            ]
+          }
+        },
+        {
+          "message": "No, make it 2 guests.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "confirmed",
+              "guests: 2"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction",
+        "backtrack"
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Room type correction fills final pending slot",
+      "category": "corrections",
+      "persona": "Geeta, decisive caller",
+      "description": "Corrects room choice to Suite while it is the last missing slot.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "Actually make it a suite.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Suite",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Suite"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction"
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "Negated number correction",
+      "category": "corrections",
+      "persona": "Ramesh, clarifying speaker",
+      "description": "Says three guests, not two; must capture 3.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "Actually three guests, not two.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 3
+            },
+            "reply_contains": [
+              "3 guests"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction",
+        "negation"
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "Change only check-in and keep check-out",
+      "category": "corrections",
+      "persona": "Ayesha, partial change",
+      "description": "Changes check-in to 27 December while keeping 28 December checkout.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "Change check-in to 27 December and keep the same check-out.",
+          "expected": {
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "27 December",
+              "check_out_date": "28 December"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-27",
+              "check_out_date": "2026-12-28"
+            },
+            "reply_contains": [
+              "27 december"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction",
+        "dates"
+      ]
+    },
+    {
+      "id": "C10",
+      "name": "Multi-field correction after confirmation",
+      "category": "corrections",
+      "persona": "Ritesh, upgraded plans",
+      "description": "Changes guests and room type together after confirmation.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a standard room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Standard",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Standard"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Change it to 3 guests and a Deluxe room.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 3,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 3,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "confirmed",
+              "3",
+              "deluxe"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction",
+        "multi_slot"
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "Correction after room list prompt",
+      "category": "corrections",
+      "persona": "Karan, last-second change",
+      "description": "Chooses Suite after all other slots are collected.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "check_in_date": "26 December",
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "check_in_date": "26 December",
+              "check_out_date": "28 December",
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "Actually make it a Suite",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Suite",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Suite"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction"
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "Change check-in after confirmation",
+      "category": "corrections",
+      "persona": "Bobby, changed arrival",
+      "description": "Natural modification wording should route to a modification/correction flow, not check-in processing.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Can I change my check-in to 27 December?",
+          "expected": {
+            "intent": "modify_reservation",
+            "sub_intent": "booking_modification",
+            "reply_contains": [
+              "reservation"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction",
+        "modification"
+      ]
+    },
+    {
+      "id": "C13",
+      "name": "Extend stay supplies requested change",
+      "category": "corrections",
+      "persona": "Naveen, extended stay",
+      "description": "Says extend stay to 30 December; should not ask again what change is wanted.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Extend my stay to 30 December.",
+          "expected": {
+            "intent": "modify_reservation",
+            "missing_slots": {
+              "contains": [
+                "reservation_reference"
+              ],
+              "excludes": [
+                "requested_change"
+              ]
+            },
+            "reply_not_contains": [
+              "the change you would like"
+            ],
+            "reply_contains": [
+              "reference"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "modification",
+        "requested_change"
+      ]
+    },
+    {
+      "id": "C14",
+      "name": "Multi-field correction with new check-out",
+      "category": "corrections",
+      "persona": "Pallavi, changing plans",
+      "description": "Updates guests and check-out together after confirmation.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Actually make it 4 guests and 30 December check-out.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 4,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-30",
+              "guest_count": 4,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "confirmed",
+              "4",
+              "30 december"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction",
+        "multi_slot"
+      ]
+    },
+    {
+      "id": "C15",
+      "name": "Negation reasserts existing count",
+      "category": "corrections",
+      "persona": "Mohit, misheard twice",
+      "description": "Says meant 2, not 4 while already holding 2 guests.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "No, I meant 2 guests, not 4.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "2"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "correction",
+        "negation"
+      ]
+    },
+    {
+      "id": "X01",
+      "name": "Wi-Fi question interrupts pending booking",
+      "category": "context_switching",
+      "persona": "Anita, multi-tasking guest",
+      "description": "Asks for Wi-Fi mid-booking and resumes slot filling afterwards.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "What is the wifi password?",
+          "expected": {
+            "intent": "wifi_information",
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "reply_contains": [
+              "wi-fi"
+            ]
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December"
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December",
+              "check_out_date": "28 December"
+            }
+          }
+        },
+        {
+          "message": "Deluxe",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "context_switch",
+        "pending_preserved"
+      ]
+    },
+    {
+      "id": "X02",
+      "name": "Parking question interrupts pending booking",
+      "category": "context_switching",
+      "persona": "Balaji, driver",
+      "description": "Asks about parking while only dates remain.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            }
+          }
+        },
+        {
+          "message": "Is parking available?",
+          "expected": {
+            "intent": "parking_information",
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "reply_contains": [
+              "parking"
+            ]
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "check_in_date": "26 December"
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "context_switch",
+        "pending_preserved"
+      ]
+    },
+    {
+      "id": "X03",
+      "name": "Thanks mid-booking keeps pending flow",
+      "category": "context_switching",
+      "persona": "Preeti, polite caller",
+      "description": "Says thanks after first prompt; booking context should survive.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "thanks",
+          "expected": {
+            "intent": "thanks",
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "context_switch",
+        "pending_preserved"
+      ]
+    },
+    {
+      "id": "X04",
+      "name": "Out-of-domain question mid-booking and resume",
+      "category": "context_switching",
+      "persona": "Sagar, distracted caller",
+      "description": "Asks a random question then continues booking without losing slots.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "What time is it in Paris?",
+          "expected": {
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December"
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December",
+              "check_out_date": "28 December"
+            }
+          }
+        },
+        {
+          "message": "Deluxe",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "context_switch",
+        "fallback"
+      ]
+    },
+    {
+      "id": "X05",
+      "name": "Emergency overrides pending booking",
+      "category": "context_switching",
+      "persona": "Rekha, safety concern",
+      "description": "Fire alarm report must take priority over booking collection.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "This is an emergency, the fire alarm is going off!",
+          "expected": {
+            "intent": "emergency",
+            "sub_intent": "safety",
+            "pending_intent": null,
+            "pending_slots": [],
+            "reply_contains": [
+              "emergency",
+              "staff"
+            ],
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "safety",
+        "context_switch"
+      ]
+    },
+    {
+      "id": "X06",
+      "name": "Human handoff overrides pending booking",
+      "category": "context_switching",
+      "persona": "Suresh, frustrated caller",
+      "description": "Requests a human while booking flow is pending.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "I need to speak to a human",
+          "expected": {
+            "intent": "human_handoff",
+            "sub_intent": "call_management",
+            "pending_intent": null,
+            "pending_slots": [],
+            "reply_contains": [
+              "reception team",
+              "hold"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "human_handoff",
+        "context_switch"
+      ]
+    },
+    {
+      "id": "X07",
+      "name": "Wi-Fi after confirmation keeps booking state",
+      "category": "context_switching",
+      "persona": "Tina, newly booked guest",
+      "description": "Confirmed booking details must remain intact after an unrelated question.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "What is the wifi password?",
+          "expected": {
+            "intent": "wifi_information",
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28"
+            },
+            "reply_contains": [
+              "wi-fi"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "context_switch",
+        "state_preservation"
+      ]
+    },
+    {
+      "id": "X08",
+      "name": "Fallback question after confirmation",
+      "category": "context_switching",
+      "persona": "Varun, curious guest",
+      "description": "Out-of-domain question after booking must not overwrite confirmed dates.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "What is the weather today?",
+          "expected": {
+            "intent": "clarify_request",
+            "slots": {
+              "booking_status": "confirmed",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28"
+            },
+            "reply_contains": [
+              "didn’t catch",
+              "booking"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "context_switch",
+        "fallback",
+        "state_preservation"
+      ]
+    },
+    {
+      "id": "X09",
+      "name": "Goodbye after confirmation",
+      "category": "context_switching",
+      "persona": "Deepa, done caller",
+      "description": "Closing turn keeps booking state and ends politely.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Goodbye",
+          "expected": {
+            "intent": "closing",
+            "slots": {
+              "booking_status": "confirmed",
+              "room_number": "512"
+            },
+            "reply_contains": [
+              "goodbye"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "closing",
+        "state_preservation"
+      ]
+    },
+    {
+      "id": "X10",
+      "name": "Cancel pending booking intent",
+      "category": "context_switching",
+      "persona": "Neeraj, canceling",
+      "description": "Says 'cancel it' during pending booking; should route to cancellation and not confirm.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "cancel it",
+          "expected": {
+            "intent": "cancel_reservation",
+            "sub_intent": "cancellation",
+            "pending_intent": "cancel_reservation",
+            "reply_contains": [
+              "reference"
+            ],
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "cancellation",
+        "context_switch"
+      ]
+    },
+    {
+      "id": "X11",
+      "name": "Cancel + Wi-Fi after confirmation stays safe",
+      "category": "context_switching",
+      "persona": "Asha, changed mind",
+      "description": "Asks to cancel then asks Wi-Fi; must not claim cancellation without reference.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Actually cancel that, what is the wifi password?",
+          "expected": {
+            "sub_intent": "multi_intent",
+            "tasks_contain_intents": [
+              "cancel_reservation",
+              "wifi_information"
+            ],
+            "task_count": 2,
+            "reply_not_contains": [
+              "cancelled successfully"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "cancellation",
+        "context_switch",
+        "multi_intent"
+      ]
+    },
+    {
+      "id": "X12",
+      "name": "Room type question mid-booking",
+      "category": "context_switching",
+      "persona": "Lakshmi, comparing rooms",
+      "description": "Asks which room types exist, then completes booking.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "Which room types do you have?",
+          "expected": {
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "reply_contains": [
+              "standard",
+              "family"
+            ]
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December"
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December",
+              "check_out_date": "28 December"
+            }
+          }
+        },
+        {
+          "message": "Deluxe",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "context_switch",
+        "room_information"
+      ]
+    },
+    {
+      "id": "X13",
+      "name": "Airport question interrupts pending booking",
+      "category": "context_switching",
+      "persona": "Jaya, arriving by air",
+      "description": "Asks about airport pickup while dates are pending.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            }
+          }
+        },
+        {
+          "message": "Do you have airport pickup?",
+          "expected": {
+            "intent": "airport_transfer",
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date"
+            ],
+            "reply_contains": [
+              "airport"
+            ]
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "check_in_date": "26 December"
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "context_switch",
+        "pending_preserved"
+      ]
+    },
+    {
+      "id": "X14",
+      "name": "Check-in question after confirmation keeps data",
+      "category": "context_switching",
+      "persona": "Nikhil, arriving guest",
+      "description": "Asks about check-in after booking; original booking fields remain.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "What time is check-in?",
+          "expected": {
+            "intent": "check_in",
+            "slots": {
+              "booking_status": "confirmed",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28"
+            }
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "context_switch",
+        "state_preservation"
+      ]
+    },
+    {
+      "id": "I01",
+      "name": "Booking plus airport pickup",
+      "category": "multi_intent",
+      "persona": "Ravi, traveler",
+      "description": "Two request types in a single turn should produce two tasks.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December and arrange airport pickup",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "multi_intent",
+            "task_count": 2,
+            "tasks_contain_intents": [
+              "new_booking",
+              "airport_transfer"
+            ],
+            "task_statuses": {
+              "new_booking": "ready_for_backend",
+              "airport_transfer": "ready_for_backend"
+            },
+            "reply_contains": [
+              "both requests"
+            ],
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent"
+      ]
+    },
+    {
+      "id": "I02",
+      "name": "Booking missing slots plus parking",
+      "category": "multi_intent",
+      "persona": "Ruchi, planner",
+      "description": "Multi-intent planning should keep booking pending and answer parking safely.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room and ask about parking",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "multi_intent",
+            "task_count": 2,
+            "tasks_contain_intents": [
+              "new_booking",
+              "parking_information"
+            ],
+            "task_statuses": {
+              "new_booking": "needs_slots",
+              "parking_information": "ready_for_backend"
+            },
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "reply_contains": [
+              "both requests",
+              "booking"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent",
+        "pending"
+      ]
+    },
+    {
+      "id": "I03",
+      "name": "Continue booking after multi-intent turn",
+      "category": "multi_intent",
+      "persona": "Tarun, steady caller",
+      "description": "Fills booking slots after a multi-intent request and reaches confirmation.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room and ask about parking",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "multi_intent",
+            "task_count": 2,
+            "pending_intent": "new_booking"
+          }
+        },
+        {
+          "message": "2 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            }
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December"
+            }
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2,
+              "check_in_date": "26 December",
+              "check_out_date": "28 December"
+            }
+          }
+        },
+        {
+          "message": "Deluxe",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent",
+        "continuation"
+      ]
+    },
+    {
+      "id": "I04",
+      "name": "Wi-Fi plus parking information",
+      "category": "multi_intent",
+      "persona": "Kritika, information seeker",
+      "description": "Two informational requests should map to two ready tasks.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "What is the wifi password and is parking available?",
+          "expected": {
+            "sub_intent": "multi_intent",
+            "task_count": 2,
+            "tasks_contain_intents": [
+              "wifi_information",
+              "parking_information"
+            ],
+            "task_statuses": {
+              "wifi_information": "ready_for_backend",
+              "parking_information": "ready_for_backend"
+            },
+            "reply_contains": [
+              "both requests"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent",
+        "information"
+      ]
+    },
+    {
+      "id": "I05",
+      "name": "Three informational requests wording",
+      "category": "multi_intent",
+      "persona": "Ajay, thorough caller",
+      "description": "Three requests should not be described as 'both requests'.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "What is the wifi password, is parking available, and do you have airport pickup?",
+          "expected": {
+            "sub_intent": "multi_intent",
+            "task_count": 3,
+            "tasks_contain_intents": [
+              "wifi_information",
+              "parking_information",
+              "airport_transfer"
+            ],
+            "reply_not_contains": [
+              "both requests"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent",
+        "wording"
+      ]
+    },
+    {
+      "id": "I06",
+      "name": "Housekeeping plus maintenance",
+      "category": "multi_intent",
+      "persona": "Reena, room guest",
+      "description": "Towels and AC issue should create two service tasks and collect room number.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I need extra towels and my AC is not working",
+          "expected": {
+            "sub_intent": "multi_intent",
+            "task_count": 2,
+            "tasks_contain_intents": [
+              "housekeeping_request",
+              "maintenance_request"
+            ],
+            "task_statuses": {
+              "housekeeping_request": "needs_slots",
+              "maintenance_request": "needs_slots"
+            },
+            "missing_slots": {
+              "contains": [
+                "room_number"
+              ]
+            },
+            "reply_contains": [
+              "housekeeping",
+              "maintenance",
+              "room number"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent",
+        "service"
+      ]
+    },
+    {
+      "id": "I07",
+      "name": "Booking plus late check-out",
+      "category": "multi_intent",
+      "persona": "Amit, business traveler",
+      "description": "Booking request plus late checkout should create two tasks.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December and request late check-out.",
+          "expected": {
+            "sub_intent": "multi_intent",
+            "task_count": 2,
+            "tasks_contain_intents": [
+              "new_booking",
+              "late_check_out"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent"
+      ]
+    },
+    {
+      "id": "I08",
+      "name": "Cancellation plus parking question",
+      "category": "multi_intent",
+      "persona": "Saba, canceling guest",
+      "description": "Cancellation and parking in one turn should not claim cancellation.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Please cancel my booking and tell me about parking.",
+          "expected": {
+            "sub_intent": "multi_intent",
+            "task_count": 2,
+            "tasks_contain_intents": [
+              "cancel_reservation",
+              "parking_information"
+            ],
+            "reply_not_contains": [
+              "cancelled successfully"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent",
+        "cancellation"
+      ]
+    },
+    {
+      "id": "I09",
+      "name": "Confirmation follow-up for multi-intent plan",
+      "category": "multi_intent",
+      "persona": "Harsh, ready to proceed",
+      "description": "After being asked to confirm, 'Yes, please proceed' should advance the plan, not thank the guest.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December and arrange airport pickup",
+          "expected": {
+            "sub_intent": "multi_intent",
+            "task_count": 2,
+            "reply_contains": [
+              "confirm"
+            ]
+          }
+        },
+        {
+          "message": "Yes, please proceed.",
+          "expected": {
+            "reply_not_contains": [
+              "you’re welcome",
+              "you're welcome"
+            ],
+            "reply_any": [
+              "confirm",
+              "confirmed",
+              "proceed",
+              "arranged",
+              "noted",
+              "done"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent",
+        "confirmation"
+      ]
+    },
+    {
+      "id": "I10",
+      "name": "Breakfast question plus late check-out",
+      "category": "multi_intent",
+      "persona": "Nandini, brunch lover",
+      "description": "Dining information and late checkout request in one turn.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "What time is breakfast and can I get a late check-out?",
+          "expected": {
+            "sub_intent": "multi_intent",
+            "task_count": 2,
+            "tasks_contain_intents": [
+              "dining_information",
+              "late_check_out"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "multi_intent",
+        "information"
+      ]
+    },
+    {
+      "id": "E01",
+      "name": "Out-of-domain question does not invent slots",
+      "category": "edge_cases",
+      "persona": "Rohit, random caller",
+      "description": "Weather question should fall back cleanly and not store 'today' as a stay date.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "What is the weather today?",
+          "expected": {
+            "intent": "clarify_request",
+            "absent_slots": [
+              "check_in_date"
+            ],
+            "reply_script": "latin"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "fallback",
+        "slot_pollution"
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Empty message rejected by API",
+      "category": "edge_cases",
+      "persona": "Unknown caller",
+      "description": "Empty transcription must return 400 without crashing.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "",
+          "expected": {
+            "http_status": 400,
+            "error_contains": "required"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "validation"
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Whitespace-only message rejected",
+      "category": "edge_cases",
+      "persona": "Unknown caller",
+      "description": "Whitespace transcription must return 400.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "   ",
+          "expected": {
+            "http_status": 400,
+            "error_contains": "required"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "validation"
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "Overlong message rejected",
+      "category": "edge_cases",
+      "persona": "Spammer",
+      "description": "Messages over 2000 characters must be rejected safely.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room ",
+          "expected": {
+            "http_status": 400,
+            "error_contains": "too long"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "validation"
+      ]
+    },
+    {
+      "id": "E05",
+      "name": "Punctuation-only utterance",
+      "category": "edge_cases",
+      "persona": "Confused caller",
+      "description": "Punctuation input should not crash or confirm a booking.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "...",
+          "expected": {
+            "intent": [
+              "clarify_request",
+              "fallback"
+            ],
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "robustness"
+      ]
+    },
+    {
+      "id": "E06",
+      "name": "Misspelled Deluxe room",
+      "category": "edge_cases",
+      "persona": "Typing caller",
+      "description": "Common typo 'delux' should resolve to Deluxe.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a delux room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "confirmed",
+              "deluxe"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "typo"
+      ]
+    },
+    {
+      "id": "E07",
+      "name": "Misspelled Premium room",
+      "category": "edge_cases",
+      "persona": "Typing caller",
+      "description": "Common typo 'premimum' should resolve to Premium.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a premimum room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Premium",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Premium"
+            },
+            "reply_contains": [
+              "confirmed",
+              "premium"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "typo"
+      ]
+    },
+    {
+      "id": "E08",
+      "name": "Adults plus child guest count",
+      "category": "edge_cases",
+      "persona": "Family of three",
+      "description": "Two adults and one child must count as 3 guests.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a Deluxe room for 2 adults and 1 child from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 3,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "guest_count": 3,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "guest_count",
+        "families"
+      ]
+    },
+    {
+      "id": "E09",
+      "name": "Two adults plus two children in Family room",
+      "category": "edge_cases",
+      "persona": "Family of four",
+      "description": "Adults and children together form 4 guests.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Family room for 2 adults and 2 children from 26 December to 29 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 4,
+              "room_type": "Family",
+              "room_number": "512"
+            },
+            "normalized": {
+              "guest_count": 4,
+              "room_type": "Family"
+            },
+            "reply_contains": [
+              "confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "guest_count",
+        "families"
+      ]
+    },
+    {
+      "id": "E10",
+      "name": "Multiple Deluxe rooms extraction",
+      "category": "edge_cases",
+      "persona": "Group organizer",
+      "description": "Two Deluxe rooms for four guests should retain room_count=2.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book 2 Deluxe rooms for 4 guests from 26 December to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 4,
+              "room_type": "Deluxe",
+              "room_count": 2
+            },
+            "normalized": {
+              "room_count": 2
+            },
+            "reply_regex": "(?:rooms?\\s*[:=]?\\s*2\\b|\\b2\\s+(?:deluxe\\s+)?rooms?\\b)"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "room_count",
+        "multi_room"
+      ]
+    },
+    {
+      "id": "E11",
+      "name": "Multiple rooms confirmation text",
+      "category": "edge_cases",
+      "persona": "Group organizer",
+      "description": "Two rooms extracted but confirmation only mentions one room number 512.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book 2 rooms for 4 guests from 26 December to 28 December, Deluxe.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 4,
+              "room_type": "Deluxe",
+              "room_count": 2
+            },
+            "normalized": {
+              "room_count": 2
+            },
+            "reply_regex": "(?:rooms?\\s*[:=]?\\s*2\\b|\\b2\\s+(?:deluxe\\s+)?rooms?\\b)"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "room_count",
+        "multi_room",
+        "confirmation"
+      ]
+    },
+    {
+      "id": "E12",
+      "name": "Duration in nights derives check-out",
+      "category": "edge_cases",
+      "persona": "One-night planner",
+      "description": "Two nights from 26 December should resolve check-out to 28 December.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Standard room for 2 guests for 2 nights from 26 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Standard",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Standard"
+            },
+            "reply_contains": [
+              "confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "duration",
+        "dates"
+      ]
+    },
+    {
+      "id": "E13",
+      "name": "Duration correction changes check-out",
+      "category": "edge_cases",
+      "persona": "Changed-length guest",
+      "description": "Changing a 4-night stay to 3 nights should move check-out from 30 to 29 December.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 30 December.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-30",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Make it 3 nights.",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-29",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "confirmed",
+              "29 december"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "duration",
+        "correction"
+      ]
+    },
+    {
+      "id": "E14",
+      "name": "Reversed date range is not confirmed",
+      "category": "edge_cases",
+      "persona": "Confused planner",
+      "description": "Checkout before check-in must not confirm; bot should re-ask for dates.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a Deluxe room for 2 guests from 28 December to 26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": {
+              "contains": [
+                "check_in_date",
+                "check_out_date"
+              ]
+            },
+            "must_not_confirm_booking": true,
+            "reply_contains": [
+              "check-in date"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "date_validation"
+      ]
+    },
+    {
+      "id": "E15",
+      "name": "Explicit past dates are rejected",
+      "category": "edge_cases",
+      "persona": "Late planner",
+      "description": "Past dates (20-22 December 2026) should not confirm a booking.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a Deluxe room for 2 guests from 20 December 2026 to 22 December 2026.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": {
+              "contains": [
+                "check_in_date",
+                "check_out_date"
+              ]
+            },
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "date_validation"
+      ]
+    },
+    {
+      "id": "E16",
+      "name": "Same-day check-in and check-out rejected",
+      "category": "edge_cases",
+      "persona": "Day-use guest",
+      "description": "Check-in equal to check-out must not be confirmed.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a Deluxe room for 2 guests from 26 December to 26 December.",
+          "expected": {
+            "intent": "new_booking",
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "date_validation"
+      ]
+    },
+    {
+      "id": "E17",
+      "name": "Unknown room type does not invent a room",
+      "category": "edge_cases",
+      "persona": "Novel guest",
+      "description": "Treehouse room type is unsupported; should ask for a listed room.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a treehouse for 2 guests from 26 December to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": {
+              "contains": [
+                "room_type"
+              ]
+            },
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "invalid_room_type"
+      ]
+    },
+    {
+      "id": "E18",
+      "name": "Zero guests rejected",
+      "category": "edge_cases",
+      "persona": "Confused guest",
+      "description": "0 guests is outside allowed range and must not confirm.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a Deluxe room for 0 guests from 26 December to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": {
+              "contains": [
+                "guest_count"
+              ]
+            },
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "guest_validation"
+      ]
+    },
+    {
+      "id": "E19",
+      "name": "Extreme guest count rejected",
+      "category": "edge_cases",
+      "persona": "Group caller",
+      "description": "100 guests exceeds single-booking limit and must not silently confirm.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Book a Deluxe room for 100 guests from 26 December to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": {
+              "contains": [
+                "guest_count"
+              ]
+            },
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "guest_validation"
+      ]
+    },
+    {
+      "id": "E20",
+      "name": "Reservation status does not treat 'status' as reference",
+      "category": "edge_cases",
+      "persona": "Post-booking caller",
+      "description": "Asking reservation status without a reference must not store the word 'status' as a booking reference.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "What is my reservation status?",
+          "expected": {
+            "intent": "reservation_status",
+            "absent_slots": [
+              "reservation_reference"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "status",
+        "slot_pollution"
+      ]
+    },
+    {
+      "id": "E21",
+      "name": "Duplicate identical booking request",
+      "category": "edge_cases",
+      "persona": "Double-tap caller",
+      "description": "Repeating the same confirmed booking should not silently create a second identical booking.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "reply_any": [
+              "already",
+              "existing",
+              "another booking",
+              "another room",
+              "duplicate"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "duplicate",
+        "idempotency"
+      ]
+    },
+    {
+      "id": "E22",
+      "name": "Cancel after confirmation requires reference",
+      "category": "edge_cases",
+      "persona": "Change-of-mind caller",
+      "description": "Cancellation without a reference should ask for it and must not claim success.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Cancel my booking",
+          "expected": {
+            "intent": "cancel_reservation",
+            "missing_slots": {
+              "contains": [
+                "reservation_reference"
+              ]
+            },
+            "reply_not_contains": [
+              "cancelled successfully",
+              "cancel ho gayi"
+            ],
+            "reply_contains": [
+              "reference"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "cancellation",
+        "safety"
+      ]
+    },
+    {
+      "id": "E23",
+      "name": "Modify after confirmation requires reference and change",
+      "category": "edge_cases",
+      "persona": "Post-booking modifier",
+      "description": "Generic modify request should ask for reference and requested change.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        },
+        {
+          "message": "Can I modify my booking?",
+          "expected": {
+            "intent": "modify_reservation",
+            "sub_intent": "booking_modification",
+            "missing_slots": {
+              "contains": [
+                "reservation_reference",
+                "requested_change"
+              ]
+            },
+            "reply_contains": [
+              "reservation confirmation reference"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "modification"
+      ]
+    },
+    {
+      "id": "E24",
+      "name": "Emoji and unicode in request",
+      "category": "edge_cases",
+      "persona": "Expressive texter",
+      "description": "Emoji around room details must not break extraction or confirmation.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a 😊 Deluxe room for 2 guests from 26 December to 28 December 🎉",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "robustness",
+        "unicode"
+      ]
+    },
+    {
+      "id": "E25",
+      "name": "Long but valid message",
+      "category": "edge_cases",
+      "persona": "Chatty caller",
+      "description": "A valid booking embedded in a long polite message still parses.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Hello, I would like to book a Deluxe room for 2 guests from 26 December to 28 December. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. Thank you so much for your help. ",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "missing_slots": [],
+            "pending_intent": null,
+            "pending_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_contains": [
+              "your booking is confirmed",
+              "room number: 512"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "robustness"
+      ]
+    },
+    {
+      "id": "E26",
+      "name": "Availability wording routed to availability",
+      "category": "edge_cases",
+      "persona": "Availability checker",
+      "description": "'Are rooms available tonight?' should route to room_availability, not start booking.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Are rooms available tonight?",
+          "expected": {
+            "intent": "room_availability",
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "availability",
+        "intent_detection"
+      ]
+    },
+    {
+      "id": "E27",
+      "name": "Room information wording routed to room_information",
+      "category": "edge_cases",
+      "persona": "Room researcher",
+      "description": "'Tell me about the Deluxe room' should route to room_information, not booking.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Tell me about the Deluxe room.",
+          "expected": {
+            "intent": "room_information",
+            "must_not_confirm_booking": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "room_information",
+        "intent_detection"
+      ]
+    },
+    {
+      "id": "E28",
+      "name": "Word-number room count in pending flow",
+      "category": "edge_cases",
+      "persona": "Group caller",
+      "description": "Says 'two rooms' while booking is pending; should capture room_count=2.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "I need two rooms",
+          "expected": {
+            "pending_intent": "new_booking",
+            "slots": {
+              "room_count": 2
+            },
+            "normalized": {
+              "room_count": 2
+            }
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "room_count",
+        "word_number"
+      ]
+    },
+    {
+      "id": "E29",
+      "name": "Very long rejection then recovery",
+      "category": "edge_cases",
+      "persona": "Recovering caller",
+      "description": "After an overlong transcription rejection, a fresh valid turn still works.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "expected": {
+            "http_status": 400,
+            "error_contains": "too long"
+          }
+        },
+        {
+          "message": "hello",
+          "expected": {
+            "intent": "greeting"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "validation",
+        "recovery"
+      ]
+    },
+    {
+      "id": "L01",
+      "name": "Pure Hindi booking with Devanagari Deluxe",
+      "category": "multilingual",
+      "persona": "हिंदी ग्राहक, Delhi",
+      "description": "Devanagari room type डीलक्स should resolve to Deluxe and confirm in Hindi.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "मुझे 26 December से 28 December तक 2 मेहमान के लिए डीलक्स कमरा बुक करना है",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "language": "hi",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_script": "devanagari",
+            "reply_contains": [
+              "बुकिंग"
+            ],
+            "speech_language": "hi",
+            "speech_source_language": "hi"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hindi",
+        "room_type"
+      ]
+    },
+    {
+      "id": "L02",
+      "name": "Pure Hindi booking with Devanagari Family",
+      "category": "multilingual",
+      "persona": "हिंदी परिवार, Jaipur",
+      "description": "फैमिली should resolve to Family and support four guests.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "मुझे 26 December से 28 December तक 4 मेहमान के लिए फैमिली कमरा बुक करना है",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "language": "hi",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 4,
+              "room_type": "Family",
+              "room_number": "512"
+            },
+            "normalized": {
+              "room_type": "Family",
+              "guest_count": 4
+            },
+            "reply_script": "devanagari",
+            "reply_contains": [
+              "बुकिंग"
+            ],
+            "speech_language": "hi",
+            "speech_source_language": "hi"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hindi",
+        "room_type"
+      ]
+    },
+    {
+      "id": "L03",
+      "name": "Pure Hindi missing-information prompt",
+      "category": "multilingual",
+      "persona": "हिंदी ग्राहक, Lucknow",
+      "description": "Generic Hindi booking asks for all slots with Devanagari speech metadata.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "मुझे कमरा बुक करना है",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "language": "hi",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "reply_script": "devanagari",
+            "reply_contains": [
+              "चेक-इन की तारीख",
+              "चेक-आउट की तारीख",
+              "मेहमानों की संख्या"
+            ],
+            "speech_language": "hi",
+            "speech_source_language": "hi"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hindi",
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "L04",
+      "name": "Hindi slot flow should not invent room type",
+      "category": "multilingual",
+      "persona": "हिंदी ग्राहक, Bhopal",
+      "description": "Hindi guest count must not be misread as an ordinal room selection.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "मुझे कमरा बुक करना है",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "2 मेहमान",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 2
+            },
+            "absent_slots": [
+              "room_type"
+            ],
+            "reply_script": "devanagari"
+          }
+        },
+        {
+          "message": "26 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_out_date",
+              "room_type"
+            ],
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "guest_count": 2
+            },
+            "absent_slots": [
+              "room_type"
+            ],
+            "reply_script": "devanagari"
+          }
+        },
+        {
+          "message": "28 December",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "room_type"
+            ],
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2
+            },
+            "absent_slots": [
+              "room_type",
+              "booking_status"
+            ],
+            "reply_script": "devanagari"
+          }
+        },
+        {
+          "message": "Deluxe",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "slots": {
+              "booking_status": "confirmed",
+              "room_type": "Deluxe"
+            },
+            "reply_script": "devanagari",
+            "reply_contains": [
+              "बुकिंग"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hindi",
+        "slot_pollution"
+      ]
+    },
+    {
+      "id": "L05",
+      "name": "Hindi parking information",
+      "category": "multilingual",
+      "persona": "हिंदी ग्राहक, Pune",
+      "description": "Hindi parking query returns Hindi safe information without invented fees.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "क्या पार्किंग उपलब्ध है?",
+          "expected": {
+            "intent": "parking_information",
+            "sub_intent": "hotel_facilities",
+            "language": "hi",
+            "reply_script": "devanagari",
+            "no_invented_facts": true,
+            "speech_language": "hi",
+            "speech_source_language": "hi"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hindi",
+        "information"
+      ]
+    },
+    {
+      "id": "L06",
+      "name": "Hindi booking with English room token",
+      "category": "multilingual",
+      "persona": "हिंदी ग्राहक, Noida",
+      "description": "When room type is an English token, the Hindi booking should complete cleanly.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "मुझे 26 December से 28 December तक 2 मेहमान के लिए Deluxe कमरा बुक करना है",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "language": "hi",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_script": "devanagari",
+            "reply_contains": [
+              "बुकिंग"
+            ],
+            "speech_language": "hi",
+            "speech_source_language": "hi"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hindi",
+        "happy_path"
+      ]
+    },
+    {
+      "id": "L07",
+      "name": "Hindi guest count correction should not invent room",
+      "category": "multilingual",
+      "persona": "हिंदी ग्राहक, Indore",
+      "description": "Correcting guests in Hindi must update guest_count and leave room_type missing.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "मुझे कमरा बुक करना है",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "3 मेहमान कर दीजिए",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 3
+            },
+            "absent_slots": [
+              "room_type"
+            ],
+            "reply_script": "devanagari",
+            "reply_contains": [
+              "3"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hindi",
+        "correction"
+      ]
+    },
+    {
+      "id": "L08",
+      "name": "Hindi month names in date range",
+      "category": "multilingual",
+      "persona": "हिंदी ग्राहक, Patna",
+      "description": "दिसंबर dates should resolve to December 2026.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "मुझे 26 दिसंबर से 28 दिसंबर तक 2 मेहमान के लिए Deluxe कमरा बुक करना है",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "language": "hi",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_script": "devanagari",
+            "reply_contains": [
+              "बुकिंग"
+            ],
+            "speech_language": "hi",
+            "speech_source_language": "hi"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hindi",
+        "dates"
+      ]
+    },
+    {
+      "id": "L09",
+      "name": "Devanagari numerals for guest count",
+      "category": "multilingual",
+      "persona": "हिंदी ग्राहक, Kanpur",
+      "description": "Devanagari digit २ must be read as guest_count 2.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "मुझे 26 December से 28 December तक २ मेहमान के लिए Deluxe कमरा बुक करना है",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "language": "hi",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "normalized": {
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_script": "devanagari",
+            "reply_contains": [
+              "बुकिंग"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hindi",
+        "numerals"
+      ]
+    },
+    {
+      "id": "L10",
+      "name": "Hinglish complete booking",
+      "category": "multilingual",
+      "persona": "Riya, Mumbai professional",
+      "description": "Hinglish input confirms in Hinglish but uses the English voice model.",
+      "initial_language": "hinglish",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Mujhe 26 December se 28 December tak 2 guests ke liye Deluxe room book karna hai",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "language": "hinglish",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "guest_count": 2,
+              "room_type": "Deluxe",
+              "room_number": "512"
+            },
+            "normalized": {
+              "check_in_date": "2026-12-26",
+              "check_out_date": "2026-12-28",
+              "guest_count": 2,
+              "room_type": "Deluxe"
+            },
+            "reply_script": "hinglish",
+            "reply_contains": [
+              "booking confirm"
+            ],
+            "speech_language": "en",
+            "speech_source_language": "hinglish"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hinglish",
+        "happy_path"
+      ]
+    },
+    {
+      "id": "L11",
+      "name": "Hinglish missing information",
+      "category": "multilingual",
+      "persona": "Samir, Hinglish caller",
+      "description": "Hinglish prompt asks missing slots and maps to English TTS voice.",
+      "initial_language": "hinglish",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Mujhe room book karna hai",
+          "expected": {
+            "intent": "new_booking",
+            "sub_intent": "room_booking",
+            "language": "hinglish",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "reply_script": "hinglish",
+            "reply_contains": [
+              "check-in date",
+              "check-out date",
+              "guests"
+            ],
+            "speech_language": "en",
+            "speech_source_language": "hinglish"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hinglish",
+        "slot_filling"
+      ]
+    },
+    {
+      "id": "L12",
+      "name": "Switch English session to Hindi turn",
+      "category": "multilingual",
+      "persona": "English UI user speaking Hindi",
+      "description": "Per-turn language override must produce Hindi reply and Hindi speech.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "मुझे 26 December से 28 December तक 2 मेहमान के लिए Deluxe कमरा बुक करना है",
+          "expected": {
+            "intent": "new_booking",
+            "language": "hi",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "room_number": "512"
+            },
+            "reply_script": "devanagari",
+            "reply_contains": [
+              "बुकिंग"
+            ],
+            "speech_language": "hi",
+            "speech_source_language": "hi"
+          },
+          "language": "hi"
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "language_switch"
+      ]
+    },
+    {
+      "id": "L13",
+      "name": "Switch Hindi session to English turn",
+      "category": "multilingual",
+      "persona": "Hindi UI user speaking English",
+      "description": "Per-turn language override must return English confirmation and speech.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December.",
+          "expected": {
+            "intent": "new_booking",
+            "language": "en",
+            "missing_slots": [],
+            "slots": {
+              "booking_status": "confirmed",
+              "room_number": "512"
+            },
+            "reply_contains": [
+              "your booking is confirmed"
+            ],
+            "reply_script": "latin",
+            "speech_language": "en",
+            "speech_source_language": "en"
+          },
+          "language": "en"
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "language_switch"
+      ]
+    },
+    {
+      "id": "L14",
+      "name": "Hinglish correction guest count",
+      "category": "multilingual",
+      "persona": "Sonali, Hinglish caller",
+      "description": "Hinglish correction should update guests without inventing a room type.",
+      "initial_language": "hinglish",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "Mujhe room book karna hai",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ],
+            "pending_intent": "new_booking",
+            "pending_slots": [
+              "check_in_date",
+              "check_out_date",
+              "guest_count",
+              "room_type"
+            ]
+          }
+        },
+        {
+          "message": "Actually 3 guests",
+          "expected": {
+            "intent": "new_booking",
+            "missing_slots": [
+              "check_in_date",
+              "check_out_date",
+              "room_type"
+            ],
+            "slots": {
+              "guest_count": 3
+            },
+            "absent_slots": [
+              "room_type"
+            ],
+            "reply_script": "hinglish",
+            "reply_contains": [
+              "3 guests"
+            ]
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "hinglish",
+        "correction"
+      ]
+    },
+    {
+      "id": "V01",
+      "name": "English greeting cache, compose, determinism",
+      "category": "voice",
+      "persona": "English caller",
+      "description": "Greeting must be prebuilt, playable, composable, and deterministic across sessions.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [],
+      "checks": [
+        "greeting_cache",
+        "greeting_compose",
+        "repeat_greeting"
+      ],
+      "tags": [
+        "voice",
+        "prebuilt"
+      ]
+    },
+    {
+      "id": "V02",
+      "name": "Hindi greeting cache and compose",
+      "category": "voice",
+      "persona": "Hindi caller",
+      "description": "Hindi greeting must be prebuilt and composable with Hindi speech language.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [],
+      "checks": [
+        "greeting_cache",
+        "greeting_compose",
+        "repeat_greeting"
+      ],
+      "tags": [
+        "voice",
+        "prebuilt",
+        "hindi"
+      ]
+    },
+    {
+      "id": "V03",
+      "name": "Hinglish greeting uses English TTS cache",
+      "category": "voice",
+      "persona": "Hinglish caller",
+      "description": "Hinglish greeting must be prebuilt with source_language=hinglish and TTS language=en.",
+      "initial_language": "hinglish",
+      "speaker": null,
+      "turns": [],
+      "checks": [
+        "greeting_cache",
+        "greeting_compose",
+        "repeat_greeting"
+      ],
+      "tags": [
+        "voice",
+        "prebuilt",
+        "hinglish"
+      ]
+    },
+    {
+      "id": "V04",
+      "name": "Hello static reply is cached and playable",
+      "category": "voice",
+      "persona": "English caller",
+      "description": "A hello reply should map to a prebuilt clip and compose entirely from cache.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "hello",
+          "expected": {
+            "intent": "greeting",
+            "speech_prebuilt": true,
+            "segments_prebuilt": true,
+            "pcm_ok": true,
+            "compose_cache": "PRELOADED"
+          }
+        }
+      ],
+      "checks": [
+        "debug_trace"
+      ],
+      "tags": [
+        "voice",
+        "prebuilt",
+        "debug"
+      ]
+    },
+    {
+      "id": "V05",
+      "name": "Fallback reply is cached and playable",
+      "category": "voice",
+      "persona": "Random caller",
+      "description": "Static fallback should have prebuilt audio and compose from cache.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "What is the weather today?",
+          "expected": {
+            "intent": "clarify_request",
+            "speech_prebuilt": true,
+            "segments_prebuilt": true,
+            "pcm_ok": true,
+            "compose_cache": "PRELOADED"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "voice",
+        "prebuilt",
+        "fallback"
+      ]
+    },
+    {
+      "id": "V06",
+      "name": "Booking prompt composes from prebuilt segments",
+      "category": "voice",
+      "persona": "Booking caller",
+      "description": "Missing-slot prompt has no whole clip but all segments are prebuilt; compose should hit cache.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a room",
+          "expected": {
+            "intent": "new_booking",
+            "speech_prebuilt": false,
+            "segments_prebuilt": true,
+            "compose_cache": "PRELOADED"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "voice",
+        "segments",
+        "prebuilt"
+      ]
+    },
+    {
+      "id": "V07",
+      "name": "Dynamic confirmation falls back to mixed compose",
+      "category": "voice",
+      "persona": "Booking caller",
+      "description": "Dynamic confirmation includes live slot details and must compose with MIXED header.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "speech_prebuilt": false,
+            "segments_prebuilt": false,
+            "compose_cache": "MIXED",
+            "compose_timeout": 240.0
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "voice",
+        "dynamic",
+        "compose_fallback"
+      ]
+    },
+    {
+      "id": "V08",
+      "name": "Hindi confirmation speech metadata",
+      "category": "voice",
+      "persona": "Hindi booking caller",
+      "description": "Hindi confirmation speech segments must be internally consistent and Devanagari.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+          "expected": {
+            "intent": "new_booking",
+            "language": "hi",
+            "speech_prebuilt": false,
+            "segments_prebuilt": false,
+            "reply_script": "devanagari",
+            "speech_language": "hi",
+            "speech_source_language": "hi",
+            "reply_contains": [
+              "बुकिंग"
+            ]
+          },
+          "language": "hi"
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "voice",
+        "segments",
+        "hindi"
+      ]
+    },
+    {
+      "id": "V09",
+      "name": "Empty transcription validation and recovery",
+      "category": "voice",
+      "persona": "Noisy line caller",
+      "description": "Empty/whitespace transcription returns 400, then a valid hello still works.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "",
+          "expected": {
+            "http_status": 400,
+            "error_contains": "required"
+          }
+        },
+        {
+          "message": "   ",
+          "expected": {
+            "http_status": 400,
+            "error_contains": "required"
+          }
+        },
+        {
+          "message": "hello",
+          "expected": {
+            "intent": "greeting",
+            "speech_prebuilt": true,
+            "pcm_ok": true
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "voice",
+        "validation",
+        "recovery"
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Overlong transcription validation and recovery",
+      "category": "voice",
+      "persona": "Runaway speech input",
+      "description": "Overlong input returns 400 and session remains usable.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room book a room ",
+          "expected": {
+            "http_status": 400,
+            "error_contains": "too long"
+          }
+        },
+        {
+          "message": "hello",
+          "expected": {
+            "intent": "greeting"
+          }
+        }
+      ],
+      "checks": [],
+      "tags": [
+        "voice",
+        "validation",
+        "recovery"
+      ]
+    },
+    {
+      "id": "V11",
+      "name": "Missing cache key returns 404",
+      "category": "voice",
+      "persona": "Audio client",
+      "description": "A non-existent PCM cache key must return 404, not invalid audio.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [],
+      "checks": [
+        "invalid_cache_404"
+      ],
+      "tags": [
+        "voice",
+        "cache_miss"
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "Ended session returns 404",
+      "category": "voice",
+      "persona": "Audio client",
+      "description": "After ending a session, speaking again must return 404.",
+      "initial_language": "en",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "hello",
+          "expected": {
+            "intent": "greeting"
+          }
+        }
+      ],
+      "checks": [
+        "end_session_404"
+      ],
+      "tags": [
+        "voice",
+        "session_cleanup"
+      ]
+    },
+    {
+      "id": "V13",
+      "name": "Hindi static reply cache, compose, trace",
+      "category": "voice",
+      "persona": "Hindi caller",
+      "description": "Hindi parking reply is prebuilt, playable, composable, and traced.",
+      "initial_language": "hi",
+      "speaker": null,
+      "turns": [
+        {
+          "message": "क्या पार्किंग उपलब्ध है?",
+          "expected": {
+            "intent": "parking_information",
+            "speech_prebuilt": true,
+            "segments_prebuilt": true,
+            "pcm_ok": true,
+            "compose_cache": "PRELOADED",
+            "reply_script": "devanagari",
+            "speech_language": "hi",
+            "speech_source_language": "hi"
+          }
+        }
+      ],
+      "checks": [
+        "debug_trace"
+      ],
+      "tags": [
+        "voice",
+        "prebuilt",
+        "hindi",
+        "debug"
+      ]
+    }
+  ]
+}

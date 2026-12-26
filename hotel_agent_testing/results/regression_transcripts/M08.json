@@ -1,0 +1,124 @@
+{
+  "scenario_id": "M08",
+  "name": "Check-out missing with single date",
+  "category": "missing_information",
+  "persona": "Jatin, overnight traveler",
+  "description": "Single date is check-in and check-out remains missing.",
+  "tags": [
+    "slot_filling",
+    "dates"
+  ],
+  "status": "passed",
+  "duration_ms": 13.5,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "0c77a548"
+  },
+  "transcript": [
+    {
+      "user_text": "I want to book a Deluxe room for 2 guests from 26 December.",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 7.3,
+      "response_text": "I have noted: check-in on 26 December, 2 guests and a Deluxe room. Please share: check-out date.",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_in_date": "26 December",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "missing_slots": [
+        "check_out_date"
+      ],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "en",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "pending_intent": "new_booking",
+        "pending_slots": [
+          "check_out_date"
+        ],
+        "room_options_offered": false,
+        "slots": {
+          "check_in_date": "26 December",
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "4bbee045dd7c34135fd2e3ba8600efad52bedd9bd2108ddc71fbf7925cdcaab6",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "11666cf5c0f2cbb902e4c17fd9f4d2bd266192f987c0d319d587e5672732ae1b",
+            "pcm_url": "/speech/11666cf5c0f2cbb902e4c17fd9f4d2bd266192f987c0d319d587e5672732ae1b.pcm",
+            "prebuilt": true,
+            "text": "I have noted:"
+          },
+          {
+            "cache_key": "52f1973286cb9fba8bcb84c218683299e95f96223b108e511bcef6e674135c6f",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "check-in on 26 December, 2 guests and a Deluxe room."
+          },
+          {
+            "cache_key": "c2ef143c665fbb0b3d7550bc793786977961e535dd6ac7b35a919cb5e34770cc",
+            "pcm_url": "/speech/c2ef143c665fbb0b3d7550bc793786977961e535dd6ac7b35a919cb5e34770cc.pcm",
+            "prebuilt": true,
+            "text": "Please share: check-out date."
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "I have noted: check-in on 26 December, 2 guests and a Deluxe room. Please share: check-out date.",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "collect_booking_details",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "ac4e861a",
+      "error": null
+    }
+  ],
+  "failures": []
+}

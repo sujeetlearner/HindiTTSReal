@@ -1,0 +1,128 @@
+{
+  "scenario_id": "M09",
+  "name": "Check-out supplied before check-in",
+  "category": "missing_information",
+  "persona": "Sonal, partial planner",
+  "description": "Explicit checkout date should fill check_out and ask for check-in.",
+  "tags": [
+    "slot_filling",
+    "slot_roles"
+  ],
+  "status": "passed",
+  "duration_ms": 16.5,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "7a133235"
+  },
+  "transcript": [
+    {
+      "user_text": "Book a room for 2 guests, check out 28 December",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 6.5,
+      "response_text": "I have noted: check-out on 28 December and 2 guests. Please share: check-in date. We have five room types: Standard, comfortable for up to two guests; Deluxe, a larger room with a king or twin bed; Premium, an upgraded room with extra space; Suite, with a separate living area; and Family, spacious for families. Which room type would you like to choose?",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_out_date": "28 December",
+        "guest_count": 2
+      },
+      "missing_slots": [
+        "check_in_date",
+        "room_type"
+      ],
+      "normalized_slots": {
+        "check_out_date": "2026-12-28",
+        "guest_count": 2
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "en",
+        "normalized_slots": {
+          "check_out_date": "2026-12-28",
+          "guest_count": 2
+        },
+        "pending_intent": "new_booking",
+        "pending_slots": [
+          "check_in_date",
+          "room_type"
+        ],
+        "room_options_offered": true,
+        "slots": {
+          "check_out_date": "28 December",
+          "guest_count": 2
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "2ffd8f6f982ec1f765b67f0ed569a1761e633cd63a438cf6ffe164ef497674d2",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "11666cf5c0f2cbb902e4c17fd9f4d2bd266192f987c0d319d587e5672732ae1b",
+            "pcm_url": "/speech/11666cf5c0f2cbb902e4c17fd9f4d2bd266192f987c0d319d587e5672732ae1b.pcm",
+            "prebuilt": true,
+            "text": "I have noted:"
+          },
+          {
+            "cache_key": "37e14f3533fbc3d34cfdc6398241182c8ecabc2e153f3da2df74748715f5c99c",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "check-out on 28 December and 2 guests."
+          },
+          {
+            "cache_key": "0d2b2a0c3ea67a62c629fb1529d51b20809e06e5c2e3b90b353cb3b95119d447",
+            "pcm_url": "/speech/0d2b2a0c3ea67a62c629fb1529d51b20809e06e5c2e3b90b353cb3b95119d447.pcm",
+            "prebuilt": true,
+            "text": "Please share: check-in date."
+          },
+          {
+            "cache_key": "9a010c215f888d47e08cacf07f40ef39a17a59f8e4fc782108ab251e8286cdae",
+            "pcm_url": "/speech/9a010c215f888d47e08cacf07f40ef39a17a59f8e4fc782108ab251e8286cdae.pcm",
+            "prebuilt": true,
+            "text": "We have five room types: Standard, comfortable for up to two guests; Deluxe, a larger room with a king or twin bed; Premium, an upgraded room with extra space; Suite, with a separate living area; and Family, spacious for families. Which room type would you like to choose?"
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "I have noted: check-out on 28 December and 2 guests. Please share: check-in date. We have five room types: Standard, comfortable for up to two guests; Deluxe, a larger room with a king or twin bed; Premium, an upgraded room with extra space; Suite, with a separate living area; and Family, spacious for families. Which room type would you like to choose?",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "collect_booking_details",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "7b3f989e",
+      "error": null
+    }
+  ],
+  "failures": []
+}

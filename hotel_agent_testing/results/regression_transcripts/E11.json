@@ -1,0 +1,131 @@
+{
+  "scenario_id": "E11",
+  "name": "Multiple rooms confirmation text",
+  "category": "edge_cases",
+  "persona": "Group organizer",
+  "description": "Two rooms extracted but confirmation only mentions one room number 512.",
+  "tags": [
+    "room_count",
+    "multi_room",
+    "confirmation"
+  ],
+  "status": "passed",
+  "duration_ms": 24.5,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "bba33dd5"
+  },
+  "transcript": [
+    {
+      "user_text": "I want to book 2 rooms for 4 guests from 26 December to 28 December, Deluxe.",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 12.5,
+      "response_text": "Your booking is confirmed. Check-in: 26 December; check-out: 28 December; guests: 4; rooms: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_in_date": "26 December",
+        "check_out_date": "28 December",
+        "guest_count": 4,
+        "room_count": 2,
+        "room_type": "Deluxe"
+      },
+      "missing_slots": [],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "check_out_date": "2026-12-28",
+        "guest_count": 4,
+        "room_count": 2,
+        "room_type": "Deluxe"
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "en",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "check_out_date": "2026-12-28",
+          "guest_count": 4,
+          "room_count": 2,
+          "room_type": "Deluxe"
+        },
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {
+          "booking_status": "confirmed",
+          "check_in_date": "26 December",
+          "check_out_date": "28 December",
+          "guest_count": 4,
+          "room_count": 2,
+          "room_number": "512",
+          "room_type": "Deluxe"
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "10e61b580c8d1cb04d304d8e208b8f697b5b0f6c03e1839fa778bb7be5d6d8b2",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "cb5dca709173bdbeaeae287970a3f7830b6b082ce8d3bbcb89d0bf64d4342b54",
+            "pcm_url": "/speech/cb5dca709173bdbeaeae287970a3f7830b6b082ce8d3bbcb89d0bf64d4342b54.pcm",
+            "prebuilt": true,
+            "text": "Your booking is confirmed."
+          },
+          {
+            "cache_key": "322f6cd55f9e5625ec0988c42125490381884d8ff734c35a17caa13607aa3d41",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "Check-in: 26 December; check-out: 28 December; guests: 4; rooms: 2; room type: Deluxe; room number: 512."
+          },
+          {
+            "cache_key": "39ae214688975a276bbab8538ce966e4151b76bfc5c1e41e648f00a88e5446f7",
+            "pcm_url": "/speech/39ae214688975a276bbab8538ce966e4151b76bfc5c1e41e648f00a88e5446f7.pcm",
+            "prebuilt": true,
+            "text": "Thank you for calling the hotel. We look forward to welcoming you. Goodbye!"
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "Your booking is confirmed. Check-in: 26 December; check-out: 28 December; guests: 4; rooms: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "confirm_booking_and_close",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": true,
+      "debug_trace_id": "3ddd74b2",
+      "error": null
+    }
+  ],
+  "failures": []
+}

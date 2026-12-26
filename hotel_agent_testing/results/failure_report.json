@@ -1,0 +1,581 @@
+{
+  "summary": {
+    "total_scenarios": 131,
+    "passed": 93,
+    "failed": 38,
+    "total_failure_assertions": 117,
+    "failed_by_category": {
+      "basic_booking": 8,
+      "missing_information": 1,
+      "corrections": 5,
+      "context_switching": 2,
+      "multi_intent": 2,
+      "edge_cases": 15,
+      "multilingual": 5
+    },
+    "failure_kinds": {
+      "missing_slots": 13,
+      "reply_not_contains.december.;": 8,
+      "intent": 8,
+      "pending_slots": 8,
+      "pending_intent": 7,
+      "slots.booking_status": 7,
+      "slots.room_type": 6,
+      "slots.room_number": 6,
+      "reply_contains.confirmed": 5,
+      "sub_intent": 4,
+      "slots.guest_count": 4,
+      "normalized.room_type": 4,
+      "reply_contains.बुकिंग": 4,
+      "absent_slots.room_type": 4,
+      "normalized.check_out_date": 3,
+      "reply_any": 2,
+      "normalized.guest_count": 2,
+      "slots.room_count": 2,
+      "normalized.room_count": 2,
+      "reply_regex": 2,
+      "reply_contains.room number": 2,
+      "slots.check_out_date": 1,
+      "reply_contains.room type": 1,
+      "reply_contains.4": 1,
+      "reply_contains.3": 1,
+      "reply_contains.deluxe": 1,
+      "reply_not_contains.the change you would like": 1,
+      "reply_not_contains.both requests": 1,
+      "reply_not_contains.you’re welcome": 1,
+      "absent_slots.check_in_date": 1,
+      "reply_contains.29 december": 1,
+      "absent_slots.reservation_reference": 1,
+      "reply_contains.your booking is confirmed": 1,
+      "absent_slots.booking_status": 1,
+      "normalized.check_in_date": 1
+    },
+    "seed_fixing_priority": true
+  },
+  "findings": [
+    {
+      "id": "F13",
+      "area": "multilingual_slots",
+      "severity": "high",
+      "root_cause": "Hindi utterance is not normalized for deterministic extraction; ordinal/number parsing can also fill the wrong pending room_type when Devanagari guest text is present.",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_extractor.py",
+        "webapp/hotel_dates.py",
+        "webapp/hotel_normalization.py"
+      ],
+      "suggested_fix": "Guard ordinal room selection from guest-count/devanagari tokens and normalize Hindi room/date/numeral vocabulary before extraction.",
+      "affected_scenarios": [
+        "L01",
+        "L02",
+        "L04",
+        "L07",
+        "L08"
+      ],
+      "failure_count": 23,
+      "failure_kinds": {
+        "missing_slots": 6,
+        "slots.booking_status": 3,
+        "slots.room_type": 2,
+        "normalized.room_type": 2,
+        "reply_contains.बुकिंग": 4,
+        "pending_slots": 1,
+        "absent_slots.room_type": 4,
+        "absent_slots.booking_status": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "L01",
+          "failure": "turn[1] missing_slots: expected=[] actual=['room_type']"
+        },
+        {
+          "scenario_id": "L01",
+          "failure": "turn[1] slots.booking_status: expected='confirmed' actual=None"
+        },
+        {
+          "scenario_id": "L01",
+          "failure": "turn[1] slots.room_type: expected='Deluxe' actual=None"
+        },
+        {
+          "scenario_id": "L01",
+          "failure": "turn[1] normalized.room_type: expected='Deluxe' actual=None"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "area": "state_consistency",
+      "severity": "high",
+      "root_cause": "Thanks mid-booking clears pending booking context.",
+      "likely_files": [
+        "webapp/app.py"
+      ],
+      "suggested_fix": "Preserve pending booking on social acknowledgements; answer thanks and remind of missing slots.",
+      "affected_scenarios": [
+        "X03"
+      ],
+      "failure_count": 6,
+      "failure_kinds": {
+        "pending_intent": 2,
+        "pending_slots": 2,
+        "intent": 1,
+        "missing_slots": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "X03",
+          "failure": "turn[2] pending_intent: expected='new_booking' actual=None"
+        },
+        {
+          "scenario_id": "X03",
+          "failure": "turn[2] pending_slots: expected=['check_in_date', 'check_out_date', 'guest_count', 'room_type'] actual=[]"
+        },
+        {
+          "scenario_id": "X03",
+          "failure": "turn[3] intent: expected='new_booking' actual='clarify_request'"
+        },
+        {
+          "scenario_id": "X03",
+          "failure": "turn[3] missing_slots: expected=['check_in_date', 'check_out_date', 'room_type'] actual=[]"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "area": "slot_extraction",
+      "severity": "high",
+      "root_cause": "Guest-count extraction ignores children in mixed adult/child phrases.",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_extractor.py"
+      ],
+      "suggested_fix": "Count children in total guests or explicitly clarify policy before confirming.",
+      "affected_scenarios": [
+        "E08",
+        "E09"
+      ],
+      "failure_count": 4,
+      "failure_kinds": {
+        "slots.guest_count": 2,
+        "normalized.guest_count": 2
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "E08",
+          "failure": "turn[1] slots.guest_count: expected=3 actual=2"
+        },
+        {
+          "scenario_id": "E08",
+          "failure": "turn[1] normalized.guest_count: expected=3 actual=2"
+        },
+        {
+          "scenario_id": "E09",
+          "failure": "turn[1] slots.guest_count: expected=4 actual=2"
+        },
+        {
+          "scenario_id": "E09",
+          "failure": "turn[1] normalized.guest_count: expected=4 actual=2"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "area": "state_consistency",
+      "severity": "high",
+      "root_cause": "Modification flow either routes incorrectly or mutates confirmed slot state before reference verification.",
+      "likely_files": [
+        "webapp/hotel_extractor.py",
+        "webapp/app.py",
+        "webapp/hotel_response_pool.py"
+      ],
+      "suggested_fix": "Route confirmed-booking change questions to modify_reservation and defer slot mutation until verification.",
+      "affected_scenarios": [
+        "C12"
+      ],
+      "failure_count": 2,
+      "failure_kinds": {
+        "intent": 1,
+        "sub_intent": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "C12",
+          "failure": "turn[2] intent: expected='modify_reservation' actual='check_in'"
+        },
+        {
+          "scenario_id": "C12",
+          "failure": "turn[2] sub_intent: expected='booking_modification' actual='arrival_and_departure'"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "area": "state_consistency",
+      "severity": "high",
+      "root_cause": "Extend-stay request mutates check_out_date while also asking for requested_change and reference.",
+      "likely_files": [
+        "webapp/hotel_extractor.py",
+        "webapp/app.py"
+      ],
+      "suggested_fix": "Infer requested_change from explicit extension and avoid mutating confirmed booking until verified.",
+      "affected_scenarios": [
+        "C13"
+      ],
+      "failure_count": 2,
+      "failure_kinds": {
+        "missing_slots": 1,
+        "reply_not_contains.the change you would like": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "C13",
+          "failure": "turn[2] missing_slots: expected={'contains': ['reservation_reference'], 'excludes': ['requested_change']} actual=['requested_change', 'reservation_reference']"
+        },
+        {
+          "scenario_id": "C13",
+          "failure": "turn[2] reply_not_contains.the change you would like: expected='not the change you would like' actual='I can check whether that reservation change can be made. Changes depend on the booking and availability. Please share: reservation confirmation reference, the change you would like.'"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "area": "state_consistency",
+      "severity": "high",
+      "root_cause": "Reservation-status phrasing yields a bogus reservation_reference instead of asking for a real reference.",
+      "likely_files": [
+        "webapp/hotel_extractor.py",
+        "webapp/hotel_slots.py",
+        "webapp/app.py"
+      ],
+      "suggested_fix": "Do not extract generic status words as reservation_reference; require a reference-like token.",
+      "affected_scenarios": [
+        "E20"
+      ],
+      "failure_count": 1,
+      "failure_kinds": {
+        "absent_slots.reservation_reference": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "E20",
+          "failure": "turn[2] absent_slots.reservation_reference: expected='absent' actual={'slots': 'status', 'normalized': 'STATUS'}"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "area": "slot_extraction",
+      "severity": "medium",
+      "root_cause": "Room-type typo aliases are normalized but not matched by extractor patterns.",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_normalization.py"
+      ],
+      "suggested_fix": "Apply room alias normalization during extraction or expand typo aliases.",
+      "affected_scenarios": [
+        "B01",
+        "B13",
+        "B17",
+        "B18",
+        "B20",
+        "M06",
+        "C02",
+        "C05",
+        "C10",
+        "X13",
+        "I09",
+        "E06",
+        "E07",
+        "E25",
+        "E27"
+      ],
+      "failure_count": 49,
+      "failure_kinds": {
+        "reply_not_contains.december.;": 5,
+        "slots.check_out_date": 1,
+        "intent": 4,
+        "reply_contains.confirmed": 4,
+        "reply_contains.room type": 1,
+        "reply_contains.4": 1,
+        "sub_intent": 2,
+        "missing_slots": 3,
+        "pending_intent": 4,
+        "pending_slots": 4,
+        "slots.guest_count": 2,
+        "slots.room_type": 4,
+        "reply_contains.3": 1,
+        "reply_contains.deluxe": 1,
+        "reply_any": 1,
+        "reply_not_contains.you’re welcome": 1,
+        "slots.booking_status": 3,
+        "slots.room_number": 3,
+        "normalized.room_type": 2,
+        "reply_contains.your booking is confirmed": 1,
+        "reply_contains.room number": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "B01",
+          "failure": "turn[1] reply_not_contains.december.;: expected='not december.;' actual='Your booking is confirmed. Check-in: 26 December; check-out: 28 December.; guests: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        },
+        {
+          "scenario_id": "B13",
+          "failure": "turn[1] reply_not_contains.december.;: expected='not december.;' actual='Your booking is confirmed. Check-in: 26th of December; check-out: 28th of December.; guests: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        },
+        {
+          "scenario_id": "B17",
+          "failure": "turn[1] reply_not_contains.december.;: expected='not december.;' actual='Your booking is confirmed. Check-in: tomorrow; check-out: 28 December.; guests: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        },
+        {
+          "scenario_id": "B18",
+          "failure": "turn[1] reply_not_contains.december.;: expected='not december.;' actual='Your booking is confirmed. Check-in: today; check-out: 28 December.; guests: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "area": "slot_extraction",
+      "severity": "medium",
+      "root_cause": "Duration/nights phrasing is not converted into a check-out date or clarification.",
+      "likely_files": [
+        "webapp/hotel_dates.py",
+        "webapp/hotel_extractor.py"
+      ],
+      "suggested_fix": "Support duration phrases relative to check-in and preserve inferred dates.",
+      "affected_scenarios": [
+        "E12",
+        "E13"
+      ],
+      "failure_count": 10,
+      "failure_kinds": {
+        "missing_slots": 1,
+        "pending_intent": 1,
+        "pending_slots": 1,
+        "slots.booking_status": 1,
+        "slots.room_number": 1,
+        "normalized.check_out_date": 2,
+        "reply_contains.confirmed": 1,
+        "reply_contains.room number": 1,
+        "reply_contains.29 december": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "E12",
+          "failure": "turn[1] missing_slots: expected=[] actual=['check_out_date']"
+        },
+        {
+          "scenario_id": "E12",
+          "failure": "turn[1] pending_intent: expected=None actual='new_booking'"
+        },
+        {
+          "scenario_id": "E12",
+          "failure": "turn[1] pending_slots: expected=[] actual=['check_out_date']"
+        },
+        {
+          "scenario_id": "E12",
+          "failure": "turn[1] slots.booking_status: expected='confirmed' actual=None"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "area": "multilingual",
+      "severity": "medium",
+      "root_cause": "Hindi multilingual extraction or response selection is incomplete.",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_dates.py",
+        "webapp/hotel_extractor.py"
+      ],
+      "suggested_fix": "Normalize Hindi terms/numbers/dates and verify language-specific reply script.",
+      "affected_scenarios": [
+        "L01",
+        "L02",
+        "L04",
+        "L08"
+      ],
+      "failure_count": 7,
+      "failure_kinds": {
+        "slots.room_number": 2,
+        "intent": 1,
+        "sub_intent": 1,
+        "missing_slots": 1,
+        "normalized.check_in_date": 1,
+        "normalized.check_out_date": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "L01",
+          "failure": "turn[1] slots.room_number: expected='512' actual=None"
+        },
+        {
+          "scenario_id": "L02",
+          "failure": "turn[1] slots.room_number: expected='512' actual=None"
+        },
+        {
+          "scenario_id": "L04",
+          "failure": "turn[5] intent: expected='new_booking' actual='room_information'"
+        },
+        {
+          "scenario_id": "L04",
+          "failure": "turn[5] sub_intent: expected='room_booking' actual='room_information'"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "area": "slot_extraction",
+      "severity": "medium",
+      "root_cause": "Room count is missed or omitted from confirmation.",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_booking_responses.py"
+      ],
+      "suggested_fix": "Extract numeric/word room counts consistently and surface them safely in booking details.",
+      "affected_scenarios": [
+        "E10",
+        "E11",
+        "E28"
+      ],
+      "failure_count": 6,
+      "failure_kinds": {
+        "slots.room_count": 2,
+        "normalized.room_count": 2,
+        "reply_regex": 2
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "E10",
+          "failure": "turn[1] slots.room_count: expected=2 actual=None"
+        },
+        {
+          "scenario_id": "E10",
+          "failure": "turn[1] normalized.room_count: expected=2 actual=None"
+        },
+        {
+          "scenario_id": "E10",
+          "failure": "turn[1] reply_regex: expected='(?:rooms?\\\\s*[:=]?\\\\s*2\\\\b|\\\\b2\\\\s+(?:deluxe\\\\s+)?rooms?\\\\b)' actual='Your booking is confirmed. Check-in: 26 December; check-out: 28 December.; guests: 4; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        },
+        {
+          "scenario_id": "E11",
+          "failure": "turn[1] reply_regex: expected='(?:rooms?\\\\s*[:=]?\\\\s*2\\\\b|\\\\b2\\\\s+(?:deluxe\\\\s+)?rooms?\\\\b)' actual='Your booking is confirmed. Check-in: 26 December; check-out: 28 December; guests: 4; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "area": "response_quality",
+      "severity": "medium",
+      "root_cause": "Punctuation/response constraints are violated by raw slot interpolation.",
+      "likely_files": [
+        "webapp/hotel_booking_responses.py",
+        "webapp/hotel_extractor.py",
+        "webapp/hotel_dates.py"
+      ],
+      "suggested_fix": "Strip trailing sentence punctuation from extracted slot values before response templating.",
+      "affected_scenarios": [
+        "B03",
+        "B08",
+        "B09"
+      ],
+      "failure_count": 3,
+      "failure_kinds": {
+        "reply_not_contains.december.;": 3
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "B03",
+          "failure": "turn[1] reply_not_contains.december.;: expected='not december.;' actual='Your booking is confirmed. Check-in: 27 December; check-out: 30 December.; guests: 3; room type: Suite; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        },
+        {
+          "scenario_id": "B08",
+          "failure": "turn[1] reply_not_contains.december.;: expected='not december.;' actual='Your booking is confirmed. Check-in: 26 December; check-out: 28 December.; guests: 2; room type: Standard; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        },
+        {
+          "scenario_id": "B09",
+          "failure": "turn[1] reply_not_contains.december.;: expected='not december.;' actual='Your booking is confirmed. Check-in: 27 December; check-out: 29 December.; guests: 2; room type: Premium; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "area": "intent_routing",
+      "severity": "medium",
+      "root_cause": "Availability/room-information wording is misrouted to new_booking.",
+      "likely_files": [
+        "webapp/hotel_response_pool.py",
+        "intent/intent_classifier.py",
+        "webapp/app.py"
+      ],
+      "suggested_fix": "Improve trigger priority/semantic routing for room availability and room information.",
+      "affected_scenarios": [
+        "I05",
+        "E26"
+      ],
+      "failure_count": 2,
+      "failure_kinds": {
+        "reply_not_contains.both requests": 1,
+        "intent": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "I05",
+          "failure": "turn[1] reply_not_contains.both requests: expected='not both requests' actual='I can help with both requests. Got it. I have noted those details and will pass them to the team. Please confirm before I proceed with this request.'"
+        },
+        {
+          "scenario_id": "E26",
+          "failure": "turn[1] intent: expected='room_availability' actual='new_booking'"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "area": "slot_pollution",
+      "severity": "medium",
+      "root_cause": "Fallback clarification stores date/slot data from an unrelated utterance.",
+      "likely_files": [
+        "webapp/app.py",
+        "webapp/hotel_extractor.py"
+      ],
+      "suggested_fix": "Do not merge extracted slots on clarify_request fallback unless pending slot fill is valid.",
+      "affected_scenarios": [
+        "E01"
+      ],
+      "failure_count": 1,
+      "failure_kinds": {
+        "absent_slots.check_in_date": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "E01",
+          "failure": "turn[1] absent_slots.check_in_date: expected='absent' actual={'slots': 'today', 'normalized': '2026-12-25'}"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "area": "booking_flow",
+      "severity": "medium",
+      "root_cause": "Repeated identical complete booking request is confirmed again; no duplicate guard.",
+      "likely_files": [
+        "webapp/app.py"
+      ],
+      "suggested_fix": "Detect already-confirmed session and return a clear duplicate/status response instead of reconfirming.",
+      "affected_scenarios": [
+        "E21"
+      ],
+      "failure_count": 1,
+      "failure_kinds": {
+        "reply_any": 1
+      },
+      "sample_failures": [
+        {
+          "scenario_id": "E21",
+          "failure": "turn[2] reply_any: expected=['already', 'existing', 'another booking', 'another room', 'duplicate'] actual='Your booking is confirmed. Check-in: 26 December; check-out: 28 December; guests: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!'"
+        }
+      ]
+    }
+  ],
+  "llm_available": false,
+  "llm_advisory": null
+}

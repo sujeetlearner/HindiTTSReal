@@ -1,0 +1,126 @@
+{
+  "scenario_id": "L08",
+  "name": "Hindi month names in date range",
+  "category": "multilingual",
+  "persona": "हिंदी ग्राहक, Patna",
+  "description": "दिसंबर dates should resolve to December 2026.",
+  "tags": [
+    "hindi",
+    "dates"
+  ],
+  "status": "passed",
+  "duration_ms": 9.6,
+  "greeting": {
+    "response_text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "hi",
+    "speech": {
+      "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+      "compose_url": "/speech/compose",
+      "language": "hi",
+      "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+          "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+          "prebuilt": true,
+          "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "hi",
+      "stream_url": "/stream",
+      "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "8b287f28"
+  },
+  "transcript": [
+    {
+      "user_text": "मुझे 26 दिसंबर से 28 दिसंबर तक 2 मेहमान के लिए Deluxe कमरा बुक करना है",
+      "language": "hi",
+      "http_status": 200,
+      "latency_ms": 3.9,
+      "response_text": "आपकी बुकिंग पक्की हो गई है। चेक-इन: 26 दिसंबर; चेक-आउट: 28 दिसंबर; मेहमान: 2; कमरे का प्रकार: Deluxe; कमरा नंबर: 512। the hotel में कॉल करने के लिए धन्यवाद। फिर मिलेंगे, नमस्ते!",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_in_date": "26 दिसंबर",
+        "check_out_date": "28 दिसंबर",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "missing_slots": [],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "check_out_date": "2026-12-28",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "hi",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "check_out_date": "2026-12-28",
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {
+          "booking_status": "confirmed",
+          "check_in_date": "26 दिसंबर",
+          "check_out_date": "28 दिसंबर",
+          "guest_count": 2,
+          "room_number": "512",
+          "room_type": "Deluxe"
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "210d4db815b45729b870f039834998f301feaf56bc8a69daa30226513c4cda35",
+        "compose_url": "/speech/compose",
+        "language": "hi",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "14000fdc51fa1299cef6d9c2a973735a525c82a2c1e9ee9a053803ee66ea1e93",
+            "pcm_url": "/speech/14000fdc51fa1299cef6d9c2a973735a525c82a2c1e9ee9a053803ee66ea1e93.pcm",
+            "prebuilt": true,
+            "text": "आपकी बुकिंग पक्की हो गई है।"
+          },
+          {
+            "cache_key": "290dadf132e6e0ce4e70140027a47ddf8a41315b84d5b9c09125b23a6afc2e16",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "चेक-इन: 26 दिसंबर; चेक-आउट: 28 दिसंबर; मेहमान: 2; कमरे का प्रकार: Deluxe; कमरा नंबर: 512।"
+          },
+          {
+            "cache_key": "76f268777d87b63c5058f9c8410d28af63c3179f3ca2a2c7497e6a609acd3b93",
+            "pcm_url": "/speech/76f268777d87b63c5058f9c8410d28af63c3179f3ca2a2c7497e6a609acd3b93.pcm",
+            "prebuilt": true,
+            "text": "the hotel में कॉल करने के लिए धन्यवाद। फिर मिलेंगे, नमस्ते!"
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "hi",
+        "stream_url": "/stream",
+        "text": "आपकी बुकिंग पक्की हो गई है। चेक-इन: 26 दिसंबर; चेक-आउट: 28 दिसंबर; मेहमान: 2; कमरे का प्रकार: Deluxe; कमरा नंबर: 512। the hotel में कॉल करने के लिए धन्यवाद। फिर मिलेंगे, नमस्ते!",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "confirm_booking_and_close",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": true,
+      "debug_trace_id": "8a397d24",
+      "error": null
+    }
+  ],
+  "failures": []
+}

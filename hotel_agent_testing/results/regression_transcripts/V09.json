@@ -1,0 +1,133 @@
+{
+  "scenario_id": "V09",
+  "name": "Empty transcription validation and recovery",
+  "category": "voice",
+  "persona": "Noisy line caller",
+  "description": "Empty/whitespace transcription returns 400, then a valid hello still works.",
+  "tags": [
+    "voice",
+    "validation",
+    "recovery"
+  ],
+  "status": "passed",
+  "duration_ms": 29.0,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "7cc85a3a"
+  },
+  "transcript": [
+    {
+      "user_text": "",
+      "language": "en",
+      "http_status": 400,
+      "latency_ms": 3.3,
+      "response_text": "",
+      "intent": null,
+      "sub_intent": null,
+      "extracted_slots": {},
+      "missing_slots": [],
+      "normalized_slots": {},
+      "state": {},
+      "speech": {},
+      "next_action": null,
+      "requires_backend": false,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": null,
+      "error": "Message is required."
+    },
+    {
+      "user_text": "   ",
+      "language": "en",
+      "http_status": 400,
+      "latency_ms": 2.8,
+      "response_text": "",
+      "intent": null,
+      "sub_intent": null,
+      "extracted_slots": {},
+      "missing_slots": [],
+      "normalized_slots": {},
+      "state": {},
+      "speech": {},
+      "next_action": null,
+      "requires_backend": false,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": null,
+      "error": "Message is required."
+    },
+    {
+      "user_text": "hello",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 7.4,
+      "response_text": "Good day, you’ve reached the hotel. What can I help you with?",
+      "intent": "greeting",
+      "sub_intent": "opening",
+      "extracted_slots": {},
+      "missing_slots": [],
+      "normalized_slots": {},
+      "state": {
+        "current_intent": "greeting",
+        "language": "en",
+        "normalized_slots": {},
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {},
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "d3224f6bfb8f49202174de7ee89e397857df841dbe38955878da58d08a7e35b7",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": "/speech/d3224f6bfb8f49202174de7ee89e397857df841dbe38955878da58d08a7e35b7.pcm",
+        "prebuilt": true,
+        "segments": [
+          {
+            "cache_key": "d3224f6bfb8f49202174de7ee89e397857df841dbe38955878da58d08a7e35b7",
+            "pcm_url": "/speech/d3224f6bfb8f49202174de7ee89e397857df841dbe38955878da58d08a7e35b7.pcm",
+            "prebuilt": true,
+            "text": "Good day, you’ve reached the hotel. What can I help you with?"
+          }
+        ],
+        "segments_prebuilt": true,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "Good day, you’ve reached the hotel. What can I help you with?",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "listen_for_request",
+      "requires_backend": false,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "03587217",
+      "error": null
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,43 @@
+{
+  "scenario_id": "V03",
+  "name": "Hinglish greeting uses English TTS cache",
+  "category": "voice",
+  "persona": "Hinglish caller",
+  "description": "Hinglish greeting must be prebuilt with source_language=hinglish and TTS language=en.",
+  "tags": [
+    "voice",
+    "prebuilt",
+    "hinglish"
+  ],
+  "status": "passed",
+  "duration_ms": 71.0,
+  "greeting": {
+    "response_text": "Hello, the hotel mein aapka swagat hai. Main aapki kya help kar sakta hoon?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "hinglish",
+    "speech": {
+      "cache_key": "ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d",
+          "pcm_url": "/speech/ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d.pcm",
+          "prebuilt": true,
+          "text": "Hello, the hotel mein aapka swagat hai. Main aapki kya help kar sakta hoon?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "hinglish",
+      "stream_url": "/stream",
+      "text": "Hello, the hotel mein aapka swagat hai. Main aapki kya help kar sakta hoon?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "3b0e3c21"
+  },
+  "transcript": [],
+  "failures": []
+}

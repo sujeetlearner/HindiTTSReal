@@ -1,0 +1,114 @@
+{
+  "scenario_id": "L03",
+  "name": "Pure Hindi missing-information prompt",
+  "category": "multilingual",
+  "persona": "हिंदी ग्राहक, Lucknow",
+  "description": "Generic Hindi booking asks for all slots with Devanagari speech metadata.",
+  "tags": [
+    "hindi",
+    "slot_filling"
+  ],
+  "status": "passed",
+  "duration_ms": 22.8,
+  "greeting": {
+    "response_text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "hi",
+    "speech": {
+      "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+      "compose_url": "/speech/compose",
+      "language": "hi",
+      "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+          "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+          "prebuilt": true,
+          "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "hi",
+      "stream_url": "/stream",
+      "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "2ee3fd80"
+  },
+  "transcript": [
+    {
+      "user_text": "मुझे कमरा बुक करना है",
+      "language": "hi",
+      "http_status": 200,
+      "latency_ms": 9.9,
+      "response_text": "ज़रूर, मैं बुकिंग में मदद करूँगा। पहले ठहरने का विवरण लेते हैं। कृपया यह जानकारी बताइए: चेक-इन की तारीख, चेक-आउट की तारीख, मेहमानों की संख्या। हमारे पाँच प्रकार के कमरे हैं: स्टैंडर्ड, दो मेहमानों के लिए आरामदायक; डीलक्स, बड़ा कमरा; प्रीमियम, अतिरिक्त जगह के साथ; सुइट, अलग बैठक क्षेत्र के साथ; और फैमिली, परिवार के लिए विशाल। आप कौन-सा कमरा चुनना चाहेंगे?",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {},
+      "missing_slots": [
+        "check_in_date",
+        "check_out_date",
+        "guest_count",
+        "room_type"
+      ],
+      "normalized_slots": {},
+      "state": {
+        "current_intent": "new_booking",
+        "language": "hi",
+        "normalized_slots": {},
+        "pending_intent": "new_booking",
+        "pending_slots": [
+          "check_in_date",
+          "check_out_date",
+          "guest_count",
+          "room_type"
+        ],
+        "room_options_offered": true,
+        "slots": {},
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "86144e42c788bd45145215040d68a1ffcb4f9e56b1958e8b7240ecdebb550954",
+        "compose_url": "/speech/compose",
+        "language": "hi",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "11e6e735e32873803451d0dba97a19c336e05e52f2b3e2cc32108e6c0d291026",
+            "pcm_url": "/speech/11e6e735e32873803451d0dba97a19c336e05e52f2b3e2cc32108e6c0d291026.pcm",
+            "prebuilt": true,
+            "text": "ज़रूर, मैं बुकिंग में मदद करूँगा। पहले ठहरने का विवरण लेते हैं।"
+          },
+          {
+            "cache_key": "1214126877c4f71d5eacbc6955dc60050be5c046719f61fe1302a10b91742bc0",
+            "pcm_url": "/speech/1214126877c4f71d5eacbc6955dc60050be5c046719f61fe1302a10b91742bc0.pcm",
+            "prebuilt": true,
+            "text": "कृपया यह जानकारी बताइए: चेक-इन की तारीख, चेक-आउट की तारीख, मेहमानों की संख्या।"
+          },
+          {
+            "cache_key": "ceb9826f1010ebe975ace864cac8f5c9a64808246bf31433b9b272bea6137900",
+            "pcm_url": "/speech/ceb9826f1010ebe975ace864cac8f5c9a64808246bf31433b9b272bea6137900.pcm",
+            "prebuilt": true,
+            "text": "हमारे पाँच प्रकार के कमरे हैं: स्टैंडर्ड, दो मेहमानों के लिए आरामदायक; डीलक्स, बड़ा कमरा; प्रीमियम, अतिरिक्त जगह के साथ; सुइट, अलग बैठक क्षेत्र के साथ; और फैमिली, परिवार के लिए विशाल। आप कौन-सा कमरा चुनना चाहेंगे?"
+          }
+        ],
+        "segments_prebuilt": true,
+        "source_language": "hi",
+        "stream_url": "/stream",
+        "text": "ज़रूर, मैं बुकिंग में मदद करूँगा। पहले ठहरने का विवरण लेते हैं। कृपया यह जानकारी बताइए: चेक-इन की तारीख, चेक-आउट की तारीख, मेहमानों की संख्या। हमारे पाँच प्रकार के कमरे हैं: स्टैंडर्ड, दो मेहमानों के लिए आरामदायक; डीलक्स, बड़ा कमरा; प्रीमियम, अतिरिक्त जगह के साथ; सुइट, अलग बैठक क्षेत्र के साथ; और फैमिली, परिवार के लिए विशाल। आप कौन-सा कमरा चुनना चाहेंगे?",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "collect_booking_details",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "4faa8412",
+      "error": null
+    }
+  ],
+  "failures": []
+}

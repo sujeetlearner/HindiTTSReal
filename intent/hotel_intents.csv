@@ -1,0 +1,1374 @@
+text,intent
+"There is a fire in my room",emergency
+"Someone is having a medical emergency",emergency
+"Call an ambulance right now",emergency
+"I think there is a gas leak on my floor",emergency
+"Someone is hurt and needs help urgently",emergency
+"There is a security threat in the lobby",emergency
+"Fire alarm is going off and I see smoke",emergency
+"Help me, I am in danger",emergency
+"मेरे कमरे में आग लग गई है",emergency
+"किसी को तुरंत डॉक्टर की जरूरत है",emergency
+"एम्बुलेंस बुलाइए जल्दी",emergency
+"होटल में चोरी हो रही है मदद कीजिए",emergency
+"किसी की तबीयत बहुत खराब है",emergency
+"turant ambulance bulao",emergency
+"Room mein aag lag gayi hai",emergency
+"Koi emergency hai, jaldi madad chahiye",emergency
+"Lobby mein koi lad raha hai, security bhejo",emergency
+"mere room me gas leak lag raha hai",emergency
+"helpp fire in room",emergency
+"emrgency ambulance chahiye abhi",emergency
+"There is a medical emergency in room 214",emergency
+"Please send help, someone has collapsed",emergency
+"I smell smoke coming from the hallway",emergency
+"A stranger is trying to break into my room",emergency
+"Call police and ambulance immediately",emergency
+"My roommate is unconscious, hurry",emergency
+"There is a fire alarm and people are panicking",emergency
+"कृपया जल्दी मदद भेजिए, कोई बेहोश है",emergency
+"होटल के बाहर लोग लड़ रहे हैं, पुलिस बुलाओ",emergency
+"mera kamra jal raha hai, fire bulao",emergency
+"kisi ne chori ki koshish ki, security ko bulao",emergency
+"emergency please help me now",emergency
+"I want to cancel my reservation",cancel_reservation
+"Please cancel my hotel booking",cancel_reservation
+"I need to cancel the room I booked",cancel_reservation
+"Can you cancel my stay for next week?",cancel_reservation
+"I no longer need my reservation, please cancel it",cancel_reservation
+"Cancel the booking under my name",cancel_reservation
+"I would like to cancel my booking for Friday",cancel_reservation
+"Please cancel my two-night reservation",cancel_reservation
+"मुझे अपनी बुकिंग रद्द करनी है",cancel_reservation
+"मेरा आरक्षण रद्द कर दीजिए",cancel_reservation
+"कृपया होटल की बुकिंग कैंसिल करें",cancel_reservation
+"मुझे ठहरना नहीं है, रिजर्वेशन रद्द कर दो",cancel_reservation
+"बुकिंग कैंसिल करनी है अगले हफ्ते की",cancel_reservation
+"meri booking cancel kar do",cancel_reservation
+"reservation radd karna hai",cancel_reservation
+"cancel karna hai room booking",cancel_reservation
+"main nahi aa raha, booking cancel kar do",cancel_reservation
+"please cancel my resrvation",cancel_reservation
+"cancel my bookin please",cancel_reservation
+"booking cncel kar dijiye",cancel_reservation
+"I need to cancel the reservation I made yesterday",cancel_reservation
+"Can I cancel my booking without a charge?",cancel_reservation
+"Please cancel room booking for the 25th",cancel_reservation
+"I want to call off my reservation",cancel_reservation
+"Go ahead and cancel my hotel stay",cancel_reservation
+"I won't be able to come, please cancel the booking",cancel_reservation
+"Cancel both nights of my reservation",cancel_reservation
+"I need to cancel the room reserved under Kumar",cancel_reservation
+"मुझे अपनी रिजर्वेशन रद्द करनी पड़ेगी",cancel_reservation
+"कल की बुकिंग कैंसिल कर दीजिए",cancel_reservation
+"मैं नहीं आ पाऊँगा, होटल बुकिंग रद्द करो",cancel_reservation
+"बुकिंग रद्द करने का तरीका बताइए",cancel_reservation
+"meri stay cancel kar dena",cancel_reservation
+"room booking hata do please",cancel_reservation
+"main aa nahi sakta, booking radd kar do",cancel_reservation
+"I want to change my reservation dates",modify_reservation
+"Can I extend my stay by one night?",modify_reservation
+"I need to modify my booking to two rooms",modify_reservation
+"Please change my check-in date to Friday",modify_reservation
+"I want to shorten my stay",modify_reservation
+"Can I move my reservation to next week?",modify_reservation
+"I don't want to cancel my booking, just change the dates",modify_reservation
+"Can I change my reservation instead of cancelling?",modify_reservation
+"मुझे अपनी बुकिंग की तारीख बदलनी है",modify_reservation
+"मेरा ठहरना दो दिन बढ़ाना है",modify_reservation
+"कृपया मेरी बुकिंग में बदलाव करें",modify_reservation
+"बुकिंग रद्द नहीं करनी, तारीख बदलनी है",modify_reservation
+"एक रात और रुकना है, बुकिंग बदल दीजिए",modify_reservation
+"meri booking ki date change karni hai",modify_reservation
+"stay ek din extend karna hai",modify_reservation
+"booking cancel nahi karni, modify karni hai",modify_reservation
+"check in date badal do please",modify_reservation
+"modify my reservaton",modify_reservation
+"change my bookin dates",modify_reservation
+"I need to add one more night to my reservation",modify_reservation
+"I don't want to cancel my booking",modify_reservation
+"Don't cancel my booking",modify_reservation
+"Please do not cancel my reservation",modify_reservation
+"I want to keep my booking, do not cancel it",modify_reservation
+"Can I shift my booking by one day?",modify_reservation
+"I want to add another guest to my reservation",modify_reservation
+"Please update my reservation to a deluxe room",modify_reservation
+"Can I move my booking from Saturday to Sunday?",modify_reservation
+"I need to reduce my stay by one night",modify_reservation
+"Change my reservation to a room with a balcony",modify_reservation
+"Can I postpone my check-in by two days?",modify_reservation
+"I want to change the room type on my booking",modify_reservation
+"Please extend my reservation until Monday",modify_reservation
+"मेरी बुकिंग की तारीखें आगे बढ़ा दीजिए",modify_reservation
+"कृपया रूम का प्रकार बदल दीजिए",modify_reservation
+"मुझे रुकने की अवधि कम करनी है",modify_reservation
+"एक दिन बाद आऊँगा, बुकिंग शिफ्ट कर दीजिए",modify_reservation
+"booking ko ek din aage badha do",modify_reservation
+"reservation mein ek guest add karna hai",modify_reservation
+"room type badalna hai booking mein",modify_reservation
+"stay do raat se ek raat kar do",modify_reservation
+"Can you check my reservation status?",reservation_status
+"Did my booking go through?",reservation_status
+"I want to confirm my reservation",reservation_status
+"Is my booking confirmed for tonight?",reservation_status
+"Please check the status of my booking",reservation_status
+"I need to verify whether my room is reserved",reservation_status
+"Can you tell me if my reservation is confirmed?",reservation_status
+"I have not received a booking confirmation, is it done?",reservation_status
+"मेरी बुकिंग कन्फर्म हुई या नहीं?",reservation_status
+"कृपया मेरे आरक्षण की स्थिति बताइए",reservation_status
+"मेरी बुकिंग की पुष्टि करनी है",reservation_status
+"क्या मेरा रिजर्वेशन हो गया है?",reservation_status
+"बुकिंग स्टेटस चेक कीजिए",reservation_status
+"meri booking confirm hui kya",reservation_status
+"booking status check kar do",reservation_status
+"reservation confirm hai ya nahi",reservation_status
+"mera booking ho gaya hai kya",reservation_status
+"check my reservaton status",reservation_status
+"is my bookin confrmd",reservation_status
+"क्या मेरी बुकिंग दर्ज है",reservation_status
+"Can you look up my booking with the confirmation code?",reservation_status
+"I want to make sure my room is reserved",reservation_status
+"Is my hotel booking active?",reservation_status
+"I never got a confirmation email for my reservation",reservation_status
+"Could you verify my booking details?",reservation_status
+"Did you receive my reservation request?",reservation_status
+"Please confirm that my booking is on record",reservation_status
+"Has my reservation been processed?",reservation_status
+"मेरा रिजर्वेशन मिल गया है क्या?",reservation_status
+"क्या मेरी बुकिंग कन्फर्म है कल के लिए?",reservation_status
+"मुझे अभी तक बुकिंग की पुष्टि नहीं मिली",reservation_status
+"कृपया मेरी बुकिंग का रिकॉर्ड देखिए",reservation_status
+"booking confirm hui ya nahi batayein",reservation_status
+"mera reservation system mein hai kya",reservation_status
+"did my booking get confirmed",reservation_status
+"There is an extra charge on my bill",billing_or_refund
+"I want a refund for my booking",billing_or_refund
+"Can you check my invoice?",billing_or_refund
+"My payment failed but money was deducted",billing_or_refund
+"I was charged twice for my stay",billing_or_refund
+"Please send me the receipt",billing_or_refund
+"I need help with a billing issue",billing_or_refund
+"Why was my deposit not returned?",billing_or_refund
+"मेरे बिल में गलत शुल्क लगा है",billing_or_refund
+"मुझे अपना पैसा वापस चाहिए",billing_or_refund
+"पेमेंट फेल हो गया लेकिन पैसे कट गए",billing_or_refund
+"कृपया मेरा बिल चेक कीजिए",billing_or_refund
+"मुझे रसीद भेज दीजिए",billing_or_refund
+"refund kab milega",billing_or_refund
+"bill mein extra charge kyun hai",billing_or_refund
+"payment fail hua par paisa kat gaya",billing_or_refund
+"invoice bhej do please",billing_or_refund
+"bill me galat chrge lga hai",billing_or_refund
+"refnd chahiye booking ka",billing_or_refund
+"मुझे रिफंड की स्थिति बताइए",billing_or_refund
+"Why is there an extra amount on my invoice?",billing_or_refund
+"I need a copy of my bill",billing_or_refund
+"The total at checkout was higher than the quote",billing_or_refund
+"Please process my refund",billing_or_refund
+"My card was charged even though I cancelled",billing_or_refund
+"Can you explain this charge on my statement?",billing_or_refund
+"I paid the deposit but have not received a receipt",billing_or_refund
+"There is a mistake in my final bill",billing_or_refund
+"मेरे बिल में जोड़ा गया शुल्क समझ नहीं आया",billing_or_refund
+"क्या आप मेरा इनवॉइस ईमेल कर सकते हैं?",billing_or_refund
+"मेरे पैसे दो बार कट गए हैं",billing_or_refund
+"डिपॉजिट वापस नहीं मिला है",billing_or_refund
+"bill mein extra paisa kyun lagaya hai",billing_or_refund
+"refund request process kar dijiye",billing_or_refund
+"payment cut gaya par booking cancel thi",billing_or_refund
+"Do you have any rooms available tonight?",room_availability
+"Is there a vacant room for tomorrow?",room_availability
+"Can I get accommodation tomorrow?",room_availability
+"room milega kya",room_availability
+"Are any rooms free this weekend?",room_availability
+"Do you have a room for two people tonight?",room_availability
+"I need a place to stay tonight, is anything available?",room_availability
+"Is a deluxe room available on Friday?",room_availability
+"Do you have vacancies for next week?",room_availability
+"क्या आज रात कोई कमरा खाली है?",room_availability
+"कल के लिए कमरा उपलब्ध है क्या?",room_availability
+"क्या होटल में कोई कमरा मिल सकता है?",room_availability
+"इस वीकेंड कोई रूम खाली है?",room_availability
+"दो लोगों के लिए रूम उपलब्ध है क्या?",room_availability
+"aaj raat room available hai kya",room_availability
+"kal ke liye koi kamra khali hai?",room_availability
+"room milega kya is weekend",room_availability
+"do you have room for tonight",room_availability
+"is any room availble today",room_availability
+"kamra availble hai kya",room_availability
+"any vacancy for tonight stay",room_availability
+"Are there any rooms left for tonight?",room_availability
+"Can I get a room on short notice for tomorrow?",room_availability
+"Do you have vacancy for three nights from Friday?",room_availability
+"Is there any room free next Monday?",room_availability
+"Do you have a suite available this evening?",room_availability
+"Are rooms available during the festival week?",room_availability
+"Can I find a room at your hotel for tonight?",room_availability
+"Is there any accommodation free for two people tonight?",room_availability
+"क्या आज शाम के लिए रूम मिल जाएगा?",room_availability
+"क्या अगले सोमवार कोई कमरा खाली रहेगा?",room_availability
+"हमें कल रात के लिए दो कमरे चाहिए, उपलब्ध हैं?",room_availability
+"क्या इस सप्ताहांत कोई कमरा मिल सकता है?",room_availability
+"aaj shaam ke liye koi room free hai",room_availability
+"kal raat ko room khali hai kya",room_availability
+"weekend par room mil jayega?",room_availability
+"is there any room free tonight",room_availability
+"I want to book a room for two nights",new_booking
+"Please reserve a deluxe room for me",new_booking
+"I need to make a hotel reservation",new_booking
+"Can I book a room for two people?",new_booking
+"I would like to reserve a stay for next weekend",new_booking
+"Please make a booking under the name Sharma",new_booking
+"I need accommodation from Friday to Sunday",new_booking
+"Can you book me a suite for three nights?",new_booking
+"मुझे दो रातों के लिए कमरा बुक करना है",new_booking
+"कृपया मेरे लिए डीलक्स रूम आरक्षित करें",new_booking
+"मैं होटल में ठहरने की बुकिंग करना चाहता हूँ",new_booking
+"दो लोगों के लिए कमरा बुक कीजिए",new_booking
+"अगले वीकेंड के लिए बुकिंग करनी है",new_booking
+"mujhe room book karna hai do raat ke liye",new_booking
+"booking karni hai deluxe room ki",new_booking
+"do people ke liye kamra reserve kar do",new_booking
+"main hotel mein rukna chahta hoon, booking kar do",new_booking
+"want to book room pleae",new_booking
+"i wana book a room for 2 nights",new_booking
+"please make a reservation for me",new_booking
+"I need a room for two nights",new_booking
+"Can you put me up for two nights?",new_booking
+"Could you put me up for tonight?",new_booking
+"I am looking for a room for two nights",new_booking
+"Please arrange a room for me",new_booking
+"I would like to make a reservation for three nights",new_booking
+"Please book a standard room for two adults",new_booking
+"I need to reserve accommodation for next month",new_booking
+"Can I book a room under the name Verma?",new_booking
+"I want to reserve a room with a king bed",new_booking
+"Please book two rooms for the 10th and 11th",new_booking
+"I am planning a trip and want to book a hotel room",new_booking
+"Could you start a booking for me?",new_booking
+"मुझे अगले हफ्ते के लिए रूम बुक करवाना है",new_booking
+"कृपया तीन रातों की बुकिंग शुरू कीजिए",new_booking
+"मुझे एक स्टैंडर्ड कमरा आरक्षित करना है",new_booking
+"नाम वर्मा पर कमरा बुक कीजिए",new_booking
+"room reserve karna hai do din ke liye",new_booking
+"booking shuru kar do please",new_booking
+"mujhe accommodation book karni hai",new_booking
+"How much does a room cost per night?",pricing
+"What is the rate for a deluxe room?",pricing
+"Can you tell me the room tariff?",pricing
+"Are there any discounts or offers available?",pricing
+"What is the price for two nights?",pricing
+"How much is the suite for the weekend?",pricing
+"Do you accept UPI or card payment?",pricing
+"What are the taxes and total charges?",pricing
+"एक रात का कमरा कितने का है?",pricing
+"डीलक्स रूम का रेट क्या है?",pricing
+"क्या कोई ऑफर या डिस्काउंट चल रहा है?",pricing
+"दो रातों की कुल कीमत बताइए",pricing
+"क्या यहाँ कार्ड या यूपीआई से भुगतान होता है?",pricing
+"room ka rate kitna hai",pricing
+"do raat ka total kitna paisa lagega",pricing
+"koi discount ya offer hai kya",pricing
+"deluxe room ka tariff batao",pricing
+"kitna lagega for 2 nights",pricing
+"price kya hai room ka",pricing
+"what is the charge for one night",pricing
+"How much will two nights in a suite cost?",pricing
+"Can you give me a price estimate for the weekend?",pricing
+"What is the nightly tariff including taxes?",pricing
+"Do you have any special packages or deals?",pricing
+"How much extra for a room upgrade?",pricing
+"Is breakfast included in the room price?",pricing
+"What is the cancellation fee policy on rates?",pricing
+"Can you quote me a total for three nights?",pricing
+"एक रात का कुल किराया कर सहित बताइए",pricing
+"क्या नाश्ता कमरे की कीमत में शामिल है?",pricing
+"सुइट का दाम कितना होगा?",pricing
+"कोई स्पेशल पैकेज या ऑफर है क्या?",pricing
+"room ka total charge bata dijiye",pricing
+"do din ka estimate de do",pricing
+"tax ke saath rate kitna padega",pricing
+"I have arrived and want to check in",check_in
+"I am at the reception for check-in",check_in
+"Can I check in now?",check_in
+"I just reached the hotel, please check me in",check_in
+"Where do I check in?",check_in
+"I want to complete my check-in formalities",check_in
+"My flight landed, I am here to check in",check_in
+"Please start the check-in process for my booking",check_in
+"मैं होटल पहुँच गया हूँ, चेक-इन करना है",check_in
+"कृपया चेक-इन की प्रक्रिया शुरू कीजिए",check_in
+"मैं रिसेप्शन पर हूँ, चेक-इन कर दीजिए",check_in
+"अभी चेक-इन हो सकता है क्या?",check_in
+"मेरा बुकिंग है, चेक-इन करना है",check_in
+"main hotel pahunch gaya hoon, checkin karna hai",check_in
+"checkin karwana hai abhi",check_in
+"reception pe hoon, check in kar do",check_in
+"arrive ho gaya, room chahiye checkin",check_in
+"i am here for chek in",check_in
+"chekin karna hai please",check_in
+"I have just reached the hotel lobby",check_in
+"I am at the front desk, I want to check in",check_in
+"My booking is under Patel, can I check in?",check_in
+"Please check me in for room 302",check_in
+"I arrived a few minutes ago, where is check-in?",check_in
+"Can I complete the check-in formalities now?",check_in
+"I want to check into my reserved room",check_in
+"We just arrived and need to check in",check_in
+"Is the check-in desk open right now?",check_in
+"मैं रिसेप्शन पर आ गया हूँ, चेक-इन कर दीजिए",check_in
+"पटेल के नाम से बुकिंग है, चेक-इन कीजिए",check_in
+"मैं अभी होटल पहुँचा हूँ, कमरा चेक-इन करना है",check_in
+"चेक-इन फॉर्मलिटी पूरी करनी है",check_in
+"मैंने अभी प्रवेश किया है, चेक-इन कहाँ होगा?",check_in
+"checkin karwana hai, naam Kumar hai",check_in
+"hotel aa gaya, check in kar do",check_in
+"reception par khada hoon, checkin kijiye",check_in
+"arrived at hotel, need to checkin",check_in
+"I want to check out now",check_out
+"What is the check-out time?",check_out
+"I am leaving today, please check me out",check_out
+"Please prepare my final bill for check-out",check_out
+"Can I check out at 11 am?",check_out
+"I need to return my room key and check out",check_out
+"I am ready to check out of my room",check_out
+"Could you help me with check-out?",check_out
+"मैं चेक-आउट करना चाहता हूँ",check_out
+"चेक-आउट का समय क्या है?",check_out
+"मैं आज जा रहा हूँ, चेक-आउट कर दीजिए",check_out
+"कृपया मेरा फाइनल बिल बना दीजिए",check_out
+"कमरे की चाबी लौटानी है, चेक-आउट करना है",check_out
+"mujhe check out karna hai abhi",check_out
+"checkout time kya hai",check_out
+"main ja raha hoon, check out kar do",check_out
+"final bill bana do checkout ke liye",check_out
+"i want to chekout",check_out
+"check out karwana hai",check_out
+"I am vacating the room today",check_out
+"We are leaving, please check us out",check_out
+"I want to vacate the room now",check_out
+"Please settle my bill, I am checking out",check_out
+"Can I return the keys and check out?",check_out
+"Check-out is today, what do I need to do?",check_out
+"I am done with my stay, please check me out",check_out
+"Please send someone to collect the room key",check_out
+"I want to close my room account and leave",check_out
+"मैं कमरा खाली कर रहा हूँ, चेक-आउट कर दीजिए",check_out
+"कृपया मेरा बिल सेटल कर दीजिए, मैं जा रहा हूँ",check_out
+"हम आज निकल रहे हैं, चेक-आउट कीजिए",check_out
+"कमरे की चाबी कहाँ जमा करनी है?",check_out
+"चेक-आउट की औपचारिकता पूरी करनी है",check_out
+"room chhod raha hoon, checkout kar do",check_out
+"hum nikal rahe hain, checkout karwana hai",check_out
+"stay khatam hua, room khali kar diya",check_out
+"What types of rooms do you have?",room_information
+"How big is the deluxe room?",room_information
+"Does the suite have two beds?",room_information
+"What is the difference between standard and premium rooms?",room_information
+"Tell me about the room features",room_information
+"Does the room have a balcony?",room_information
+"How many people can stay in a family room?",room_information
+"Can I see details of the suite?",room_information
+"कमरे के प्रकार कौन-कौन से हैं?",room_information
+"डीलक्स रूम में क्या सुविधाएँ हैं?",room_information
+"क्या सूट में दो बिस्तर हैं?",room_information
+"कमरे में बालकनी है क्या?",room_information
+"फैमिली रूम में कितने लोग रह सकते हैं?",room_information
+"room mein kaun kaun si suvidha hai",room_information
+"deluxe aur premium room mein kya difference hai",room_information
+"suite room ke andar kya kya hai",room_information
+"room type ka detail batao",room_information
+"what is der in delux room",room_information
+"room me kitne bed hain",room_information
+"does the standard room have a window",room_information
+"Can you tell me about the standard room?",room_information
+"What facilities are inside the suite?",room_information
+"Does the deluxe room have a king-size bed?",room_information
+"How many beds are there in the family room?",room_information
+"Is there a work desk in the room?",room_information
+"What is the size of the premium room?",room_information
+"Does the room have a sea view?",room_information
+"Tell me the difference between suite and deluxe",room_information
+"डीलक्स कमरे में कौन-कौन सी सुविधा मिलेगी?",room_information
+"क्या स्टैंडर्ड रूम में एसी है?",room_information
+"फैमिली रूम में कितने बिस्तर हैं?",room_information
+"सुइट रूम कितना बड़ा है?",room_information
+"room mein kitne log reh sakte hain",room_information
+"suite mein balcony hai kya",room_information
+"standard room ka size kitna hai",room_information
+"room mein kya kya milta hai",room_information
+"What facilities does the hotel have?",amenities
+"Do you have a gym and swimming pool?",amenities
+"What amenities are available for guests?",amenities
+"Is there a spa in the hotel?",amenities
+"Tell me about the hotel facilities",amenities
+"Do you have a fitness center?",amenities
+"What leisure facilities do you offer?",amenities
+"Is the pool open for guests?",amenities
+"होटल में कौन-कौन सी सुविधाएँ हैं?",amenities
+"क्या आपके यहाँ जिम या पूल है?",amenities
+"होटल में स्पा की सुविधा है क्या?",amenities
+"कृपया होटल सुविधाओं के बारे में बताइए",amenities
+"क्या पूल सभी मेहमानों के लिए खुला है?",amenities
+"hotel mein kya kya facilities hain",amenities
+"gym aur swimming pool hai kya",amenities
+"hotel ki amenities batao",amenities
+"spa facility available hai?",amenities
+"what amenitys do you have",amenities
+"pool open hai kya",amenities
+"do you have a fitness gym",amenities
+"Does the hotel have a swimming pool?",amenities
+"Is there a gym I can use during my stay?",amenities
+"What facilities are included for hotel guests?",amenities
+"Do you have a spa or wellness center?",amenities
+"Is there a business center at the hotel?",amenities
+"Are there any recreational facilities here?",amenities
+"Can guests use the fitness center for free?",amenities
+"What hotel services and facilities are available?",amenities
+"क्या होटल में जिम की सुविधा है?",amenities
+"क्या यहाँ स्विमिंग पूल है?",amenities
+"होटल में कौन-कौन सी सुविधाएँ मुफ्त हैं?",amenities
+"क्या स्पा या वेलनेस सेंटर है?",amenities
+"hotel mein gym facility hai kya",amenities
+"swimming pool sabke liye open hai?",amenities
+"spa aur wellness centre available hai?",amenities
+"what facilities can guests use",amenities
+"Where are you located?",location_and_transport
+"How far is the nearest metro station?",location_and_transport
+"Is the hotel close to the train station?",location_and_transport
+"Can you arrange a taxi for me?",location_and_transport
+"How do I get to the hotel from the station?",location_and_transport
+"What transport options are nearby?",location_and_transport
+"Is there a bus stop near the hotel?",location_and_transport
+"How far is the hotel from the city center?",location_and_transport
+"आपका होटल कहाँ स्थित है?",location_and_transport
+"नज़दीकी मेट्रो स्टेशन कितनी दूर है?",location_and_transport
+"क्या ट्रेन स्टेशन पास में है?",location_and_transport
+"क्या आप टैक्सी की व्यवस्था कर सकते हैं?",location_and_transport
+"होटल के पास कौन-से परिवहन विकल्प हैं?",location_and_transport
+"hotel kahan par hai",location_and_transport
+"nearest metro station kitna door hai",location_and_transport
+"taxi arrange ho sakti hai kya",location_and_transport
+"station se hotel kaise aayen",location_and_transport
+"hotel locaton kya hai",location_and_transport
+"nearby metro kitni dur hai",location_and_transport
+"is there a bus stop nearby",location_and_transport
+"Is the hotel near the railway station?",location_and_transport
+"How far are you from the airport?",location_and_transport
+"What is the best way to reach the hotel?",location_and_transport
+"Can you tell me the distance from the bus stand?",location_and_transport
+"Are there taxis available near the hotel?",location_and_transport
+"How long does it take to reach the city center?",location_and_transport
+"Do you have a pickup service from the station?",location_and_transport
+"Where is the nearest metro station to the hotel?",location_and_transport
+"होटल रेलवे स्टेशन से कितना दूर है?",location_and_transport
+"क्या होटल के पास टैक्सी मिल जाएगी?",location_and_transport
+"हवाई अड्डे से होटल कितनी दूर है?",location_and_transport
+"होटल तक पहुँचने का सबसे अच्छा रास्ता क्या है?",location_and_transport
+"hotel station se kitna door hai",location_and_transport
+"airport se hotel kitna dur hai",location_and_transport
+"nearby taxi mil jayegi kya",location_and_transport
+"city center se distance kitna hai",location_and_transport
+"Something is wrong in my room, please send someone",housekeeping_or_maintenance
+"My room needs attention",housekeeping_or_maintenance
+"Please fix my room",housekeeping_or_maintenance
+"There is a problem in my room that needs staff help",housekeeping_or_maintenance
+"Can someone come to my room to look into an issue?",housekeeping_or_maintenance
+"I need help with my room",housekeeping_or_maintenance
+"My room has a problem, can you send a staff member?",housekeeping_or_maintenance
+"Something in my room is not right",housekeeping_or_maintenance
+"मेरे कमरे में कोई समस्या है, कृपया किसी को भेजिए",housekeeping_or_maintenance
+"कमरे में कुछ ठीक नहीं है",housekeeping_or_maintenance
+"कृपया मेरे कमरे को ठीक करवाइए",housekeeping_or_maintenance
+"कमरे में एक समस्या है, स्टाफ भेजिए",housekeeping_or_maintenance
+"मेरा कमरा ठीक नहीं लग रहा, देखिए जरा",housekeeping_or_maintenance
+"room mein kuch problem hai, koi bhejo",housekeeping_or_maintenance
+"mere room ko thik karwana hai",housekeeping_or_maintenance
+"kamre mein koi dikkat hai staff bhejiye",housekeeping_or_maintenance
+"room needs atention please",housekeeping_or_maintenance
+"my room has problm send someone",housekeeping_or_maintenance
+"there is an issue with my room",housekeeping_or_maintenance
+"please send a staff member to my room",housekeeping_or_maintenance
+"Can you send someone to check my room?",housekeeping_or_maintenance
+"There is an issue in my room that needs fixing",housekeeping_or_maintenance
+"I need assistance with something in my room",housekeeping_or_maintenance
+"My room requires attention from the staff",housekeeping_or_maintenance
+"Please have a staff member look at my room",housekeeping_or_maintenance
+"Something in the room needs to be taken care of",housekeeping_or_maintenance
+"Could you send a person to help with my room?",housekeeping_or_maintenance
+"The room has a problem I need help with",housekeeping_or_maintenance
+"कमरे में कोई दिक्कत है, कृपया देखिए",housekeeping_or_maintenance
+"कृपया मेरे कमरे की जाँच के लिए किसी को भेजिए",housekeeping_or_maintenance
+"कमरे में एक चीज़ ठीक करानी है",housekeeping_or_maintenance
+"मेरे कमरे को देखने के लिए स्टाफ भेजिए",housekeeping_or_maintenance
+"room mein kuch issue hai, staff bhejo",housekeeping_or_maintenance
+"mere room ko check karne koi aaye",housekeeping_or_maintenance
+"kamre mein dikkat hai, please dekh lo",housekeeping_or_maintenance
+"I want to file a complaint about the noise",complaint
+"The room next door is too loud",complaint
+"I am not satisfied with the service",complaint
+"The staff was rude to me",complaint
+"My room was dirty when I arrived",complaint
+"I had a very bad experience at the hotel",complaint
+"I want to complain about the reception staff",complaint
+"Guests are making noise late at night",complaint
+"मैं शिकायत दर्ज करना चाहता हूँ",complaint
+"बगल के कमरे में बहुत शोर है",complaint
+"मेरा कमरा गंदा था",complaint
+"स्टाफ का व्यवहार ठीक नहीं था",complaint
+"मुझे सेवा से संतुष्टि नहीं है",complaint
+"complaint karni hai noise ke baare mein",complaint
+"staff ne galat vyavhar kiya",complaint
+"room ganda tha, complaint hai",complaint
+"service se satisfied nahi hoon",complaint
+"i want to complan about noise",complaint
+"room was diry and loud",complaint
+"the behaviour of the staff was bad",complaint
+"I want to make a complaint about my room",complaint
+"The staff at reception was not helpful",complaint
+"There was too much noise all night",complaint
+"My room was not cleaned properly",complaint
+"I am very disappointed with the service",complaint
+"The room service was very late and rude",complaint
+"I want to report a problem with the staff behaviour",complaint
+"मैं कमरे की सफाई से खुश नहीं हूँ",complaint
+"रिसेप्शन पर स्टाफ ने अच्छा व्यवहार नहीं किया",complaint
+"रात भर बाहर बहुत शोर रहा, शिकायत करनी है",complaint
+"mera room theek se saaf nahi tha",complaint
+"staff ka behaviour accha nahi tha",complaint
+"service se bahut disappointed hoon",complaint
+"raat bhar noise tha, complaint karni hai",complaint
+"I need a wheelchair accessible room",accessibility_or_special_request
+"Do you have a baby crib available?",accessibility_or_special_request
+"Can I get a quiet room on a high floor?",accessibility_or_special_request
+"I need a connecting room for my family",accessibility_or_special_request
+"Are pets allowed in the hotel?",accessibility_or_special_request
+"I have a special request for a ground floor room",accessibility_or_special_request
+"Please arrange a room with mobility access",accessibility_or_special_request
+"Can I bring my dog with me?",accessibility_or_special_request
+"मुझे व्हीलचेयर सुलभ कमरा चाहिए",accessibility_or_special_request
+"क्या शिशु के लिए पालना उपलब्ध है?",accessibility_or_special_request
+"मुझे ऊपर की मंजिल पर शांत कमरा चाहिए",accessibility_or_special_request
+"क्या पालतू जानवर की अनुमति है?",accessibility_or_special_request
+"मुझे कनेक्टिंग रूम चाहिए",accessibility_or_special_request
+"wheelchair accessible room chahiye",accessibility_or_special_request
+"baby crib available hai kya",accessibility_or_special_request
+"high floor pe quiet room milega?",accessibility_or_special_request
+"kya pet dog hotel mein allowed hai",accessibility_or_special_request
+"i need wheel chair room",accessibility_or_special_request
+"accesible room chahiye",accessibility_or_special_request
+"please give me a quiet room",accessibility_or_special_request
+"Do you have a room with a wheelchair ramp?",accessibility_or_special_request
+"I need a baby cot in my room",accessibility_or_special_request
+"Can I request a room away from the elevator?",accessibility_or_special_request
+"Please arrange a high-floor room if possible",accessibility_or_special_request
+"I need a room with grab bars in the bathroom",accessibility_or_special_request
+"Can I bring my pet cat to the hotel?",accessibility_or_special_request
+"Could you provide an accessible room for my father?",accessibility_or_special_request
+"मुझे बुजुर्गों के लिए सुलभ कमरा चाहिए",accessibility_or_special_request
+"कृपया कमरे में बेबी कॉट की व्यवस्था रखिए",accessibility_or_special_request
+"मुझे लिफ्ट से दूर शांत कमरा चाहिए",accessibility_or_special_request
+"क्या मैं अपनी बिल्ली साथ ला सकता हूँ?",accessibility_or_special_request
+"wheelchair friendly room mil sakta hai?",accessibility_or_special_request
+"baby cot room mein chahiye",accessibility_or_special_request
+"quiet room chahiye elevator se door",accessibility_or_special_request
+"pet cat allowed hai kya",accessibility_or_special_request
+"I want to book rooms for a group of 20 people",group_or_event_booking
+"Can you arrange a conference room for a meeting?",group_or_event_booking
+"We need a banquet hall for a wedding",group_or_event_booking
+"I am planning a corporate event at your hotel",group_or_event_booking
+"Can I reserve multiple rooms for my team?",group_or_event_booking
+"Do you host birthday parties or functions?",group_or_event_booking
+"I need a quote for a wedding event",group_or_event_booking
+"We are booking ten rooms for a family function",group_or_event_booking
+"मुझे 20 लोगों के लिए कमरे बुक करने हैं",group_or_event_booking
+"क्या आप कॉन्फ्रेंस रूम की व्यवस्था कर सकते हैं?",group_or_event_booking
+"हमें शादी के लिए बैंक्वेट हॉल चाहिए",group_or_event_booking
+"कंपनी के कार्यक्रम के लिए बुकिंग करनी है",group_or_event_booking
+"परिवार समारोह के लिए दस कमरे चाहिए",group_or_event_booking
+"group ke liye rooms book karne hain",group_or_event_booking
+"conference room arrange ho sakta hai kya",group_or_event_booking
+"shaadi ka function hotel mein karna hai",group_or_event_booking
+"corporate booking ke liye enquiry karni hai",group_or_event_booking
+"group bookin for 20 peple",group_or_event_booking
+"wedding event ke liye halls chahiye",group_or_event_booking
+"do you arrange events and conferences",group_or_event_booking
+"I need to book a conference hall for 50 guests",group_or_event_booking
+"Can you arrange accommodation for our wedding party?",group_or_event_booking
+"We are planning a corporate event and need rooms",group_or_event_booking
+"Do you have a banquet hall for a birthday?",group_or_event_booking
+"Can I get a group rate for 15 rooms?",group_or_event_booking
+"I want to book a seminar room for tomorrow",group_or_event_booking
+"We need ten rooms and a meeting space",group_or_event_booking
+"क्या आप 30 लोगों के लिए समूह बुकिंग कर सकते हैं?",group_or_event_booking
+"हमें कॉन्फ्रेंस हॉल और कमरे चाहिए",group_or_event_booking
+"कंपनी के लिए 15 कमरों की बुकिंग करनी है",group_or_event_booking
+"हमारे परिवार के समारोह के लिए हॉल चाहिए",group_or_event_booking
+"group ke liye 10 kamre chahiye",group_or_event_booking
+"wedding party ke liye rooms book karne hain",group_or_event_booking
+"event ke liye banquet hall available hai?",group_or_event_booking
+"team ke liye multiple rooms chahiye",group_or_event_booking
+"I want to speak to a real person",human_handoff
+"Please connect me to the front desk",human_handoff
+"Can I talk to the manager?",human_handoff
+"Transfer me to a human agent",human_handoff
+"I need to speak with a staff member",human_handoff
+"Can you connect me to the receptionist?",human_handoff
+"Let me talk to someone at the hotel",human_handoff
+"I would like to speak with the manager directly",human_handoff
+"क्या मैं किसी व्यक्ति से बात कर सकता हूँ?",human_handoff
+"मुझे मैनेजर से बात करनी है",human_handoff
+"कृपया फ्रंट डेस्क से जोड़िए",human_handoff
+"मुझे किसी स्टाफ सदस्य से बात करनी है",human_handoff
+"क्या आप किसी इंसान से बात करवा सकते हैं?",human_handoff
+"mujhe kisi insaan se baat karni hai",human_handoff
+"manager se baat karwao",human_handoff
+"front desk se connect kijiye",human_handoff
+"talk to a human agent please",human_handoff
+"receptionist se baat karni hai",human_handoff
+"i want to talk to a person not bot",human_handoff
+"please transfer my call to a staff member",human_handoff
+"Can I speak with someone at reception?",human_handoff
+"Please transfer me to the manager",human_handoff
+"I need a human to help me with my booking",human_handoff
+"I want to talk to the hotel staff directly",human_handoff
+"Connect me with a real person please",human_handoff
+"Let me speak to the front desk officer",human_handoff
+"Can you put me through to a staff member?",human_handoff
+"कृपया मुझे रिसेप्शन से बात करने दीजिए",human_handoff
+"मुझे किसी कर्मचारी से बात करनी है",human_handoff
+"क्या आप मैनेजर से फोन जोड़ सकते हैं?",human_handoff
+"मुझे रिसेप्शनिस्ट से सीधे बात करनी है",human_handoff
+"kisi staff member se baat karwaiye",human_handoff
+"manager ko phone transfer kar dijiye",human_handoff
+"real person se baat karni hai",human_handoff
+"reception staff se connect kar do",human_handoff
+"Please call me back later",callback_request
+"Can the hotel call me tomorrow morning?",callback_request
+"I want a callback from the front desk",callback_request
+"Please phone me back in the evening",callback_request
+"Call me back when a staff member is free",callback_request
+"Can someone call me at 5 pm?",callback_request
+"I prefer a callback instead of waiting",callback_request
+"Please arrange a call back to my number",callback_request
+"कृपया मुझे बाद में वापस कॉल कीजिए",callback_request
+"क्या होटल कल सुबह कॉल कर सकता है?",callback_request
+"मुझे शाम को वापस कॉल चाहिए",callback_request
+"कृपया 5 बजे मुझे फोन कीजिए",callback_request
+"मैं चाहता हूँ कोई मुझे वापस कॉल करे",callback_request
+"mujhe baad mein call back karna",callback_request
+"kal subah phone kar dijiye",callback_request
+"callback chahiye hotel se",callback_request
+"please call me back at 5 pm",callback_request
+"call me lateer please",callback_request
+"cal me back tomorrow",callback_request
+"I want someone to phone me later",callback_request
+"Could someone phone me back in an hour?",callback_request
+"I would like the hotel to call me later",callback_request
+"Please return my call when convenient",callback_request
+"Can I request a callback for tomorrow afternoon?",callback_request
+"Call me back on this number please",callback_request
+"I am busy now, please call me in the evening",callback_request
+"Can the front desk call me at 7 pm?",callback_request
+"क्या कोई कल मुझे फोन कर सकता है?",callback_request
+"मुझे दोपहर में वापस कॉल कर दीजिए",callback_request
+"मैं अभी व्यस्त हूँ, शाम को कॉल कीजिए",callback_request
+"कृपया मेरे नंबर पर वापस कॉल कीजिए",callback_request
+"baad mein phone kar dena please",callback_request
+"shaam ko call back kar dijiye",callback_request
+"kal dopahar me call karna",callback_request
+"can someone call me later",callback_request
+"Hello",greeting
+"Hi, good morning",greeting
+"Namaste",greeting
+"Good evening, how are you?",greeting
+"Hello, is this the hotel?",greeting
+"Good afternoon, I need some help",greeting
+"Hi there",greeting
+"Namaskar",greeting
+"नमस्ते",greeting
+"नमस्कार जी",greeting
+"हैलो, क्या यह होटल है?",greeting
+"सुप्रभात",greeting
+"जय राम, मुझे मदद चाहिए",greeting
+"namaste ji",greeting
+"hello, kya hotel hai?",greeting
+"good morning ji",greeting
+"hi bhai",greeting
+"helo",greeting
+"hii",greeting
+"namste",greeting
+"Hello, good morning, how can you help me?",greeting
+"Hi, I am calling about a room",greeting
+"Namaste, I want some information",greeting
+"Good evening, I need assistance",greeting
+"Hello there",greeting
+"Hi, is anyone there?",greeting
+"नमस्ते जी, मुझे जानकारी चाहिए",greeting
+"हैलो जी, क्या मैं होटल से बात कर रहा हूँ?",greeting
+"नमस्कार, मुझे मदद चाहिए",greeting
+"गुड इवनिंग जी",greeting
+"hello ji",greeting
+"namaste, kya haal hai? mujhe help chahiye",greeting
+"hi, good afternoon",greeting
+"namaskar bhai",greeting
+"Thank you so much",thanks
+"Thanks for your help",thanks
+"That is very helpful, thank you",thanks
+"Thanks a lot",thanks
+"I appreciate your assistance",thanks
+"Thank you, that answers my question",thanks
+"Much appreciated",thanks
+"Thanks for the information",thanks
+"बहुत धन्यवाद",thanks
+"आपकी मदद के लिए शुक्रिया",thanks
+"धन्यवाद, यह काम आ गया",thanks
+"थैंक्स जी",thanks
+"आपने बहुत अच्छी जानकारी दी, धन्यवाद",thanks
+"shukriya ji",thanks
+"thanks bhai",thanks
+"dhanyavaad, aapne help ki",thanks
+"thank u so much",thanks
+"thnx for info",thanks
+"thnks ji",thanks
+"bahut dhanyavad",thanks
+"Thank you for your help",thanks
+"Thanks, that was really useful",thanks
+"Many thanks for the information",thanks
+"I really appreciate it",thanks
+"Thank you so much for checking",thanks
+"That's great, thanks",thanks
+"Thanks a ton",thanks
+"धन्यवाद जी",thanks
+"आपकी सहायता के लिए बहुत धन्यवाद",thanks
+"शुक्रिया, आपने अच्छी जानकारी दी",thanks
+"थैंक यू जी",thanks
+"बहुत बढ़िया, धन्यवाद",thanks
+"thanks yaar",thanks
+"thank you, samajh gaya",thanks
+"shukriya, kaam aa gaya",thanks
+"thx a lot",thanks
+"Goodbye",closing
+"Bye, that's all",closing
+"Nothing else, thank you",closing
+"I don't need anything else, goodbye",closing
+"That is all I needed, bye",closing
+"Thanks, I will hang up now",closing
+"Okay, goodbye",closing
+"No more help needed, bye",closing
+"अलविदा",closing
+"बस इतना ही, धन्यवाद",closing
+"मुझे कुछ और नहीं चाहिए, नमस्ते",closing
+"ठीक है, अब फोन रखता हूँ",closing
+"बाय, आपका दिन शुभ हो",closing
+"theek hai, bas itna hi",closing
+"kuch aur nahi chahiye, bye",closing
+"ab call cut karta hoon",closing
+"ok bye",closing
+"good bye thank you",closing
+"chalo bye",closing
+"bas itna hi ji",closing
+"I am done, thank you, goodbye",closing
+"That will be all, bye",closing
+"Please disconnect the call now",closing
+"I have no more questions, goodbye",closing
+"Okay, thank you, bye bye",closing
+"Nothing more needed, have a good day",closing
+"I will call later, goodbye",closing
+"Alright, I am hanging up now",closing
+"ठीक है, धन्यवाद, अलविदा",closing
+"मुझे कुछ और नहीं पूछना, नमस्ते",closing
+"बस इतना ही था, फोन रखिए",closing
+"अब मैं फोन काट रहा हूँ",closing
+"कोई और ज़रूरत नहीं, बाय",closing
+"theek hai, thank you, bye",closing
+"kuch aur nahi, phone rakh raha hoon",closing
+"bas ho gaya, bye",closing
+"call cut karna hai, dhanyavaad",closing
+"Do you have parking at the hotel?",parking_information
+"Is parking available at your hotel?",parking_information
+"Can I park my car on the premises?",parking_information
+"Do you offer valet parking?",parking_information
+"Is there a parking fee?",parking_information
+"I am coming by car, where can I park?",parking_information
+"Do you have EV charging in the parking?",parking_information
+"How much is parking per night?",parking_information
+"क्या होटल में पार्किंग की सुविधा है?",parking_information
+"क्या मैं अपनी कार पार्क कर सकता हूँ?",parking_information
+"पार्किंग का शुल्क कितना है?",parking_information
+"क्या वैलेट पार्किंग उपलब्ध है?",parking_information
+"कार के लिए जगह है क्या?",parking_information
+"parking available hai kya hotel mein",parking_information
+"main car se aa raha hoon, gaadi kahan park karun",parking_information
+"valet parking hai kya",parking_information
+"parking charge kitna hai",parking_information
+"is parking availble",parking_information
+"car prking facility hai",parking_information
+"where can i park my vehicle",parking_information
+"meri gaadi kahan rakhun",parking_information
+"car kahan park kar sakta hoon",parking_information
+"gaadi park karne ki jagah hai kya",parking_information
+"Do you have enough parking space?",parking_information
+"Is valet parking included in the room rate?",parking_information
+"Can I park my scooter at the hotel?",parking_information
+"What are the parking charges?",parking_information
+"Is there covered parking available?",parking_information
+"Do you provide electric vehicle charging?",parking_information
+"क्या होटल में निःशुल्क पार्किंग है?",parking_information
+"मैं अपनी बाइक पार्क कर सकता हूँ?",parking_information
+"पार्किंग की जगह है क्या?",parking_information
+"वैलेट पार्किंग का कितना शुल्क है?",parking_information
+"car park karne ki jagah hai?",parking_information
+"parking free hai ya paid?",parking_information
+"bike kahan park karun",parking_information
+"Please send fresh towels to my room",housekeeping_request
+"Can housekeeping clean my room today?",housekeeping_request
+"I need extra toiletries in room 204",housekeeping_request
+"Please change the bedsheets",housekeeping_request
+"Can someone clean the bathroom?",housekeeping_request
+"We need more towels and water bottles",housekeeping_request
+"Please send housekeeping to my room",housekeeping_request
+"The room needs cleaning, can you send someone?",housekeeping_request
+"कृपया मेरे कमरे में ताज़े तौलिये भेजिए",housekeeping_request
+"क्या आज कमरे की सफाई हो सकती है?",housekeeping_request
+"मुझे कमरे में अतिरिक्त साबुन और शैम्पू चाहिए",housekeeping_request
+"कृपया बेड शीट बदल दीजिए",housekeeping_request
+"कमरे में सफाई करने के लिए किसी को भेजिए",housekeeping_request
+"room mein fresh towel bhej do",housekeeping_request
+"kamre ki safai karwa do please",housekeeping_request
+"extra toiletries chahiye room 305 mein",housekeeping_request
+"bedsheet change karwana hai",housekeeping_request
+"send house keeping to my room",housekeeping_request
+"towels chahiye room me",housekeeping_request
+"please clean the room and change towels",housekeeping_request
+"Can I get extra drinking water in my room?",housekeeping_request
+"Please send someone to clean the bathroom",housekeeping_request
+"We need fresh bedsheets and pillow covers",housekeeping_request
+"Can you bring more soap and shampoo?",housekeeping_request
+"Please replace the towels in room 112",housekeeping_request
+"The dustbin needs to be emptied",housekeeping_request
+"Can housekeeping make up the room?",housekeeping_request
+"Kindly send two extra blankets",housekeeping_request
+"कृपया कमरे में पानी की बोतलें भेजिए",housekeeping_request
+"कमरे में साबुन और शैम्पू खत्म हो गया है",housekeeping_request
+"प्लीज कमरे की सफाई कर दीजिए",housekeeping_request
+"कृपया दो अतिरिक्त कंबल भेजिए",housekeeping_request
+"room mein paani bhej do",housekeeping_request
+"fresh bedsheet aur pillow cover chahiye",housekeeping_request
+"housekeeping se room saaf karwao",housekeeping_request
+"blanket aur towel chahiye room 110 mein",housekeeping_request
+"The AC in my room is not working",maintenance_request
+"There is no hot water in the bathroom",maintenance_request
+"The light in my room is broken",maintenance_request
+"Water is leaking from the bathroom ceiling",maintenance_request
+"The room fan is not working",maintenance_request
+"There is a power outage on my floor",maintenance_request
+"The door lock is not working properly",maintenance_request
+"Can you send someone to repair the air conditioner?",maintenance_request
+"मेरे कमरे का एसी काम नहीं कर रहा",maintenance_request
+"बाथरूम में गर्म पानी नहीं आ रहा",maintenance_request
+"कमरे की लाइट खराब है",maintenance_request
+"बाथरूम में पानी लीक हो रहा है",maintenance_request
+"कमरे का पंखा काम नहीं कर रहा",maintenance_request
+"एसी ठीक नहीं चल रहा, कोई आए",maintenance_request
+"mera AC kaam nahi kar raha",maintenance_request
+"bathroom mein garam pani nahi aa raha",maintenance_request
+"room ki light kharab hai",maintenance_request
+"pani leak ho raha hai bathroom mein",maintenance_request
+"ac not workng please fix",maintenance_request
+"no hot watr in bathroom",maintenance_request
+"The bathroom shower is broken",maintenance_request
+"There is no electricity in room 210",maintenance_request
+"The Wi-Fi router in my room is not working",maintenance_request
+"The tap is leaking continuously",maintenance_request
+"The television is not switching on",maintenance_request
+"The room door lock is stuck",maintenance_request
+"There is no water supply in the bathroom",maintenance_request
+"The heater is not working properly",maintenance_request
+"बाथरूम का शॉवर खराब है",maintenance_request
+"कमरे में बिजली नहीं है",maintenance_request
+"नल से पानी लगातार टपक रहा है",maintenance_request
+"टीवी चालू नहीं हो रहा",maintenance_request
+"कमरे का दरवाजा बंद नहीं हो रहा",maintenance_request
+"एसी से पानी टपक रहा है",maintenance_request
+"bathroom ka shower kharab hai",maintenance_request
+"room mein bijli nahi hai",maintenance_request
+"nal leak kar raha hai",maintenance_request
+"TV on nahi ho raha",maintenance_request
+"door lock kaam nahi kar raha",maintenance_request
+"What is the hotel address?",hotel_directions
+"Can you give me directions to the hotel?",hotel_directions
+"How do I reach your hotel from the airport road?",hotel_directions
+"Where exactly is the hotel located?",hotel_directions
+"Please share the Google Maps location",hotel_directions
+"What landmark is near the hotel?",hotel_directions
+"I am lost, how do I get to the hotel?",hotel_directions
+"Can you tell me the complete address of the property?",hotel_directions
+"होटल का पता क्या है?",hotel_directions
+"होटल तक कैसे पहुँचें?",hotel_directions
+"कृपया होटल की लोकेशन भेज दीजिए",hotel_directions
+"होटल के पास कौन-सा लैंडमार्क है?",hotel_directions
+"मैं रास्ता भूल गया हूँ, होटल कहाँ है?",hotel_directions
+"hotel ka address kya hai",hotel_directions
+"hotel tak kaise pahunchen",hotel_directions
+"google maps location bhej do",hotel_directions
+"hotel kis landmark ke paas hai",hotel_directions
+"adress of hotel please",hotel_directions
+"hotel ka pta batao",hotel_directions
+"how can i reach the hotel",hotel_directions
+"Can you send me the hotel location on WhatsApp?",hotel_directions
+"What is the full address of the hotel?",hotel_directions
+"How can I find the hotel from the main road?",hotel_directions
+"Please guide me to the hotel entrance",hotel_directions
+"What nearby landmark should I look for?",hotel_directions
+"I am driving, please share directions to the hotel",hotel_directions
+"Where is the hotel gate located?",hotel_directions
+"Can you give me the pin code and address?",hotel_directions
+"होटल का पूरा पता बताइए",hotel_directions
+"मुख्य सड़क से होटल कैसे मिलेगा?",hotel_directions
+"कृपया होटल की लोकेशन व्हाट्सएप पर भेजिए",hotel_directions
+"होटल का गेट कहाँ है?",hotel_directions
+"पास का कौन-सा लैंडमार्क बताऊँ?",hotel_directions
+"hotel ka exact address bhejo",hotel_directions
+"main road se hotel kaise pahunche",hotel_directions
+"hotel ki location whatsapp pe send kar do",hotel_directions
+"hotel gate kahan hai",hotel_directions
+"Can you arrange an airport pickup?",airport_transfer
+"I need a shuttle from the airport to the hotel",airport_transfer
+"Do you provide airport transfer service?",airport_transfer
+"Please book a taxi from the airport",airport_transfer
+"Can someone pick me up at the airport?",airport_transfer
+"How much is the airport drop service?",airport_transfer
+"I am landing tomorrow, can you arrange airport pickup?",airport_transfer
+"Is there a hotel shuttle from the airport?",airport_transfer
+"क्या आप एयरपोर्ट से पिकअप की व्यवस्था करते हैं?",airport_transfer
+"मुझे एयरपोर्ट से होटल के लिए शटल चाहिए",airport_transfer
+"कृपया एयरपोर्ट से टैक्सी बुक कर दीजिए",airport_transfer
+"क्या होटल की एयरपोर्ट ड्रॉप सेवा है?",airport_transfer
+"कल मेरी फ्लाइट है, एयरपोर्ट पिकअप चाहिए",airport_transfer
+"airport pickup arrange ho sakta hai kya",airport_transfer
+"airport se hotel ke liye shuttle chahiye",airport_transfer
+"airport drop ki service hai kya",airport_transfer
+"please airport se taxi book kar do",airport_transfer
+"airprot pickup chahiye kal",airport_transfer
+"airport shuttel available?",airport_transfer
+"can i get a cab from the airport",airport_transfer
+"Can you arrange a cab to pick us from the airport?",airport_transfer
+"I need an airport drop at 5 am",airport_transfer
+"How do I book the hotel shuttle?",airport_transfer
+"Is airport pickup free for guests?",airport_transfer
+"Please send a car to the airport at 8 pm",airport_transfer
+"Can you arrange transportation from the airport?",airport_transfer
+"I need a pickup from the international airport",airport_transfer
+"What is the cost of airport pickup?",airport_transfer
+"क्या एयरपोर्ट से कोई गाड़ी भेज सकते हैं?",airport_transfer
+"मुझे सुबह एयरपोर्ट ड्रॉप चाहिए",airport_transfer
+"एयरपोर्ट पिकअप का कितना शुल्क है?",airport_transfer
+"कृपया एयरपोर्ट से कैब की व्यवस्था कीजिए",airport_transfer
+"airport se pickup ho jayega?",airport_transfer
+"airport drop ke liye cab book karna hai",airport_transfer
+"flight land hogi 9 baje, pickup chahiye",airport_transfer
+"airport transfer ka charge batao",airport_transfer
+"I want to order food to my room",room_service
+"Can I get tea and coffee in my room?",room_service
+"Please send breakfast to room 302",room_service
+"I need laundry service for my clothes",room_service
+"Can you iron my shirt and send it back?",room_service
+"I want to place a room service order",room_service
+"Please bring dinner to my room",room_service
+"Do you offer in-room dining?",room_service
+"मुझे कमरे में खाना मँगवाना है",room_service
+"कृपया कमरे में चाय भेजिए",room_service
+"मुझे कपड़े धुलाई की सेवा चाहिए",room_service
+"क्या कमरे में नाश्ता भेजा जा सकता है?",room_service
+"मेरी शर्ट प्रेस करके भेज दीजिए",room_service
+"room mein khana order karna hai",room_service
+"room service se chai bhej do",room_service
+"clothes laundry ke liye bhejne hain",room_service
+"room mein breakfast bhej sakte ho?",room_service
+"room servce order karna hai",room_service
+"chai room me bhej do",room_service
+"can you send food up to room 210",room_service
+"Can I order dinner in my room?",room_service
+"Please send sandwiches and coffee to room 214",room_service
+"I want to order lunch through room service",room_service
+"Can I get my clothes washed and ironed?",room_service
+"Please send someone to collect my laundry",room_service
+"Would it be possible to have tea in my room?",room_service
+"Can you bring a bottle of water to my room?",room_service
+"I want to order from the room service menu",room_service
+"कमरे में स्नैक्स और चाय भिजवा दीजिए",room_service
+"मेरे कपड़े लॉन्ड्री के लिए भेजने हैं",room_service
+"कृपया कमरे में रात का खाना भेजिए",room_service
+"मेरी शर्ट प्रेस करवानी है",room_service
+"room mein coffee bhej do",room_service
+"laundry collect karne koi aaye",room_service
+"room service se lunch order karna hai",room_service
+"room mein paani ki bottle bhej dijiye",room_service
+"What are the restaurant timings?",dining_information
+"What time is breakfast served?",dining_information
+"Can you share the dinner menu?",dining_information
+"Is there a buffet for lunch?",dining_information
+"Do you have a restaurant in the hotel?",dining_information
+"What are the dining hours?",dining_information
+"Is dinner available at the restaurant tonight?",dining_information
+"Where is the restaurant located in the hotel?",dining_information
+"रेस्टोरेंट कितने बजे तक खुला रहता है?",dining_information
+"नाश्ते का समय क्या है?",dining_information
+"क्या होटल में रेस्टोरेंट है?",dining_information
+"क्या रात का खाना रेस्टोरेंट में मिलेगा?",dining_information
+"कृपया मेन्यू के बारे में बताइए",dining_information
+"restaurant ka time kya hai",dining_information
+"breakfast kitne baje milta hai",dining_information
+"dinner ka menu bhej do",dining_information
+"hotel mein restaurant hai kya",dining_information
+"resturent timing kya hai",dining_information
+"brekfast time kya hai",dining_information
+"is lunch buffet available",dining_information
+"What time does the restaurant open?",dining_information
+"Is breakfast complimentary for guests?",dining_information
+"Can you tell me the lunch timings?",dining_information
+"How much is the dinner buffet?",dining_information
+"What kind of food is served in the restaurant?",dining_information
+"Is the restaurant open for dinner tonight?",dining_information
+"Where is the breakfast area located?",dining_information
+"Do you have vegetarian options on the menu?",dining_information
+"रेस्टोरेंट कब खुलता है?",dining_information
+"क्या नाश्ता मुफ्त मिलता है?",dining_information
+"क्या रेस्टोरेंट में शाकाहारी खाना मिलेगा?",dining_information
+"रात के खाने का समय क्या है?",dining_information
+"breakfast free hai kya?",dining_information
+"restaurant mein veg khana milega?",dining_information
+"dinner buffet ka charge kitna hai",dining_information
+"restaurant khula hai abhi?",dining_information
+"What is the Wi-Fi password?",wifi_information
+"How do I connect to the hotel Wi-Fi?",wifi_information
+"Is internet available in the rooms?",wifi_information
+"I need the Wi-Fi network name",wifi_information
+"Does the hotel have free Wi-Fi?",wifi_information
+"Can you share the internet login details?",wifi_information
+"Is there Wi-Fi in the lobby?",wifi_information
+"I cannot connect to the Wi-Fi, what is the password?",wifi_information
+"वाई-फाई का पासवर्ड क्या है?",wifi_information
+"होटल में इंटरनेट कैसे चालू करें?",wifi_information
+"क्या कमरों में वाई-फाई उपलब्ध है?",wifi_information
+"कृपया वाई-फाई नेटवर्क का नाम बताइए",wifi_information
+"क्या यहाँ मुफ्त वाई-फाई है?",wifi_information
+"wifi ka password kya hai",wifi_information
+"hotel wifi se kaise connect karun",wifi_information
+"room mein internet hai kya",wifi_information
+"wifi network ka naam batao",wifi_information
+"wi fi passwrd kya hai",wifi_information
+"intrnet password batao",wifi_information
+"how to use hotel wireless internet",wifi_information
+"Can you tell me the internet password?",wifi_information
+"How can I connect my laptop to the Wi-Fi?",wifi_information
+"Is there free internet in the hotel?",wifi_information
+"What is the name of the hotel Wi-Fi network?",wifi_information
+"I am unable to connect to the Wi-Fi in my room",wifi_information
+"Do you have Wi-Fi in the restaurant area?",wifi_information
+"Please share the Wi-Fi login details",wifi_information
+"Is the Wi-Fi fast enough for video calls?",wifi_information
+"वाई-फाई का नेटवर्क नाम क्या है?",wifi_information
+"क्या होटल में मुफ्त इंटरनेट है?",wifi_information
+"मेरा फोन वाई-फाई से कनेक्ट नहीं हो रहा",wifi_information
+"कृपया इंटरनेट का पासवर्ड बताइए",wifi_information
+"wifi connect karne ka password",wifi_information
+"internet ka naam kya hai",wifi_information
+"room mein wifi nahi chal raha",wifi_information
+"lobby mein wifi free hai?",wifi_information
+"Can I check in early?",early_check_in
+"I will arrive before check-in time, is early check-in possible?",early_check_in
+"I need an early check-in tomorrow morning",early_check_in
+"My flight lands at 6 am, can I check in early?",early_check_in
+"Is early check-in available for my booking?",early_check_in
+"Can I get my room before the usual check-in time?",early_check_in
+"I am arriving early, please arrange early check-in",early_check_in
+"Would it be possible to check in at 9 am?",early_check_in
+"क्या मैं जल्दी चेक-इन कर सकता हूँ?",early_check_in
+"मेरी फ्लाइट सुबह पहुँच रही है, जल्दी चेक-इन होगा?",early_check_in
+"क्या चेक-इन समय से पहले कमरा मिल सकता है?",early_check_in
+"मैं सुबह जल्दी पहुँचूँगा, अर्ली चेक-इन चाहिए",early_check_in
+"कृपया जल्दी चेक-इन की व्यवस्था कीजिए",early_check_in
+"kya main early check in kar sakta hoon",early_check_in
+"flight subah 6 baje hai, early check in milega?",early_check_in
+"early checkin chahiye kal ke liye",early_check_in
+"check in time se pehle room mil sakta hai?",early_check_in
+"erly check-in possible?",early_check_in
+"early chekin chahiye",early_check_in
+"can i get room before noon",early_check_in
+"I will reach the hotel at 8 am, can I check in?",early_check_in
+"Is it possible to get the room before noon?",early_check_in
+"Can I check in earlier than the scheduled time?",early_check_in
+"I am arriving on an early flight, need early check-in",early_check_in
+"Please allow an early check-in tomorrow",early_check_in
+"Can we check in in the morning if the room is ready?",early_check_in
+"I need the room ready by 10 am",early_check_in
+"Would early check-in be available today?",early_check_in
+"क्या सुबह 9 बजे चेक-इन हो सकता है?",early_check_in
+"मैं समय से पहले पहुँच रहा हूँ, चेक-इन चाहिए",early_check_in
+"क्या कमरा तैयार हो तो जल्दी चेक-इन मिलेगा?",early_check_in
+"कल सुबह जल्दी पहुँचूँगा, चेक-इन की व्यवस्था होगी?",early_check_in
+"subah 8 baje pahunchunga, checkin ho jayega?",early_check_in
+"early check-in available hai kya",early_check_in
+"room pehle mil sakta hai kya",early_check_in
+"jaldi checkin karna hai kal",early_check_in
+"Can I get a late check-out?",late_check_out
+"Is late check-out possible tomorrow?",late_check_out
+"I want to stay in the room until 2 pm",late_check_out
+"Can you extend my checkout time?",late_check_out
+"I need a late check-out on Sunday",late_check_out
+"What is the charge for late check-out?",late_check_out
+"Could I leave the room at 4 pm?",late_check_out
+"Please request late check-out for room 410",late_check_out
+"क्या देर से चेक-आउट हो सकता है?",late_check_out
+"मैं कमरे में 2 बजे तक रहना चाहता हूँ",late_check_out
+"क्या चेक-आउट का समय बढ़ाया जा सकता है?",late_check_out
+"कृपया लेट चेक-आउट की व्यवस्था कीजिए",late_check_out
+"देर से चेक-आउट का कितना शुल्क है?",late_check_out
+"late checkout possible hai kya",late_check_out
+"checkout time extend kar sakte ho?",late_check_out
+"main room mein 2 baje tak rukna chahta hoon",late_check_out
+"late check out ka charge kitna hai",late_check_out
+"late chekout chahiye",late_check_out
+"can i leav room at 4 pm",late_check_out
+"can i stay longer in the room",late_check_out
+"Can I leave the room at 1 pm?",late_check_out
+"Is a 2 pm check-out allowed?",late_check_out
+"Can we keep the room a little longer?",late_check_out
+"I need to check out late in the afternoon",late_check_out
+"Could you extend my room until evening?",late_check_out
+"Is late departure possible today?",late_check_out
+"Can I request a later checkout time?",late_check_out
+"What is the latest time I can check out?",late_check_out
+"क्या मैं 1 बजे तक कमरा रख सकता हूँ?",late_check_out
+"क्या देर तक कमरा रखने की अनुमति है?",late_check_out
+"आज शाम तक कमरा रखना है",late_check_out
+"क्या चेक-आउट 2 बजे तक हो सकता है?",late_check_out
+"kya 2 baje tak room rakh sakte hain",late_check_out
+"checkout late karna hai aaj",late_check_out
+"room shaam tak chahiye",late_check_out
+"late departure possible hai?",late_check_out
+"Can I store my luggage after check-out?",luggage_storage
+"Do you have luggage storage?",luggage_storage
+"Can I leave my bags at the hotel before check-in?",luggage_storage
+"Is there a cloak room for suitcases?",luggage_storage
+"Please keep my luggage for a few hours",luggage_storage
+"Can you hold my bags until the evening?",luggage_storage
+"Where can I store my bags?",luggage_storage
+"I need baggage storage for two suitcases",luggage_storage
+"क्या आप मेरा सामान रख सकते हैं?",luggage_storage
+"चेक-आउट के बाद बैग रखने की जगह है?",luggage_storage
+"क्या होटल में लगेज स्टोरेज है?",luggage_storage
+"मेरे सूटकेस कुछ घंटों के लिए रख दीजिए",luggage_storage
+"चेक-इन से पहले सामान रख सकते हैं क्या?",luggage_storage
+"mera saman rakh sakte ho check out ke baad",luggage_storage
+"luggage storage available hai kya",luggage_storage
+"bags hotel mein chhod sakta hoon?",luggage_storage
+"suitcase kuch der ke liye rakh do",luggage_storage
+"saman store karne ki jagah hai?",luggage_storage
+"keep my bagage till evening",luggage_storage
+"can you keep my suitcase for a while",luggage_storage
+"Can we keep our bags at the reception?",luggage_storage
+"Is there space to store two suitcases?",luggage_storage
+"Please store my bag until I return",luggage_storage
+"Can I leave my luggage before checking in?",luggage_storage
+"Do you have a facility to keep bags after checkout?",luggage_storage
+"Can I collect my stored luggage later tonight?",luggage_storage
+"क्या आप मेरा बैग कुछ समय रख सकते हैं?",luggage_storage
+"क्या चेक-इन से पहले सूटकेस रखने की व्यवस्था है?",luggage_storage
+"मैं अपना सामान शाम तक रखवाना चाहता हूँ",luggage_storage
+"क्या होटल में बैग रखने की जगह है?",luggage_storage
+"bags reception pe rakh sakte hain?",luggage_storage
+"suitcase thodi der ke liye rakhna hai",luggage_storage
+"luggage keep karne ki facility hai?",luggage_storage
+"saman yahan chhod sakta hoon?",luggage_storage
+"I lost my wallet in the hotel",lost_and_found
+"I think I left my phone in the room",lost_and_found
+"Is there a lost and found service?",lost_and_found
+"I forgot my bag in the lobby",lost_and_found
+"Did anyone find a lost watch?",lost_and_found
+"I left my charger in the room after check-out",lost_and_found
+"Can you check if my earphones were found?",lost_and_found
+"I lost my passport somewhere in the hotel",lost_and_found
+"मेरा बटुआ होटल में खो गया है",lost_and_found
+"क्या मेरा फोन कमरे में मिला?",lost_and_found
+"मैं अपना बैग लॉबी में भूल गया",lost_and_found
+"क्या किसी को मेरी घड़ी मिली है?",lost_and_found
+"मेरा चार्जर कमरे में रह गया है",lost_and_found
+"mera wallet hotel mein kho gaya",lost_and_found
+"phone room mein bhool gaya hoon",lost_and_found
+"koi bag mila kya lobby mein",lost_and_found
+"lost and found check kar sakte ho?",lost_and_found
+"i lost my wallett",lost_and_found
+"mera phn kho gya",lost_and_found
+"i forgot my things in room 402",lost_and_found
+"I think I left my watch in the bathroom",lost_and_found
+"Has anyone returned a lost wallet?",lost_and_found
+"I forgot my laptop charger in room 315",lost_and_found
+"Can you check the lost and found for my ring?",lost_and_found
+"I lost my ID card somewhere in the hotel",lost_and_found
+"My earphones are missing from the room",lost_and_found
+"Did housekeeping find a phone in my room?",lost_and_found
+"I left my jacket in the restaurant",lost_and_found
+"मेरी अंगूठी कमरे में खो गई है",lost_and_found
+"क्या किसी ने एक फोन जमा किया है?",lost_and_found
+"मैं अपनी चार्जर रूम में भूल आया हूँ",lost_and_found
+"मेरा बैग रेस्टोरेंट में छूट गया है",lost_and_found
+"kisi ko meri watch mili hai?",lost_and_found
+"charger room mein bhool gaya",lost_and_found
+"bag restaurant mein chhoot gaya",lost_and_found
+"lost and found mein check kar lijiye",lost_and_found
+"Please give me a wake-up call at 6 am",wake_up_call
+"Can I schedule a wake-up call?",wake_up_call
+"Wake me up tomorrow at 7 in the morning",wake_up_call
+"I need an alarm call for 5:30 am",wake_up_call
+"Could you call my room to wake me up?",wake_up_call
+"Please arrange a morning wake-up call",wake_up_call
+"Set a wake-up call for room 208",wake_up_call
+"I have an early flight, please wake me at 4 am",wake_up_call
+"कृपया सुबह 6 बजे मुझे जगा दीजिए",wake_up_call
+"क्या मैं वेक-अप कॉल मँगवा सकता हूँ?",wake_up_call
+"कल सुबह 7 बजे का अलार्म कॉल चाहिए",wake_up_call
+"मुझे 5 बजे जगाने के लिए कॉल कीजिए",wake_up_call
+"कमरा नंबर 208 के लिए वेक-अप कॉल लगाइए",wake_up_call
+"subah 6 baje wake up call laga dijiye",wake_up_call
+"mujhe kal 7 baje jaga dena",wake_up_call
+"wake up call schedule karna hai",wake_up_call
+"alarm call chahiye room 305 mein",wake_up_call
+"wake me up at 5 am plese",wake_up_call
+"6 baje jga dena",wake_up_call
+"call my room at 6 in the morning to wake me",wake_up_call
+"Can I get a wake-up call at 5:45 am?",wake_up_call
+"Please arrange an alarm call for tomorrow morning",wake_up_call
+"Wake me up at 6 sharp",wake_up_call
+"I need a morning call at 7 am for room 401",wake_up_call
+"Can the front desk wake us up tomorrow?",wake_up_call
+"Please remind me by calling my room at 5 am",wake_up_call
+"कल सुबह 5 बजे का वेक-अप कॉल लगाइए",wake_up_call
+"क्या आप सुबह जगाने के लिए फोन करेंगे?",wake_up_call
+"मुझे सुबह 6 बजे जगाने की व्यवस्था चाहिए",wake_up_call
+"रूम 205 में मॉर्निंग कॉल चाहिए",wake_up_call
+"subah 5 baje call karke jaga dena",wake_up_call
+"morning call laga do room 112 mein",wake_up_call
+"wake up call chahiye subah ke liye",wake_up_call
+"7 baje jaga dena please",wake_up_call
+"Do not book anything yet",decline_booking
+"Don't reserve a room for now",decline_booking
+"Please don't make a booking",decline_booking
+"Not booking yet, I am just checking",decline_booking
+"No need to book, I will call later",decline_booking
+"Please hold off on the booking",decline_booking
+"Don't confirm any reservation",decline_booking
+"I don't want to book right now",decline_booking
+"अभी कोई बुकिंग न करें",decline_booking
+"कृपया बुकिंग मत कीजिए",decline_booking
+"मुझे अभी बुक नहीं करना है",decline_booking
+"बुकिंग रोक दीजिए, बाद में बताऊँगा",decline_booking
+"अभी बुकिंग कन्फर्म मत कीजिए",decline_booking
+"abhi book mat karo",decline_booking
+"booking mat karo, bas pooch raha hoon",decline_booking
+"abhi booking nahi karni",decline_booking
+"please don't book anything yet",decline_booking
+"do not bok anything yet",decline_booking
+"abhi bkng mat kro",decline_booking
+"no booking for now",decline_booking
+"I was only asking, do not make a reservation",decline_booking
+"Please don't reserve the room yet",decline_booking
+"No, I don't want to book at this time",decline_booking
+"Stop before confirming the booking",decline_booking
+"Do not proceed with the booking",decline_booking
+"I am just checking prices, no booking needed",decline_booking
+"Wait, don't confirm the room yet",decline_booking
+"Please cancel the booking process for now",decline_booking
+"अभी कोई आरक्षण नहीं करना है",decline_booking
+"मैं सिर्फ पूछ रहा हूँ, बुकिंग मत करो",decline_booking
+"अभी बुकिंग कन्फर्म मत करें",decline_booking
+"रुको, बुकिंग मत कीजिए",decline_booking
+"abhi confirm mat karo booking",decline_booking
+"sirf price pooch raha hoon, book mat karo",decline_booking
+"ruko, booking mat banao",decline_booking
+"mujhe abhi reserve nahi karna",decline_booking
+"Can you charge my phone?",guest_information_or_general_request
+"Do you have a phone charger I can borrow?",guest_information_or_general_request
+"Can I get a travel adapter?",guest_information_or_general_request
+"Do you have an umbrella I can use?",guest_information_or_general_request
+"Is there a doctor available?",guest_information_or_general_request
+"Can you arrange medicine from a pharmacy?",guest_information_or_general_request
+"I have a general request, can you help?",guest_information_or_general_request
+"Do you provide any extra items for guests?",guest_information_or_general_request
+"क्या आप फोन चार्जर दे सकते हैं?",guest_information_or_general_request
+"क्या होटल में डॉक्टर उपलब्ध है?",guest_information_or_general_request
+"मुझे दवा मँगवानी है",guest_information_or_general_request
+"क्या आप छाता दे सकते हैं?",guest_information_or_general_request
+"मुझे एक सामान्य जानकारी चाहिए",guest_information_or_general_request
+"phone charger mil sakta hai kya",guest_information_or_general_request
+"kya doctor available hai hotel mein",guest_information_or_general_request
+"dawa mangwani hai pharmacy se",guest_information_or_general_request
+"umbrella hai kya borrow ke liye",guest_information_or_general_request
+"can u charge my phne",guest_information_or_general_request
+"charger chahiye phone ka",guest_information_or_general_request
+"do you have any general information for guests",guest_information_or_general_request
+"Can I borrow a phone charger from the front desk?",guest_information_or_general_request
+"Do you have a first-aid kit?",guest_information_or_general_request
+"Could someone bring me a painkiller?",guest_information_or_general_request
+"Is a doctor available at the hotel?",guest_information_or_general_request
+"Can I get an extra umbrella?",guest_information_or_general_request
+"Do you have a power bank I can use?",guest_information_or_general_request
+"Is there a pharmacy near the hotel?",guest_information_or_general_request
+"I need help with something general",guest_information_or_general_request
+"क्या आप मुझे फोन चार्जर उधार दे सकते हैं?",guest_information_or_general_request
+"क्या होटल में प्राथमिक चिकित्सा किट है?",guest_information_or_general_request
+"मुझे सिरदर्द की दवा चाहिए",guest_information_or_general_request
+"क्या आप कोई छाता दे सकते हैं?",guest_information_or_general_request
+"phone charger hai kya borrow ke liye",guest_information_or_general_request
+"sar dard ki dawa mil sakti hai?",guest_information_or_general_request
+"doctor ko bula sakte ho?",guest_information_or_general_request
+"koi general help chahiye thi",guest_information_or_general_request
+"What is the weather in Delhi tomorrow?",out_of_scope
+"Tell me a joke",out_of_scope
+"Who is the prime minister of India?",out_of_scope
+"What is the capital of France?",out_of_scope
+"Can you book a flight to Mumbai?",out_of_scope
+"Order a pizza from Domino's",out_of_scope
+"Play some music",out_of_scope
+"What is the score of the cricket match?",out_of_scope
+"How do I fix my laptop?",out_of_scope
+"Write a poem about the ocean",out_of_scope
+"What is the stock price of Apple?",out_of_scope
+"Translate this sentence into Spanish",out_of_scope
+"How do I make pasta?",out_of_scope
+"Who won the football match yesterday?",out_of_scope
+"What time is it in New York?",out_of_scope
+"Can you send an email to my boss?",out_of_scope
+"What is the meaning of life?",out_of_scope
+"Tell me the news headlines",out_of_scope
+"How do I reset my password?",out_of_scope
+"What is two plus two?",out_of_scope
+"मौसम कैसा है आज?",out_of_scope
+"कोई चुटकुला सुनाओ",out_of_scope
+"भारत के प्रधानमंत्री कौन हैं?",out_of_scope
+"मुझे एक कविता सुनाइए",out_of_scope
+"क्रिकेट मैच का स्कोर क्या है?",out_of_scope
+"aaj mausam kaisa hai",out_of_scope
+"koi joke sunao yaar",out_of_scope
+"cricket ka score batao",out_of_scope
+"mujhe pasta banana sikhao",out_of_scope
+"who won yesterdays cricket match",out_of_scope
+"What is the best recipe for biryani?",out_of_scope
+"Who won the movie award this year?",out_of_scope
+"Can you translate this into French?",out_of_scope
+"Explain quantum physics in simple words",out_of_scope
+"What is the price of a new iPhone?",out_of_scope
+"Give me a list of good books",out_of_scope
+"How do I improve my coding skills?",out_of_scope
+"Who is the captain of the Indian team?",out_of_scope
+"आज का मौसम कैसा रहेगा?",out_of_scope
+"मुझे एक कहानी सुनाइए",out_of_scope
+"बिटकॉइन की कीमत क्या है?",out_of_scope
+"भारत का राष्ट्रपति कौन है?",out_of_scope
+"aaj ka cricket score kya hai",out_of_scope
+"mujhe ek funny joke sunao",out_of_scope
+"iphone ki price kitni hai",out_of_scope
+"delhi ka weather kaisa hai",out_of_scope

@@ -1,0 +1,129 @@
+{
+  "scenario_id": "E09",
+  "name": "Two adults plus two children in Family room",
+  "category": "edge_cases",
+  "persona": "Family of four",
+  "description": "Adults and children together form 4 guests.",
+  "tags": [
+    "guest_count",
+    "families"
+  ],
+  "status": "failed",
+  "duration_ms": 315.4,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "e634aff9"
+  },
+  "transcript": [
+    {
+      "user_text": "I want to book a Family room for 2 adults and 2 children from 26 December to 29 December.",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 300.0,
+      "response_text": "Your booking is confirmed. Check-in: 26 December; check-out: 29 December.; guests: 2; room type: Family; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_in_date": "26 December",
+        "check_out_date": "29 December.",
+        "guest_count": 2,
+        "room_type": "Family"
+      },
+      "missing_slots": [],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "check_out_date": "2026-12-29",
+        "guest_count": 2,
+        "room_type": "Family"
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "en",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "check_out_date": "2026-12-29",
+          "guest_count": 2,
+          "room_type": "Family"
+        },
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {
+          "booking_status": "confirmed",
+          "check_in_date": "26 December",
+          "check_out_date": "29 December.",
+          "guest_count": 2,
+          "room_number": "512",
+          "room_type": "Family"
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "fc741c0d522a0e523dfe0c7e8f1df47137043a2cf1b3d6d25326770edd14458c",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "cb5dca709173bdbeaeae287970a3f7830b6b082ce8d3bbcb89d0bf64d4342b54",
+            "pcm_url": "/speech/cb5dca709173bdbeaeae287970a3f7830b6b082ce8d3bbcb89d0bf64d4342b54.pcm",
+            "prebuilt": true,
+            "text": "Your booking is confirmed."
+          },
+          {
+            "cache_key": "3de86b6ebc25e38908639ac6461323d446b14685a8c7c29abbf87d776c0528b6",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "Check-in: 26 December; check-out: 29 December.; guests: 2; room type: Family; room number: 512."
+          },
+          {
+            "cache_key": "39ae214688975a276bbab8538ce966e4151b76bfc5c1e41e648f00a88e5446f7",
+            "pcm_url": "/speech/39ae214688975a276bbab8538ce966e4151b76bfc5c1e41e648f00a88e5446f7.pcm",
+            "prebuilt": true,
+            "text": "Thank you for calling the hotel. We look forward to welcoming you. Goodbye!"
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "Your booking is confirmed. Check-in: 26 December; check-out: 29 December.; guests: 2; room type: Family; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "confirm_booking_and_close",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": true,
+      "debug_trace_id": "15f2fc59",
+      "error": null
+    }
+  ],
+  "failures": [
+    "turn[1] slots.guest_count: expected=4 actual=2",
+    "turn[1] normalized.guest_count: expected=4 actual=2"
+  ]
+}

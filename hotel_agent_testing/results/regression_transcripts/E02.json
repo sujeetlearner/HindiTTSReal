@@ -1,0 +1,62 @@
+{
+  "scenario_id": "E02",
+  "name": "Empty message rejected by API",
+  "category": "edge_cases",
+  "persona": "Unknown caller",
+  "description": "Empty transcription must return 400 without crashing.",
+  "tags": [
+    "validation"
+  ],
+  "status": "passed",
+  "duration_ms": 29.7,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "44ee7ee0"
+  },
+  "transcript": [
+    {
+      "user_text": "",
+      "language": "en",
+      "http_status": 400,
+      "latency_ms": 6.5,
+      "response_text": "",
+      "intent": null,
+      "sub_intent": null,
+      "extracted_slots": {},
+      "missing_slots": [],
+      "normalized_slots": {},
+      "state": {},
+      "speech": {},
+      "next_action": null,
+      "requires_backend": false,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": null,
+      "error": "Message is required."
+    }
+  ],
+  "failures": []
+}

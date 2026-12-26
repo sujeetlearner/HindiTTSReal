@@ -1,0 +1,134 @@
+{
+  "scenario_id": "I07",
+  "name": "Booking plus late check-out",
+  "category": "multi_intent",
+  "persona": "Amit, business traveler",
+  "description": "Booking request plus late checkout should create two tasks.",
+  "tags": [
+    "multi_intent"
+  ],
+  "status": "passed",
+  "duration_ms": 37.2,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "5963372d"
+  },
+  "transcript": [
+    {
+      "user_text": "I want to book a Deluxe room for 2 guests from 26 December to 28 December and request late check-out.",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 15.3,
+      "response_text": "I can help with both requests. Got it. I have noted those details and will pass them to the team. Please confirm before I proceed with this request.",
+      "intent": "new_booking",
+      "sub_intent": "multi_intent",
+      "extracted_slots": {
+        "T1": {
+          "check_in_date": "26 December",
+          "check_out_date": "28 December",
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "T2": {}
+      },
+      "missing_slots": [],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "check_out_date": "2026-12-28",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "en",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "check_out_date": "2026-12-28",
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {},
+        "tasks": [
+          {
+            "intent": "new_booking",
+            "missing_slots": [],
+            "status": "ready_for_backend",
+            "task_id": "T1"
+          },
+          {
+            "intent": "late_check_out",
+            "missing_slots": [],
+            "status": "ready_for_backend",
+            "task_id": "T2"
+          }
+        ],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "029442fdf1fda2bf5866b4bac44d9c3b49a3a994c48d9b5da28439cb91f59c70",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "dea8ffddfb1575db6a1d7a479e90f28269426f3d7843561bc3497d586d301ca8",
+            "pcm_url": "/speech/dea8ffddfb1575db6a1d7a479e90f28269426f3d7843561bc3497d586d301ca8.pcm",
+            "prebuilt": true,
+            "text": "I can help with both requests."
+          },
+          {
+            "cache_key": "8416c0fc0f0b9384f75d9d645c248c30fbaeff907a6cad16f58c26e7871c00ca",
+            "pcm_url": "/speech/8416c0fc0f0b9384f75d9d645c248c30fbaeff907a6cad16f58c26e7871c00ca.pcm",
+            "prebuilt": true,
+            "text": "Got it. I have noted those details and will pass them to the team."
+          },
+          {
+            "cache_key": "d1d4bd8a0e1c9947801dbefa24b82bcf34f332ce0b9561a5f30f07f77731ef8e",
+            "pcm_url": "/speech/d1d4bd8a0e1c9947801dbefa24b82bcf34f332ce0b9561a5f30f07f77731ef8e.pcm",
+            "prebuilt": true,
+            "text": "Please confirm before I proceed with this request."
+          }
+        ],
+        "segments_prebuilt": true,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "I can help with both requests. Got it. I have noted those details and will pass them to the team. Please confirm before I proceed with this request.",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "collect_booking_details",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "03d0ae98",
+      "error": null
+    }
+  ],
+  "failures": []
+}

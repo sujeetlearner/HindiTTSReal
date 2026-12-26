@@ -22,3 +22,4 @@ out_*.wav
 
 # Runtime conversation cache (regenerated per process)
 agent/semantic_cache_store.jsonl
+logs/

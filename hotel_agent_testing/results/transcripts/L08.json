@@ -1,0 +1,128 @@
+{
+  "scenario_id": "L08",
+  "name": "Hindi month names in date range",
+  "category": "multilingual",
+  "persona": "हिंदी ग्राहक, Patna",
+  "description": "दिसंबर dates should resolve to December 2026.",
+  "tags": [
+    "hindi",
+    "dates"
+  ],
+  "status": "failed",
+  "duration_ms": 36.6,
+  "greeting": {
+    "response_text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "hi",
+    "speech": {
+      "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+      "compose_url": "/speech/compose",
+      "language": "hi",
+      "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+          "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+          "prebuilt": true,
+          "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "hi",
+      "stream_url": "/stream",
+      "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "d2bc55ec"
+  },
+  "transcript": [
+    {
+      "user_text": "मुझे 26 दिसंबर से 28 दिसंबर तक 2 मेहमान के लिए Deluxe कमरा बुक करना है",
+      "language": "hi",
+      "http_status": 200,
+      "latency_ms": 18.6,
+      "response_text": "मैंने यह जानकारी नोट कर ली है। 2 मेहमान और Deluxe कमरा। कृपया यह जानकारी बताइए: चेक-इन की तारीख, चेक-आउट की तारीख।",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "missing_slots": [
+        "check_in_date",
+        "check_out_date"
+      ],
+      "normalized_slots": {
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "hi",
+        "normalized_slots": {
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "pending_intent": "new_booking",
+        "pending_slots": [
+          "check_in_date",
+          "check_out_date"
+        ],
+        "room_options_offered": false,
+        "slots": {
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "46b1948bedf04215e4df12ee946d536c0606fe9e4d532ec43dce66b92774b6f5",
+        "compose_url": "/speech/compose",
+        "language": "hi",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "fb1faa1696e83a7c69830e91c8458bbe633d8126d66c75671d5a6201b736058e",
+            "pcm_url": "/speech/fb1faa1696e83a7c69830e91c8458bbe633d8126d66c75671d5a6201b736058e.pcm",
+            "prebuilt": true,
+            "text": "मैंने यह जानकारी नोट कर ली है।"
+          },
+          {
+            "cache_key": "39059b6e465ba13c4012ab61ba0cd939e94784aaff811e3cd979d5e0bab8c42e",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "2 मेहमान और Deluxe कमरा।"
+          },
+          {
+            "cache_key": "dffc3ad6de7fa160e20601f93198e1f961bf5e0398715e9e9a4ea2c19ca72783",
+            "pcm_url": "/speech/dffc3ad6de7fa160e20601f93198e1f961bf5e0398715e9e9a4ea2c19ca72783.pcm",
+            "prebuilt": true,
+            "text": "कृपया यह जानकारी बताइए: चेक-इन की तारीख, चेक-आउट की तारीख।"
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "hi",
+        "stream_url": "/stream",
+        "text": "मैंने यह जानकारी नोट कर ली है। 2 मेहमान और Deluxe कमरा। कृपया यह जानकारी बताइए: चेक-इन की तारीख, चेक-आउट की तारीख।",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "collect_booking_details",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "b22978a0",
+      "error": null
+    }
+  ],
+  "failures": [
+    "turn[1] missing_slots: expected=[] actual=['check_in_date', 'check_out_date']",
+    "turn[1] slots.booking_status: expected='confirmed' actual=None",
+    "turn[1] normalized.check_in_date: expected='2026-12-26' actual=None",
+    "turn[1] normalized.check_out_date: expected='2026-12-28' actual=None",
+    "turn[1] reply_contains.बुकिंग: expected='बुकिंग' actual='मैंने यह जानकारी नोट कर ली है। 2 मेहमान और Deluxe कमरा। कृपया यह जानकारी बताइए: चेक-इन की तारीख, चेक-आउट की तारीख।'"
+  ]
+}

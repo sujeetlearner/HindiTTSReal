@@ -1,0 +1,93 @@
+{
+  "scenario_id": "V05",
+  "name": "Fallback reply is cached and playable",
+  "category": "voice",
+  "persona": "Random caller",
+  "description": "Static fallback should have prebuilt audio and compose from cache.",
+  "tags": [
+    "voice",
+    "prebuilt",
+    "fallback"
+  ],
+  "status": "passed",
+  "duration_ms": 866.8,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "6a6002e9"
+  },
+  "transcript": [
+    {
+      "user_text": "What is the weather today?",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 760.6,
+      "response_text": "Could you please repeat that or tell me a little more about what you need?",
+      "intent": "clarify_request",
+      "sub_intent": "fallback",
+      "extracted_slots": {},
+      "missing_slots": [],
+      "normalized_slots": {},
+      "state": {
+        "current_intent": "clarify_request",
+        "language": "en",
+        "normalized_slots": {},
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {},
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "0189db3ec0105ac3cf79906550e7a43cecae26cebe0839ad886629f0ea41137b",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": "/speech/0189db3ec0105ac3cf79906550e7a43cecae26cebe0839ad886629f0ea41137b.pcm",
+        "prebuilt": true,
+        "segments": [
+          {
+            "cache_key": "0189db3ec0105ac3cf79906550e7a43cecae26cebe0839ad886629f0ea41137b",
+            "pcm_url": "/speech/0189db3ec0105ac3cf79906550e7a43cecae26cebe0839ad886629f0ea41137b.pcm",
+            "prebuilt": true,
+            "text": "Could you please repeat that or tell me a little more about what you need?"
+          }
+        ],
+        "segments_prebuilt": true,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "Could you please repeat that or tell me a little more about what you need?",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "clarify_request",
+      "requires_backend": false,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "4d2244f9",
+      "error": null
+    }
+  ],
+  "failures": []
+}

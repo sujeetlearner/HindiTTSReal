@@ -1,0 +1,112 @@
+{
+  "scenario_id": "E26",
+  "name": "Availability wording routed to availability",
+  "category": "edge_cases",
+  "persona": "Availability checker",
+  "description": "'Are rooms available tonight?' should route to room_availability, not start booking.",
+  "tags": [
+    "availability",
+    "intent_detection"
+  ],
+  "status": "passed",
+  "duration_ms": 47.6,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "c495fe21"
+  },
+  "transcript": [
+    {
+      "user_text": "Are rooms available tonight?",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 24.8,
+      "response_text": "Certainly. I’ll need the stay dates and guest count to check available rooms. Please share: check-out date, number of guests.",
+      "intent": "room_availability",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_in_date": "tonight"
+      },
+      "missing_slots": [
+        "check_out_date",
+        "guest_count"
+      ],
+      "normalized_slots": {
+        "check_in_date": "2026-12-25"
+      },
+      "state": {
+        "current_intent": "room_availability",
+        "language": "en",
+        "normalized_slots": {
+          "check_in_date": "2026-12-25"
+        },
+        "pending_intent": "room_availability",
+        "pending_slots": [
+          "check_out_date",
+          "guest_count"
+        ],
+        "room_options_offered": false,
+        "slots": {
+          "check_in_date": "tonight"
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "bc1b80aee70e99db7fccad3f2fcfd7f5fbfccb3c4a2414babbad04721ae696e0",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": "/speech/bc1b80aee70e99db7fccad3f2fcfd7f5fbfccb3c4a2414babbad04721ae696e0.pcm",
+        "prebuilt": true,
+        "segments": [
+          {
+            "cache_key": "9f5c62afca2fc3a01d53243746dc8a8a1d62a1a5272738d99750fed977fa29b5",
+            "pcm_url": "/speech/9f5c62afca2fc3a01d53243746dc8a8a1d62a1a5272738d99750fed977fa29b5.pcm",
+            "prebuilt": true,
+            "text": "Certainly. I’ll need the stay dates and guest count to check available rooms."
+          },
+          {
+            "cache_key": "fa55623d11ee78e61e9556c36dd5673f8278f1a9850ab83e7999ae602c46cdbf",
+            "pcm_url": "/speech/fa55623d11ee78e61e9556c36dd5673f8278f1a9850ab83e7999ae602c46cdbf.pcm",
+            "prebuilt": true,
+            "text": "Please share: check-out date, number of guests."
+          }
+        ],
+        "segments_prebuilt": true,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "Certainly. I’ll need the stay dates and guest count to check available rooms. Please share: check-out date, number of guests.",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "check_room_availability",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "e2cd4285",
+      "error": null
+    }
+  ],
+  "failures": []
+}

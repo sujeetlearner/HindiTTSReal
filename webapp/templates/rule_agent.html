@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairview Hotel — Rule-Based Agent</title>
+<style>
+  :root{
+    --bg:#0d1218; --panel:#161e27; --panel2:#1e2935; --panel3:#243242;
+    --text:#e8eef5; --muted:#8b99a8; --border:#2b3948;
+    --accent:#45c28a; --accent2:#58a6ff; --warn:#e0b34d; --err:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 700px at 12% -8%,#172633 0,var(--bg) 55%);
+    color:var(--text); line-height:1.5;
+  }
+  button,input,select{font-family:inherit}
+  button{cursor:pointer}
+  button:disabled{opacity:.45; cursor:not-allowed}
+  .app{max-width:1180px; margin:0 auto; padding:26px 18px 48px}
+  .topbar{display:flex; align-items:center; gap:14px; margin-bottom:20px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:12px}
+  .mark{
+    width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+    background:linear-gradient(145deg,var(--accent),#238a63); color:#04150e;
+    font-weight:800; font-size:20px; letter-spacing:.02em;
+  }
+  h1{font-size:20px; margin:0; line-height:1.2}
+  .brand p{margin:2px 0 0; color:var(--muted); font-size:12px}
+  .links{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+  .links a{
+    color:var(--muted); text-decoration:none; border:1px solid var(--border);
+    border-radius:9px; padding:7px 11px; font-size:12px; background:rgba(22,30,39,.7);
+  }
+  .links a:hover{color:var(--text); border-color:var(--accent2)}
+  .layout{display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:18px; align-items:start}
+  .card{
+    background:linear-gradient(180deg,rgba(30,41,53,.72),rgba(22,30,39,.93));
+    border:1px solid var(--border); border-radius:15px; padding:16px;
+    box-shadow:0 16px 40px rgba(0,0,0,.18);
+  }
+  .chat-card{padding:0; overflow:hidden; min-height:640px; display:flex; flex-direction:column}
+  .chat-head{
+    display:flex; align-items:center; gap:10px; justify-content:space-between;
+    padding:13px 16px; border-bottom:1px solid var(--border); background:rgba(13,18,24,.45);
+    flex-wrap:wrap;
+  }
+  .live-line{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--muted); box-shadow:0 0 0 3px rgba(139,153,168,.12)}
+  .dot.ok{background:var(--accent); box-shadow:0 0 0 3px rgba(69,194,138,.15)}
+  .dot.wait{background:var(--warn); animation:pulse 1.1s infinite}
+  .dot.err{background:var(--err)}
+  @keyframes pulse{50%{opacity:.4}}
+  .voice-badge{
+    font-size:12px; color:var(--accent); border:1px solid rgba(69,194,138,.35);
+    background:rgba(69,194,138,.08); border-radius:999px; padding:4px 10px;
+  }
+  .chat{flex:1; overflow-y:auto; padding:18px; min-height:450px; max-height:58vh; scroll-behavior:smooth}
+  .empty{
+    min-height:410px; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; gap:10px; color:var(--muted); padding:24px;
+  }
+  .empty h2{margin:0; color:var(--text); font-size:23px}
+  .empty p{margin:0; max-width:500px; font-size:14px}
+  .empty .hintline{font-size:12px; color:var(--muted); margin-top:4px}
+  .hidden{display:none !important}
+  .messages{display:flex; flex-direction:column; gap:13px}
+  .msg{display:flex; max-width:88%}
+  .msg.user{align-self:flex-end; margin-left:auto}
+  .msg.agent{align-self:flex-start}
+  .msg.system{align-self:center; max-width:95%}
+  .bubble{padding:11px 14px; border-radius:15px; font-size:15px; line-height:1.45; border:1px solid var(--border)}
+  .msg.agent .bubble{background:var(--panel2); border-top-left-radius:5px; max-width:100%}
+  .msg.user .bubble{background:#173653; border-color:#285176; border-top-right-radius:5px}
+  .msg.system .bubble{font-size:12px; color:var(--err); background:rgba(255,107,107,.08); border-color:rgba(255,107,107,.3)}
+  .bubble-text{white-space:pre-wrap; overflow-wrap:anywhere}
+  .bubble-meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px}
+  .tag{
+    font-size:10px; padding:2px 7px; border-radius:999px; border:1px solid var(--border);
+    color:var(--muted); background:rgba(13,18,24,.35); white-space:nowrap;
+  }
+  .tag.cache{color:var(--accent); border-color:rgba(69,194,138,.35)}
+  .tag.cache.live{color:var(--warn); border-color:rgba(224,179,77,.35)}
+  .tag.cache.mixed{color:var(--accent2); border-color:rgba(88,166,255,.35)}
+  .replay{
+    border:1px solid var(--border); background:transparent; color:var(--muted);
+    border-radius:7px; padding:3px 8px; font-size:11px;
+  }
+  .replay:hover{color:var(--text); border-color:var(--accent2)}
+  .examples{display:flex; flex-wrap:wrap; gap:7px; padding:10px 16px 0; border-top:1px solid var(--border)}
+  .example{
+    border:1px solid var(--border); background:var(--panel2); color:var(--muted);
+    border-radius:999px; padding:6px 11px; font-size:12px;
+  }
+  .example:hover{color:var(--text); border-color:var(--accent2)}
+  .composer{display:flex; gap:8px; padding:12px 16px 8px; align-items:stretch}
+  .composer input[type=text]{
+    flex:1; min-width:0; background:var(--panel2); border:1px solid var(--border);
+    color:var(--text); border-radius:10px; padding:11px 12px; font-size:14px;
+  }
+  .composer input:focus, select:focus{outline:2px solid var(--accent2); border-color:transparent}
+  button.primary{
+    border:none; border-radius:10px; padding:11px 18px; font-weight:700; font-size:14px;
+    background:var(--accent); color:#04150e;
+  }
+  button.primary:hover{filter:brightness(1.06)}
+  button.primary.send{min-width:78px}
+  button.icon-btn{
+    border:1px solid var(--border); background:var(--panel2); color:var(--muted);
+    border-radius:10px; padding:0 12px; font-size:12px; min-width:56px;
+  }
+  button.icon-btn:hover{color:var(--text); border-color:var(--accent2)}
+  button.icon-btn.listening{background:var(--err); color:#fff; border-color:var(--err)}
+  button.ghost{
+    width:100%; border:1px solid var(--border); background:transparent; color:var(--muted);
+    border-radius:9px; padding:9px 12px; font-size:13px; margin-top:10px;
+  }
+  button.ghost:hover{color:var(--text); border-color:var(--accent2)}
+  .composer-hint{display:flex; justify-content:space-between; gap:10px; padding:0 16px 12px; color:var(--muted); font-size:11px; flex-wrap:wrap}
+  .side{display:flex; flex-direction:column; gap:14px}
+  h2{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 12px}
+  .control-row{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px}
+  .control-row label{font-size:13px; color:var(--muted)}
+  .control-row select{background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 9px; font-size:13px}
+  .readonly{font-size:13px; color:var(--text); text-align:right; overflow-wrap:anywhere}
+  .kv{display:flex; justify-content:space-between; gap:12px; font-size:13px; padding:6px 0; border-bottom:1px dashed rgba(43,57,72,.65)}
+  .kv:last-child{border-bottom:none}
+  .kv span{color:var(--muted)}
+  .kv b{font-weight:600; text-align:right; overflow-wrap:anywhere}
+  .code-card details{border-top:1px solid rgba(43,57,72,.7); padding-top:10px; margin-top:10px}
+  .code-card details:first-of-type{border-top:none; padding-top:0; margin-top:0}
+  .code-card summary{font-size:12px; color:var(--accent2); cursor:pointer; list-style:none}
+  .code-card summary::-webkit-details-marker{display:none}
+  .code-card summary::before{content:"+ "; color:var(--muted)}
+  .code-card details[open] summary::before{content:"- "}
+  pre{
+    margin:9px 0 0; padding:10px; border-radius:9px; background:#0a1016;
+    border:1px solid var(--border); overflow-x:auto; font-size:10.5px; line-height:1.5;
+    color:#c8d5e2; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  code{font-family:inherit}
+  .status-note{font-size:11px; color:var(--muted); margin-top:8px}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .chat{max-height:60vh}
+    .side{order:2}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">H</div>
+      <div>
+        <h1>Hotel Agent</h1>
+        <p>Rule-based replies with pre-rendered cached voice</p>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="/">TTS studio</a>
+      <a href="/agent">LLM agent</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="card chat-card">
+      <div class="chat-head">
+        <div class="live-line">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Loading agent configuration...</span>
+        </div>
+        <span class="voice-badge" id="voiceBadge">Checking cached voice...</span>
+      </div>
+
+      <div class="chat" id="chat">
+        <div class="empty" id="emptyState">
+          <h2>Talk to the hotel front desk</h2>
+          <p>Every reply comes from the rule-based hotel engine, and the voice comes from the pre-loaded MongoDB speech cache.</p>
+          <button class="primary" id="startHeroBtn" disabled>Start conversation</button>
+          <span class="hintline">Choose a language in the right panel before starting.</span>
+        </div>
+        <div class="messages hidden" id="messages"></div>
+      </div>
+
+      <div class="examples" id="examples">
+        <button class="example" data-lang="en" data-text="Book a room for two guests" title="Starts a fresh conversation">Book a room</button>
+        <button class="example" data-lang="en" data-text="What is the wifi password?" title="Starts a fresh conversation">WiFi information</button>
+        <button class="example" data-lang="en" data-text="Please clean my room and fix the AC" title="Starts a fresh conversation">Multi-intent request</button>
+        <button class="example" data-lang="hi" data-text="पार्किंग की जानकारी दीजिए" title="Starts a fresh conversation">हिंदी: पार्किंग</button>
+        <button class="example" data-lang="hinglish" data-text="Room service chahiye" title="Starts a fresh conversation">Hinglish: room service</button>
+        <button class="example" data-lang="en" data-text="I need a late check-out" title="Starts a fresh conversation">Late check-out</button>
+      </div>
+
+      <div class="composer">
+        <button class="icon-btn hidden" id="micBtn" type="button" title="Speak your message">Mic</button>
+        <input type="text" id="messageInput" placeholder="Type your message..." disabled autocomplete="off">
+        <button class="primary send" id="sendBtn" type="button" disabled>Send</button>
+      </div>
+      <div class="composer-hint">
+        <span>Enter to send · audio streams as PCM through Web Audio</span>
+        <span id="playStatus">Audio idle</span>
+      </div>
+    </main>
+
+    <aside class="side">
+      <section class="card">
+        <h2>Session</h2>
+        <div class="control-row">
+          <label for="languageSelect">Language</label>
+          <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="hinglish">Hinglish</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label>Voice</label>
+          <div class="readonly" id="speakerName">—</div>
+        </div>
+        <div class="status-note">The selected language applies to the next reply. Hinglish uses the English voice model.</div>
+        <button class="ghost" id="newBtn" type="button" disabled>New conversation</button>
+      </section>
+
+      <section class="card">
+        <h2>Live state</h2>
+        <div class="kv"><span>Turn</span><b id="turnVal">—</b></div>
+        <div class="kv"><span>Intent</span><b id="intentVal">—</b></div>
+        <div class="kv"><span>Pending slots</span><b id="pendingVal">—</b></div>
+        <div class="kv"><span>Collected info</span><b id="slotsVal">—</b></div>
+        <div class="kv"><span>Speech source</span><b id="cacheVal">—</b></div>
+        <div class="kv"><span>Rule latency</span><b id="latencyVal">—</b></div>
+      </section>
+
+      <section class="card code-card">
+        <h2>How it works</h2>
+        <details open>
+          <summary>1. Backend: rule engine + speech metadata</summary>
+          <pre><code>result = RuleBasedApproachForResponseGeneration(
+    message,
+    conversation_history=history,
+    conversation_state=state,
+    hotel_context={"hotel_name": hotel_name},
+    language=language,
+    speaker=speaker,
+)
+
+speech = result["speech"]
+# prebuilt single reply
+speech["pcm_url"]       # /speech/&lt;key&gt;.pcm
+# prebuilt multi-intent reply
+speech["segments"]      # + speech["compose_url"]
+# otherwise the UI falls back to /stream</code></pre>
+        </details>
+        <details>
+          <summary>2. Frontend: play cached voice PCM</summary>
+          <pre><code>if (speech.prebuilt &amp;&amp; speech.pcm_url) {
+  response = await fetch(speech.pcm_url);
+} else if (speech.compose_url &amp;&amp; speech.segments) {
+  response = await fetch(speech.compose_url, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      segments: speech.segments.map(s =&gt; s.text),
+      language: speech.language,
+      speaker: state.speaker,
+    }),
+  });
+} else {
+  response = await fetch("/stream", { method: "POST", body: formData });
+}
+await playPcmStream(response);</code></pre>
+        </details>
+        <details>
+          <summary>3. Conversation endpoint</summary>
+          <pre><code>POST /hotel-agent/session/start
+POST /hotel-agent/session/&lt;id&gt;/say
+  body: {
+    "message": "...",
+    "language": "en | hi | hinglish",
+    "speaker": "Aaron Dreschner"
+  }
+
+response:
+  response_text, intent, speech, missing_slots,
+  next_action, updated state, latency_ms</code></pre>
+        </details>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SAMPLE_RATE = 24000;
+
+const state = {
+  sessionId: null,
+  speaker: null,
+  language: 'en',
+  busy: false,
+  audioCtx: null,
+  nextStart: 0,
+  sources: [],
+  playbackTimer: null,
+  audioAbort: null,
+  playToken: 0,
+  recognition: null,
+  listening: false,
+};
+
+function setStatus(text, kind) {
+  $('statusText').textContent = text;
+  const dot = $('statusDot');
+  dot.className = 'dot' + (kind ? ' ' + kind : '');
+}
+
+function setSpeaking(active, label) {
+  $('playStatus').textContent = label || (active ? 'Playing cached voice...' : 'Audio idle');
+}
+
+function setBusy(busy) {
+  state.busy = busy;
+  updateComposer();
+}
+
+function updateComposer() {
+  const enabled = !!state.sessionId && !state.busy;
+  $('messageInput').disabled = !enabled;
+  $('sendBtn').disabled = !enabled || !$('messageInput').value.trim();
+  if (state.recognition) $('micBtn').disabled = !enabled;
+}
+
+function updateState(sessionState, speaker, latency) {
+  if (sessionState) {
+    $('turnVal').textContent = sessionState.turn_number ?? '—';
+    $('intentVal').textContent = sessionState.current_intent || '—';
+    const pending = sessionState.pending_slots || [];
+    $('pendingVal').textContent = pending.length ? pending.join(', ') : 'none';
+    const slots = sessionState.slots || {};
+    const slotEntries = Object.entries(slots).map(([k, v]) => k + ': ' + v);
+    $('slotsVal').textContent = slotEntries.length ? slotEntries.join(', ') : 'none';
+  }
+  if (speaker) $('speakerName').textContent = speaker;
+  if (latency != null) $('latencyVal').textContent = latency + ' ms';
+}
+
+function updateCacheBadge(bubble, label) {
+  if (!bubble) return;
+  const el = bubble.querySelector('.tag.cache');
+  if (!el) return;
+  el.textContent = 'Voice: ' + label;
+  el.className = 'tag cache ' + (label === 'PRELOADED' ? '' : (label === 'MIXED' ? 'mixed' : 'live'));
+  $('cacheVal').textContent = label;
+}
+
+function speechModeLabel(speech) {
+  if (!speech) return 'LIVE';
+  if (speech.prebuilt) return 'PRELOADED';
+  if (speech.compose_url && speech.segments && speech.segments.length) {
+    return speech.segments_prebuilt ? 'PRELOADED' : 'MIXED';
+  }
+  return 'LIVE';
+}
+
+function scrollChat() {
+  const chat = $('chat');
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function addUserBubble(text) {
+  const row = document.createElement('div');
+  row.className = 'msg user';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  const content = document.createElement('div');
+  content.className = 'bubble-text';
+  content.textContent = text;
+  bubble.appendChild(content);
+  row.appendChild(bubble);
+  $('messages').appendChild(row);
+  scrollChat();
+}
+
+function addAgentBubble(turn, latency) {
+  const row = document.createElement('div');
+  row.className = 'msg agent';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+
+  const content = document.createElement('div');
+  content.className = 'bubble-text';
+  content.textContent = turn.response_text || '';
+  bubble.appendChild(content);
+
+  const meta = document.createElement('div');
+  meta.className = 'bubble-meta';
+
+  const intent = document.createElement('span');
+  intent.className = 'tag';
+  intent.textContent = turn.intent || 'agent';
+  meta.appendChild(intent);
+
+  const lang = document.createElement('span');
+  lang.className = 'tag';
+  lang.textContent = turn.language || state.language;
+  meta.appendChild(lang);
+
+  const cacheTag = document.createElement('span');
+  cacheTag.className = 'tag cache';
+  cacheTag.textContent = 'Voice: ' + speechModeLabel(turn.speech);
+  meta.appendChild(cacheTag);
+
+  const latencyTag = document.createElement('span');
+  latencyTag.className = 'tag';
+  latencyTag.textContent = 'Rule ' + (latency != null ? latency + ' ms' : '—');
+  meta.appendChild(latencyTag);
+
+  if (turn.missing_slots && turn.missing_slots.length) {
+    const missing = document.createElement('span');
+    missing.className = 'tag';
+    missing.textContent = 'Need: ' + turn.missing_slots.join(', ');
+    meta.appendChild(missing);
+  }
+
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.className = 'replay';
+  replay.textContent = 'Replay';
+  replay.addEventListener('click', () => {
+    playSpeech(turn.speech, turn.response_text, turn.language, bubble);
+  });
+  meta.appendChild(replay);
+
+  bubble.appendChild(meta);
+  row.appendChild(bubble);
+  $('messages').appendChild(row);
+  scrollChat();
+  return bubble;
+}
+
+function addSystemBubble(text) {
+  const row = document.createElement('div');
+  row.className = 'msg system';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = text;
+  row.appendChild(bubble);
+  $('messages').appendChild(row);
+  scrollChat();
+}
+
+function showMessages() {
+  $('emptyState').classList.add('hidden');
+  $('messages').classList.remove('hidden');
+}
+
+function clearMessages() {
+  $('messages').innerHTML = '';
+  $('emptyState').classList.remove('hidden');
+  $('messages').classList.add('hidden');
+  $('turnVal').textContent = '—';
+  $('intentVal').textContent = '—';
+  $('pendingVal').textContent = '—';
+  $('cacheVal').textContent = '—';
+  $('latencyVal').textContent = '—';
+}
+
+function ensureAudioCtx() {
+  if (!state.audioCtx || state.audioCtx.state === 'closed') {
+    state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+  return state.audioCtx;
+}
+
+function stopAudio() {
+  state.playToken += 1;
+  if (state.audioAbort) {
+    try { state.audioAbort.abort(); } catch (e) {}
+    state.audioAbort = null;
+  }
+  if (state.playbackTimer) {
+    clearTimeout(state.playbackTimer);
+    state.playbackTimer = null;
+  }
+  for (const src of state.sources) {
+    try { src.stop(); } catch (e) {}
+  }
+  state.sources = [];
+  state.nextStart = 0;
+  setSpeaking(false);
+}
+
+function queuePcm(int16) {
+  if (!int16.length) return;
+  const ctx = ensureAudioCtx();
+  const f32 = new Float32Array(int16.length);
+  for (let i = 0; i < int16.length; i++) f32[i] = int16[i] / 32768;
+  const buffer = ctx.createBuffer(1, f32.length, SAMPLE_RATE);
+  buffer.copyToChannel(f32, 0);
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.connect(ctx.destination);
+  if (state.nextStart < ctx.currentTime) state.nextStart = ctx.currentTime;
+  source.start(state.nextStart);
+  state.nextStart += buffer.duration;
+  state.sources.push(source);
+  source.onended = () => {
+    const index = state.sources.indexOf(source);
+    if (index >= 0) state.sources.splice(index, 1);
+  };
+}
+
+async function streamResponseToAudio(response, token) {
+  const reader = response.body.getReader();
+  let pending = new Uint8Array(0);
+  while (true) {
+    const { done, value } = await reader.read();
+    if (token !== state.playToken) {
+      try { await reader.cancel(); } catch (e) {}
+      return;
+    }
+    if (done) break;
+    const merged = new Uint8Array(pending.length + value.length);
+    merged.set(pending);
+    merged.set(value, pending.length);
+    const usable = merged.length - (merged.length % 2);
+    pending = merged.subarray(usable);
+    if (usable > 0) {
+      const int16 = new Int16Array(merged.buffer, 0, usable / 2);
+      queuePcm(int16);
+    }
+  }
+  if (token === state.playToken) {
+    const ctx = ensureAudioCtx();
+    const ms = Math.max(0, (state.nextStart - ctx.currentTime) * 1000) + 120;
+    state.playbackTimer = setTimeout(() => {
+      if (token === state.playToken) setSpeaking(false);
+    }, ms);
+  }
+}
+
+async function playSpeech(speech, text, language, bubble) {
+  stopAudio();
+  const token = ++state.playToken;
+  const controller = new AbortController();
+  state.audioAbort = controller;
+  ensureAudioCtx();
+  setSpeaking(true, 'Fetching cached voice...');
+
+  try {
+    let response;
+    if (speech && speech.prebuilt && speech.pcm_url) {
+      response = await fetch(speech.pcm_url, { signal: controller.signal });
+    } else if (speech && speech.compose_url && speech.segments && speech.segments.length) {
+      response = await fetch(speech.compose_url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          segments: speech.segments.map(item => item.text),
+          language: speech.language || language || state.language,
+          speaker: state.speaker,
+        }),
+      });
+    } else {
+      const form = new FormData();
+      form.append('text', text || (speech && speech.text) || '');
+      form.append('language', (speech && speech.language) || language || state.language);
+      form.append('mode', 'builtin');
+      if (state.speaker) form.append('speaker', state.speaker);
+      response = await fetch('/stream', { method: 'POST', body: form, signal: controller.signal });
+    }
+
+    if (!response.ok) {
+      const detail = await response.json().catch(() => ({}));
+      throw new Error(detail.error || ('Audio request failed (' + response.status + ')'));
+    }
+    const label = response.headers.get('X-Cache') || speechModeLabel(speech);
+    updateCacheBadge(bubble, label);
+    setSpeaking(true, 'Playing ' + label.toLowerCase() + ' voice...');
+    await streamResponseToAudio(response, token);
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      setStatus('Audio error: ' + error.message, 'err');
+      setSpeaking(false);
+    }
+  } finally {
+    if (state.audioAbort === controller) state.audioAbort = null;
+  }
+}
+
+async function startSession() {
+  if (state.busy) return;
+  stopAudio();
+  const language = $('languageSelect').value;
+  state.language = language;
+  setBusy(true);
+  setStatus('Starting conversation...', 'wait');
+  try {
+    const res = await fetch('/hotel-agent/session/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ language }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Could not start conversation.');
+    state.sessionId = data.session_id;
+    state.speaker = data.speaker || state.speaker;
+    state.language = data.language || language;
+    $('speakerName').textContent = state.speaker || '—';
+    $('newBtn').disabled = false;
+    $('emptyState').classList.add('hidden');
+    $('messages').classList.remove('hidden');
+    $('messages').innerHTML = '';
+    showMessages();
+    const greeting = data.greeting;
+    const bubble = addAgentBubble(greeting, data.latency_ms);
+    updateState(greeting.state, data.speaker, data.latency_ms);
+    setStatus('Connected · rule-based agent ready', 'ok');
+    playSpeech(greeting.speech, greeting.response_text, greeting.language, bubble);
+  } catch (error) {
+    setStatus('Error: ' + error.message, 'err');
+    $('emptyState').classList.remove('hidden');
+    $('messages').classList.add('hidden');
+  } finally {
+    setBusy(false);
+    updateComposer();
+  }
+}
+
+async function sendMessage(forcedText) {
+  if (!state.sessionId) {
+    await startSession();
+    if (!state.sessionId) return;
+  }
+  const input = $('messageInput');
+  const message = String(forcedText != null ? forcedText : input.value).trim();
+  if (!message || state.busy) return;
+  if (forcedText == null) input.value = '';
+  updateComposer();
+  stopAudio();
+  showMessages();
+  addUserBubble(message);
+  setBusy(true);
+  setStatus('Rule engine thinking...', 'wait');
+  try {
+    const res = await fetch('/hotel-agent/session/' + state.sessionId + '/say', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message,
+        language: $('languageSelect').value,
+        speaker: state.speaker,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Message failed.');
+    const bubble = addAgentBubble(data, data.latency_ms);
+    updateState(data.state, data.speaker, data.latency_ms);
+    setStatus('Connected · intent: ' + (data.intent || 'unknown'), 'ok');
+    playSpeech(data.speech, data.response_text, data.language, bubble);
+  } catch (error) {
+    setStatus('Error: ' + error.message, 'err');
+    addSystemBubble(error.message);
+  } finally {
+    setBusy(false);
+    updateComposer();
+    if (!input.disabled) input.focus();
+  }
+}
+
+function setupMic() {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) return;
+  const recognition = new Recognition();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.onstart = () => {
+    state.listening = true;
+    $('micBtn').classList.add('listening');
+    $('micBtn').textContent = 'Stop';
+    setStatus('Listening...', 'wait');
+  };
+  recognition.onresult = event => {
+    const transcript = Array.from(event.results)
+      .map(result => result[0].transcript)
+      .join(' ')
+      .trim();
+    if (transcript) sendMessage(transcript);
+  };
+  recognition.onerror = event => {
+    setStatus('Mic error: ' + (event.error || 'unavailable'), 'err');
+  };
+  recognition.onend = () => {
+    state.listening = false;
+    $('micBtn').classList.remove('listening');
+    $('micBtn').textContent = 'Mic';
+  };
+  state.recognition = recognition;
+  $('micBtn').classList.remove('hidden');
+  $('micBtn').addEventListener('click', () => {
+    if (!state.sessionId) return;
+    if (state.listening) {
+      recognition.stop();
+      return;
+    }
+    stopAudio();
+    recognition.lang = $('languageSelect').value === 'hi' ? 'hi-IN' : 'en-IN';
+    try {
+      recognition.start();
+    } catch (error) {
+      setStatus('Mic error: ' + error.message, 'err');
+    }
+  });
+}
+
+function setupEvents() {
+  $('startHeroBtn').addEventListener('click', startSession);
+  $('newBtn').addEventListener('click', startSession);
+  $('sendBtn').addEventListener('click', () => sendMessage());
+  $('messageInput').addEventListener('input', updateComposer);
+  $('messageInput').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+  $('languageSelect').addEventListener('change', event => {
+    state.language = event.target.value;
+    if (state.sessionId) setStatus('Language set to ' + state.language + ' for the next turn', 'ok');
+  });
+  $('examples').addEventListener('click', async event => {
+    const button = event.target.closest('.example');
+    if (!button || state.busy) return;
+    const lang = button.dataset.lang || $('languageSelect').value;
+    $('languageSelect').value = lang;
+    state.language = lang;
+    await startSession();
+    if (state.sessionId) await sendMessage(button.dataset.text);
+  });
+  window.addEventListener('beforeunload', () => {
+    if (state.sessionId) {
+      try {
+        navigator.sendBeacon(
+          '/hotel-agent/session/' + state.sessionId,
+          new Blob([JSON.stringify({})], { type: 'application/json' })
+        );
+      } catch (e) {}
+    }
+  });
+}
+
+async function loadConfig() {
+  try {
+    const res = await fetch('/hotel-agent/config');
+    const cfg = await res.json();
+    if (!res.ok) throw new Error(cfg.error || 'Config unavailable.');
+    state.speaker = cfg.speaker;
+    state.language = 'en';
+    $('speakerName').textContent = cfg.speaker || '—';
+    $('voiceBadge').textContent =
+      (cfg.speaker || 'cached voice') + ' · ' + cfg.cached_clips + ' cached clips';
+    $('startHeroBtn').disabled = false;
+    setStatus('Ready · ' + cfg.cached_clips + ' cached clips loaded', 'ok');
+  } catch (error) {
+    setStatus('Config error: ' + error.message, 'err');
+  }
+}
+
+setupEvents();
+setupMic();
+loadConfig();
+</script>
+</body>
+</html>

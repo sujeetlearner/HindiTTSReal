@@ -1,0 +1,129 @@
+{
+  "scenario_id": "I05",
+  "name": "Three informational requests wording",
+  "category": "multi_intent",
+  "persona": "Ajay, thorough caller",
+  "description": "Three requests should not be described as 'both requests'.",
+  "tags": [
+    "multi_intent",
+    "wording"
+  ],
+  "status": "passed",
+  "duration_ms": 31.7,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "bee3073c"
+  },
+  "transcript": [
+    {
+      "user_text": "What is the wifi password, is parking available, and do you have airport pickup?",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 15.4,
+      "response_text": "I can help with these requests. Got it. I have noted those details and will pass them to the team. Please confirm before I proceed with this request.",
+      "intent": "wifi_information",
+      "sub_intent": "multi_intent",
+      "extracted_slots": {
+        "T1": {},
+        "T2": {},
+        "T3": {
+          "origin": "airport"
+        }
+      },
+      "missing_slots": [],
+      "normalized_slots": {},
+      "state": {
+        "current_intent": "wifi_information",
+        "language": "en",
+        "normalized_slots": {},
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {},
+        "tasks": [
+          {
+            "intent": "wifi_information",
+            "missing_slots": [],
+            "status": "ready_for_backend",
+            "task_id": "T1"
+          },
+          {
+            "intent": "parking_information",
+            "missing_slots": [],
+            "status": "ready_for_backend",
+            "task_id": "T2"
+          },
+          {
+            "intent": "airport_transfer",
+            "missing_slots": [],
+            "status": "ready_for_backend",
+            "task_id": "T3"
+          }
+        ],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "39bd0998e78049f42a124c8b2943209cdf7921c095a88e0b0cc4ef4c83e1cf74",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "45c673d5cde655e621c002373a027776e83263cbf5b54844c540b635807a10db",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "I can help with these requests."
+          },
+          {
+            "cache_key": "8416c0fc0f0b9384f75d9d645c248c30fbaeff907a6cad16f58c26e7871c00ca",
+            "pcm_url": "/speech/8416c0fc0f0b9384f75d9d645c248c30fbaeff907a6cad16f58c26e7871c00ca.pcm",
+            "prebuilt": true,
+            "text": "Got it. I have noted those details and will pass them to the team."
+          },
+          {
+            "cache_key": "d1d4bd8a0e1c9947801dbefa24b82bcf34f332ce0b9561a5f30f07f77731ef8e",
+            "pcm_url": "/speech/d1d4bd8a0e1c9947801dbefa24b82bcf34f332ce0b9561a5f30f07f77731ef8e.pcm",
+            "prebuilt": true,
+            "text": "Please confirm before I proceed with this request."
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "I can help with these requests. Got it. I have noted those details and will pass them to the team. Please confirm before I proceed with this request.",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "provide_verified_wifi_information",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "ada30459",
+      "error": null
+    }
+  ],
+  "failures": []
+}

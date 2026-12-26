@@ -1,0 +1,771 @@
+{
+  "findings": [
+    {
+      "finding_id": "F13",
+      "area": "multilingual_slots",
+      "severity": "high",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_extractor.py",
+        "webapp/hotel_dates.py",
+        "webapp/hotel_normalization.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 14,
+          "symbol": "NUMBER_TOKEN = (",
+          "snippet": "    \"das\": 10,\n}\nNUMBER_TOKEN = (\n    r\"(?:\\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|\"\n    r\"ek|do|teen|char|chaar|paanch|panch|chhe|chhah|saat|aath|nau|das)\"\n)"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 22,
+          "symbol": "rf\"({NUMBER_TOKEN})\\b\",",
+          "snippet": "    rf\"(?:\\s+(?:count|number))?\\s*(?:is|are|was|were|=|:|of)?\\s*\"\n    rf\"(?:only|just|exactly|about|around|approx(?:imately)?)?\\s*\"\n    rf\"({NUMBER_TOKEN})\\b\",\n    rf\"\\b({NUMBER_TOKEN})\\s+(?:guests?|gifts?|people|persons?|adults?|\"\n    r\"pax|members?|log|लोग|मेहमान)\\b\",\n    rf\"\\b(?:we\\s+are|we're|there\\s+are|party\\s+of|group\\s+of|\""
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 23,
+          "symbol": "rf\"\\b({NUMBER_TOKEN})\\s+(?:guests?|gifts?|people|persons?|adults?|\"",
+          "snippet": "    rf\"(?:only|just|exactly|about|around|approx(?:imately)?)?\\s*\"\n    rf\"({NUMBER_TOKEN})\\b\",\n    rf\"\\b({NUMBER_TOKEN})\\s+(?:guests?|gifts?|people|persons?|adults?|\"\n    r\"pax|members?|log|लोग|मेहमान)\\b\",\n    rf\"\\b(?:we\\s+are|we're|there\\s+are|party\\s+of|group\\s+of|\"\n    rf\"family\\s+of|for)\\s+({NUMBER_TOKEN})\\b\""
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 26,
+          "symbol": "rf\"family\\s+of|for)\\s+({NUMBER_TOKEN})\\b\"",
+          "snippet": "    r\"pax|members?|log|लोग|मेहमान)\\b\",\n    rf\"\\b(?:we\\s+are|we're|there\\s+are|party\\s+of|group\\s+of|\"\n    rf\"family\\s+of|for)\\s+({NUMBER_TOKEN})\\b\"\n    r\"(?!\\s+(?:nights?|rooms?|days?|hours?|weeks?|months?))\",\n)\nNO_PREFERENCE_PHRASES = ("
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 69,
+          "symbol": "def extract_guest_count(text):",
+          "snippet": "\n\ndef extract_guest_count(text):\n    source = text or \"\"\n    for pattern in GUEST_PATTERNS:\n        match = re.search(pattern, source, re.IGNORECASE)"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 156,
+          "symbol": "def extract_room_ordinal_choice(text):",
+          "snippet": "\n\ndef extract_room_ordinal_choice(text):\n    source = (text or \"\").strip()\n    normalized = re.sub(r\"[^a-z0-9\\s]\", \" \", source.casefold())\n    normalized = \" \".join(normalized.split())"
+        },
+        {
+          "file": "webapp/hotel_dates.py",
+          "line": 25,
+          "symbol": "HOTEL_DATE_PATTERN = (",
+          "snippet": "    r\"(?:\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\"\n)\nHOTEL_DATE_PATTERN = (\n    r\"\\b(?:\"\n    r\"\\d{4}-\\d{1,2}-\\d{1,2}\"\n    r\"|\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?\""
+        },
+        {
+          "file": "webapp/hotel_dates.py",
+          "line": 50,
+          "symbol": "matches = list(re.finditer(HOTEL_DATE_PATTERN, source, re.IGNORECASE))",
+          "snippet": "def extract_hotel_dates(text):\n    source = text or \"\"\n    matches = list(re.finditer(HOTEL_DATE_PATTERN, source, re.IGNORECASE))\n    if len(matches) >= 2:\n        return [match.group(0).strip() for match in matches[:2]]\n    month = MONTH_NAME_PATTERN"
+        }
+      ],
+      "root_cause": "Hindi utterance is not normalized for deterministic extraction; ordinal/number parsing can also fill the wrong pending room_type when Devanagari guest text is present.",
+      "suggested_fix": "Guard ordinal room selection from guest-count/devanagari tokens and normalize Hindi room/date/numeral vocabulary before extraction.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F05",
+      "area": "state_consistency",
+      "severity": "high",
+      "likely_files": [
+        "webapp/app.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/app.py",
+          "line": 978,
+          "symbol": "\"pending_intent\": state.get(\"pending_intent\"),",
+          "snippet": "        \"turn_number\": state.get(\"turn_number\", 0),\n        \"current_intent\": state.get(\"current_intent\"),\n        \"pending_intent\": state.get(\"pending_intent\"),\n        \"pending_slots\": list(state.get(\"pending_slots\") or []),\n        \"active_task_id\": state.get(\"active_task_id\"),\n        \"language\": state.get(\"language\"),"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1787,
+          "symbol": "previous_pending_intent = previous_state.get(\"pending_intent\")",
+          "snippet": "        )\n    if multi_plan is not None:\n        previous_pending_intent = previous_state.get(\"pending_intent\")\n        previous_pending_slots = list(\n            previous_state.get(\"pending_slots\") or [])\n        multi_positive_intents = {"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1803,
+          "symbol": "if previous_pending_intent and previous_pending_slots:",
+          "snippet": "            set(BOOKING_SLOT_NAMES) & set(preliminary_slots))\n        reject_reason = None\n        if previous_pending_intent and previous_pending_slots:\n            if previous_pending_intent == \"new_booking\":\n                reject_reason = \"pending_booking_state_preserved\"\n            elif not multi_positive_intents:"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1804,
+          "symbol": "if previous_pending_intent == \"new_booking\":",
+          "snippet": "        reject_reason = None\n        if previous_pending_intent and previous_pending_slots:\n            if previous_pending_intent == \"new_booking\":\n                reject_reason = \"pending_booking_state_preserved\"\n            elif not multi_positive_intents:\n                reject_reason = \"pending_no_active_positive_tasks\""
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1821,
+          "symbol": "pending_intent=previous_pending_intent,",
+          "snippet": "                fn=\"_rule_based_response_generation_impl\",\n                reason=reject_reason,\n                pending_intent=previous_pending_intent,\n                positive_intents=sorted(multi_positive_intents),\n                booking_slots_extracted=booking_slots_extracted,\n                room_options_requested=("
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1855,
+          "symbol": "\"pending_intents\": [",
+          "snippet": "                multi_plan.get(\"active_task_id\")\n                or multi_plan.get(\"primary_task_id\")),\n            \"pending_intents\": [\n                task[\"intent\"] for task in active_tasks\n                if task.get(\"status\") == \"needs_slots\"\n            ],"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1861,
+          "symbol": "\"pending_intent\": primary_intent if missing_flat else None,",
+          "snippet": "            \"pending_slots\": missing_flat,\n            \"current_intent\": primary_intent,\n            \"pending_intent\": primary_intent if missing_flat else None,\n            \"language\": language,\n            \"turn_number\": (\n                int(previous_state.get("
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1995,
+          "symbol": "pending_intent = previous_state.get(\"pending_intent\")",
+          "snippet": "\n    pending_required = set(previous_pending_slots)\n    pending_intent = previous_state.get(\"pending_intent\")\n    matched_before_override = (\n        matched[\"intent\"] if matched is not None else None)\n    filled_pending_slots = sorted("
+        }
+      ],
+      "root_cause": "Thanks mid-booking clears pending booking context.",
+      "suggested_fix": "Preserve pending booking on social acknowledgements; answer thanks and remind of missing slots.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F08",
+      "area": "slot_extraction",
+      "severity": "high",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_extractor.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 27,
+          "symbol": "r\"(?!\\s+(?:nights?|rooms?|days?|hours?|weeks?|months?))\",",
+          "snippet": "    rf\"\\b(?:we\\s+are|we're|there\\s+are|party\\s+of|group\\s+of|\"\n    rf\"family\\s+of|for)\\s+({NUMBER_TOKEN})\\b\"\n    r\"(?!\\s+(?:nights?|rooms?|days?|hours?|weeks?|months?))\",\n)\nNO_PREFERENCE_PHRASES = (\n    \"any\", \"anything\", \"whatever\", \"any room\", \"any type\","
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 69,
+          "symbol": "def extract_guest_count(text):",
+          "snippet": "\n\ndef extract_guest_count(text):\n    source = text or \"\"\n    for pattern in GUEST_PATTERNS:\n        match = re.search(pattern, source, re.IGNORECASE)"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 117,
+          "symbol": "def extract_room_type(text):",
+          "snippet": "\n\ndef extract_room_type(text):\n    source = text or \"\"\n    match = ROOM_TYPE_PATTERN.search(source)\n    if not match:"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 164,
+          "symbol": "r\"nights?|days?|rooms?|dates?)\\b\",",
+          "snippet": "    if re.search(\n            r\"\\b(?:guests?|people|persons?|adults?|children|kids?|\"\n            r\"nights?|days?|rooms?|dates?)\\b\",\n            normalized):\n        return None\n    match = re.search("
+        }
+      ],
+      "root_cause": "Guest-count extraction ignores children in mixed adult/child phrases.",
+      "suggested_fix": "Count children in total guests or explicitly clarify policy before confirming.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F03",
+      "area": "state_consistency",
+      "severity": "high",
+      "likely_files": [
+        "webapp/hotel_extractor.py",
+        "webapp/app.py",
+        "webapp/hotel_response_pool.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 33,
+          "symbol": "RESERVATION_REFERENCE_PATTERN = re.compile(",
+          "snippet": "    re.IGNORECASE,\n)\nRESERVATION_REFERENCE_PATTERN = re.compile(\n    r\"\\b(?:confirmation|reservation|booking)\\s*\"\n    r\"(?:number|no|code|reference|ref)?\\s*(?:is|:|#)?\\s*\"\n    r\"([A-Z0-9-]{5,})\\b\","
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 67,
+          "symbol": "pending_intent = previous_state.get(\"pending_intent\")",
+          "snippet": "        if not previous_slots.get(slot)\n    ]\n    pending_intent = previous_state.get(\"pending_intent\")\n    extracted = {}\n    pending_fills = {}\n"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 132,
+          "symbol": "reference_match = RESERVATION_REFERENCE_PATTERN.search(source)",
+          "snippet": "        }\n\n    reference_match = RESERVATION_REFERENCE_PATTERN.search(source)\n    if reference_match:\n        extracted[\"reservation_reference\"] = reference_match.group(1)\n    time_match = CALLBACK_TIME_PATTERN.search(source)"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 134,
+          "symbol": "extracted[\"reservation_reference\"] = reference_match.group(1)",
+          "snippet": "    reference_match = RESERVATION_REFERENCE_PATTERN.search(source)\n    if reference_match:\n        extracted[\"reservation_reference\"] = reference_match.group(1)\n    time_match = CALLBACK_TIME_PATTERN.search(source)\n    if time_match:\n        extracted[\"callback_time\"] = time_match.group(1).strip()"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 147,
+          "symbol": "pending_intent",
+          "snippet": "        or re.search(r\"कमर|रूम\", source))\n    pending_room_type = bool(\n        pending_intent\n        and \"room_type\" in pending_missing_slots\n        and \"room_type\" not in extracted)\n    room_type_unknown = bool("
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 158,
+          "symbol": "if pending_intent and pending_missing_slots:",
+          "snippet": "\n    raw_pending = source.strip()\n    if pending_intent and pending_missing_slots:\n        if (\"room_number\" in pending_missing_slots\n                and \"room_number\" not in extracted):\n            room_pending = re.fullmatch("
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 168,
+          "symbol": "if (\"reservation_reference\" in pending_missing_slots",
+          "snippet": "                extracted[\"room_number\"] = value\n                pending_fills[\"room_number\"] = value\n        if (\"reservation_reference\" in pending_missing_slots\n                and \"reservation_reference\" not in extracted):\n            reference_pending = re.search(\n                r\"\\b(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{4,}\\b\", raw_pending)"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 169,
+          "symbol": "and \"reservation_reference\" not in extracted):",
+          "snippet": "                pending_fills[\"room_number\"] = value\n        if (\"reservation_reference\" in pending_missing_slots\n                and \"reservation_reference\" not in extracted):\n            reference_pending = re.search(\n                r\"\\b(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{4,}\\b\", raw_pending)\n            if reference_pending:"
+        }
+      ],
+      "root_cause": "Modification flow either routes incorrectly or mutates confirmed slot state before reference verification.",
+      "suggested_fix": "Route confirmed-booking change questions to modify_reservation and defer slot mutation until verification.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F04",
+      "area": "state_consistency",
+      "severity": "high",
+      "likely_files": [
+        "webapp/hotel_extractor.py",
+        "webapp/app.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 33,
+          "symbol": "RESERVATION_REFERENCE_PATTERN = re.compile(",
+          "snippet": "    re.IGNORECASE,\n)\nRESERVATION_REFERENCE_PATTERN = re.compile(\n    r\"\\b(?:confirmation|reservation|booking)\\s*\"\n    r\"(?:number|no|code|reference|ref)?\\s*(?:is|:|#)?\\s*\"\n    r\"([A-Z0-9-]{5,})\\b\","
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 67,
+          "symbol": "pending_intent = previous_state.get(\"pending_intent\")",
+          "snippet": "        if not previous_slots.get(slot)\n    ]\n    pending_intent = previous_state.get(\"pending_intent\")\n    extracted = {}\n    pending_fills = {}\n"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 132,
+          "symbol": "reference_match = RESERVATION_REFERENCE_PATTERN.search(source)",
+          "snippet": "        }\n\n    reference_match = RESERVATION_REFERENCE_PATTERN.search(source)\n    if reference_match:\n        extracted[\"reservation_reference\"] = reference_match.group(1)\n    time_match = CALLBACK_TIME_PATTERN.search(source)"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 134,
+          "symbol": "extracted[\"reservation_reference\"] = reference_match.group(1)",
+          "snippet": "    reference_match = RESERVATION_REFERENCE_PATTERN.search(source)\n    if reference_match:\n        extracted[\"reservation_reference\"] = reference_match.group(1)\n    time_match = CALLBACK_TIME_PATTERN.search(source)\n    if time_match:\n        extracted[\"callback_time\"] = time_match.group(1).strip()"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 147,
+          "symbol": "pending_intent",
+          "snippet": "        or re.search(r\"कमर|रूम\", source))\n    pending_room_type = bool(\n        pending_intent\n        and \"room_type\" in pending_missing_slots\n        and \"room_type\" not in extracted)\n    room_type_unknown = bool("
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 158,
+          "symbol": "if pending_intent and pending_missing_slots:",
+          "snippet": "\n    raw_pending = source.strip()\n    if pending_intent and pending_missing_slots:\n        if (\"room_number\" in pending_missing_slots\n                and \"room_number\" not in extracted):\n            room_pending = re.fullmatch("
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 168,
+          "symbol": "if (\"reservation_reference\" in pending_missing_slots",
+          "snippet": "                extracted[\"room_number\"] = value\n                pending_fills[\"room_number\"] = value\n        if (\"reservation_reference\" in pending_missing_slots\n                and \"reservation_reference\" not in extracted):\n            reference_pending = re.search(\n                r\"\\b(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{4,}\\b\", raw_pending)"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 169,
+          "symbol": "and \"reservation_reference\" not in extracted):",
+          "snippet": "                pending_fills[\"room_number\"] = value\n        if (\"reservation_reference\" in pending_missing_slots\n                and \"reservation_reference\" not in extracted):\n            reference_pending = re.search(\n                r\"\\b(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{4,}\\b\", raw_pending)\n            if reference_pending:"
+        }
+      ],
+      "root_cause": "Extend-stay request mutates check_out_date while also asking for requested_change and reference.",
+      "suggested_fix": "Infer requested_change from explicit extension and avoid mutating confirmed booking until verified.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F11",
+      "area": "state_consistency",
+      "severity": "high",
+      "likely_files": [
+        "webapp/hotel_extractor.py",
+        "webapp/hotel_slots.py",
+        "webapp/app.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 33,
+          "symbol": "RESERVATION_REFERENCE_PATTERN = re.compile(",
+          "snippet": "    re.IGNORECASE,\n)\nRESERVATION_REFERENCE_PATTERN = re.compile(\n    r\"\\b(?:confirmation|reservation|booking)\\s*\"\n    r\"(?:number|no|code|reference|ref)?\\s*(?:is|:|#)?\\s*\"\n    r\"([A-Z0-9-]{5,})\\b\","
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 67,
+          "symbol": "pending_intent = previous_state.get(\"pending_intent\")",
+          "snippet": "        if not previous_slots.get(slot)\n    ]\n    pending_intent = previous_state.get(\"pending_intent\")\n    extracted = {}\n    pending_fills = {}\n"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 132,
+          "symbol": "reference_match = RESERVATION_REFERENCE_PATTERN.search(source)",
+          "snippet": "        }\n\n    reference_match = RESERVATION_REFERENCE_PATTERN.search(source)\n    if reference_match:\n        extracted[\"reservation_reference\"] = reference_match.group(1)\n    time_match = CALLBACK_TIME_PATTERN.search(source)"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 134,
+          "symbol": "extracted[\"reservation_reference\"] = reference_match.group(1)",
+          "snippet": "    reference_match = RESERVATION_REFERENCE_PATTERN.search(source)\n    if reference_match:\n        extracted[\"reservation_reference\"] = reference_match.group(1)\n    time_match = CALLBACK_TIME_PATTERN.search(source)\n    if time_match:\n        extracted[\"callback_time\"] = time_match.group(1).strip()"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 147,
+          "symbol": "pending_intent",
+          "snippet": "        or re.search(r\"कमर|रूम\", source))\n    pending_room_type = bool(\n        pending_intent\n        and \"room_type\" in pending_missing_slots\n        and \"room_type\" not in extracted)\n    room_type_unknown = bool("
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 158,
+          "symbol": "if pending_intent and pending_missing_slots:",
+          "snippet": "\n    raw_pending = source.strip()\n    if pending_intent and pending_missing_slots:\n        if (\"room_number\" in pending_missing_slots\n                and \"room_number\" not in extracted):\n            room_pending = re.fullmatch("
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 168,
+          "symbol": "if (\"reservation_reference\" in pending_missing_slots",
+          "snippet": "                extracted[\"room_number\"] = value\n                pending_fills[\"room_number\"] = value\n        if (\"reservation_reference\" in pending_missing_slots\n                and \"reservation_reference\" not in extracted):\n            reference_pending = re.search(\n                r\"\\b(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{4,}\\b\", raw_pending)"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 169,
+          "symbol": "and \"reservation_reference\" not in extracted):",
+          "snippet": "                pending_fills[\"room_number\"] = value\n        if (\"reservation_reference\" in pending_missing_slots\n                and \"reservation_reference\" not in extracted):\n            reference_pending = re.search(\n                r\"\\b(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{4,}\\b\", raw_pending)\n            if reference_pending:"
+        }
+      ],
+      "root_cause": "Reservation-status phrasing yields a bogus reservation_reference instead of asking for a real reference.",
+      "suggested_fix": "Do not extract generic status words as reservation_reference; require a reference-like token.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F01",
+      "area": "slot_extraction",
+      "severity": "medium",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_normalization.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 27,
+          "symbol": "r\"(?!\\s+(?:nights?|rooms?|days?|hours?|weeks?|months?))\",",
+          "snippet": "    rf\"\\b(?:we\\s+are|we're|there\\s+are|party\\s+of|group\\s+of|\"\n    rf\"family\\s+of|for)\\s+({NUMBER_TOKEN})\\b\"\n    r\"(?!\\s+(?:nights?|rooms?|days?|hours?|weeks?|months?))\",\n)\nNO_PREFERENCE_PHRASES = (\n    \"any\", \"anything\", \"whatever\", \"any room\", \"any type\","
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 69,
+          "symbol": "def extract_guest_count(text):",
+          "snippet": "\n\ndef extract_guest_count(text):\n    source = text or \"\"\n    for pattern in GUEST_PATTERNS:\n        match = re.search(pattern, source, re.IGNORECASE)"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 117,
+          "symbol": "def extract_room_type(text):",
+          "snippet": "\n\ndef extract_room_type(text):\n    source = text or \"\"\n    match = ROOM_TYPE_PATTERN.search(source)\n    if not match:"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 164,
+          "symbol": "r\"nights?|days?|rooms?|dates?)\\b\",",
+          "snippet": "    if re.search(\n            r\"\\b(?:guests?|people|persons?|adults?|children|kids?|\"\n            r\"nights?|days?|rooms?|dates?)\\b\",\n            normalized):\n        return None\n    match = re.search("
+        },
+        {
+          "file": "webapp/hotel_normalization.py",
+          "line": 36,
+          "symbol": "ROOM_TYPE_ALIASES = {",
+          "snippet": "ROOM_TYPE_OPTIONS = (\"Standard\", \"Deluxe\", \"Premium\", \"Suite\", \"Family\")\nROOM_TYPE_EXTENDED = (\"Executive\", \"Single\", \"Double\", \"Twin\")\nROOM_TYPE_ALIASES = {\n    \"std\": \"Standard\",\n    \"standrad\": \"Standard\",\n    \"standar\": \"Standard\","
+        },
+        {
+          "file": "webapp/hotel_normalization.py",
+          "line": 123,
+          "symbol": "r\"(days?|nights?|weeks?)\\s+later$\",",
+          "snippet": "    r\"^(?:about|around|approximately|approx\\.?|for)?\\s*\"\n    r\"(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\\s+\"\n    r\"(days?|nights?|weeks?)\\s+later$\",\n    re.IGNORECASE,\n)\n"
+        },
+        {
+          "file": "webapp/hotel_normalization.py",
+          "line": 196,
+          "symbol": "if re.fullmatch(r\"(?:today|tonight|aaj)\", text):",
+          "snippet": "    if not text:\n        return None, None\n    if re.fullmatch(r\"(?:today|tonight|aaj)\", text):\n        return reference.isoformat(), None\n    if re.fullmatch(r\"(?:tomorrow|kal)\", text):\n        return (reference + timedelta(days=1)).isoformat(), None"
+        },
+        {
+          "file": "webapp/hotel_normalization.py",
+          "line": 411,
+          "symbol": "if key in ROOM_TYPE_ALIASES:",
+          "snippet": "    if not key:\n        return None, \"invalid_room_type\"\n    if key in ROOM_TYPE_ALIASES:\n        return ROOM_TYPE_ALIASES[key], None\n    for option in ROOM_TYPE_OPTIONS + ROOM_TYPE_EXTENDED:\n        if key == option.casefold():"
+        }
+      ],
+      "root_cause": "Room-type typo aliases are normalized but not matched by extractor patterns.",
+      "suggested_fix": "Apply room alias normalization during extraction or expand typo aliases.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F10",
+      "area": "slot_extraction",
+      "severity": "medium",
+      "likely_files": [
+        "webapp/hotel_dates.py",
+        "webapp/hotel_extractor.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_dates.py",
+          "line": 40,
+          "symbol": "rf\"|{DURATION_WORD_PATTERN}\\s+(?:days?|nights?|weeks?)\\s+later\"",
+          "snippet": "    rf\"|{MONTH_NAME_PATTERN}\\s+(?:the\\s+)?{ORDINAL_WORD_PATTERN}\"\n    r\"|day after tomorrow\"\n    rf\"|{DURATION_WORD_PATTERN}\\s+(?:days?|nights?|weeks?)\\s+later\"\n    r\"|today|tonight|tomorrow|this weekend|next week|next month\"\n    r\"|(?:(?:next|this|coming)\\s+)?\"\n    r\"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\""
+        },
+        {
+          "file": "webapp/hotel_dates.py",
+          "line": 41,
+          "symbol": "r\"|today|tonight|tomorrow|this weekend|next week|next month\"",
+          "snippet": "    r\"|day after tomorrow\"\n    rf\"|{DURATION_WORD_PATTERN}\\s+(?:days?|nights?|weeks?)\\s+later\"\n    r\"|today|tonight|tomorrow|this weekend|next week|next month\"\n    r\"|(?:(?:next|this|coming)\\s+)?\"\n    r\"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\"\n    r\")(?!\\w)\""
+        }
+      ],
+      "root_cause": "Duration/nights phrasing is not converted into a check-out date or clarification.",
+      "suggested_fix": "Support duration phrases relative to check-in and preserve inferred dates.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F14",
+      "area": "multilingual",
+      "severity": "medium",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_dates.py",
+        "webapp/hotel_extractor.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 14,
+          "symbol": "NUMBER_TOKEN = (",
+          "snippet": "    \"das\": 10,\n}\nNUMBER_TOKEN = (\n    r\"(?:\\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|\"\n    r\"ek|do|teen|char|chaar|paanch|panch|chhe|chhah|saat|aath|nau|das)\"\n)"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 22,
+          "symbol": "rf\"({NUMBER_TOKEN})\\b\",",
+          "snippet": "    rf\"(?:\\s+(?:count|number))?\\s*(?:is|are|was|were|=|:|of)?\\s*\"\n    rf\"(?:only|just|exactly|about|around|approx(?:imately)?)?\\s*\"\n    rf\"({NUMBER_TOKEN})\\b\",\n    rf\"\\b({NUMBER_TOKEN})\\s+(?:guests?|gifts?|people|persons?|adults?|\"\n    r\"pax|members?|log|लोग|मेहमान)\\b\",\n    rf\"\\b(?:we\\s+are|we're|there\\s+are|party\\s+of|group\\s+of|\""
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 23,
+          "symbol": "rf\"\\b({NUMBER_TOKEN})\\s+(?:guests?|gifts?|people|persons?|adults?|\"",
+          "snippet": "    rf\"(?:only|just|exactly|about|around|approx(?:imately)?)?\\s*\"\n    rf\"({NUMBER_TOKEN})\\b\",\n    rf\"\\b({NUMBER_TOKEN})\\s+(?:guests?|gifts?|people|persons?|adults?|\"\n    r\"pax|members?|log|लोग|मेहमान)\\b\",\n    rf\"\\b(?:we\\s+are|we're|there\\s+are|party\\s+of|group\\s+of|\"\n    rf\"family\\s+of|for)\\s+({NUMBER_TOKEN})\\b\""
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 26,
+          "symbol": "rf\"family\\s+of|for)\\s+({NUMBER_TOKEN})\\b\"",
+          "snippet": "    r\"pax|members?|log|लोग|मेहमान)\\b\",\n    rf\"\\b(?:we\\s+are|we're|there\\s+are|party\\s+of|group\\s+of|\"\n    rf\"family\\s+of|for)\\s+({NUMBER_TOKEN})\\b\"\n    r\"(?!\\s+(?:nights?|rooms?|days?|hours?|weeks?|months?))\",\n)\nNO_PREFERENCE_PHRASES = ("
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 117,
+          "symbol": "def extract_room_type(text):",
+          "snippet": "\n\ndef extract_room_type(text):\n    source = text or \"\"\n    match = ROOM_TYPE_PATTERN.search(source)\n    if not match:"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 156,
+          "symbol": "def extract_room_ordinal_choice(text):",
+          "snippet": "\n\ndef extract_room_ordinal_choice(text):\n    source = (text or \"\").strip()\n    normalized = re.sub(r\"[^a-z0-9\\s]\", \" \", source.casefold())\n    normalized = \" \".join(normalized.split())"
+        },
+        {
+          "file": "webapp/hotel_dates.py",
+          "line": 25,
+          "symbol": "HOTEL_DATE_PATTERN = (",
+          "snippet": "    r\"(?:\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\"\n)\nHOTEL_DATE_PATTERN = (\n    r\"\\b(?:\"\n    r\"\\d{4}-\\d{1,2}-\\d{1,2}\"\n    r\"|\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?\""
+        },
+        {
+          "file": "webapp/hotel_dates.py",
+          "line": 50,
+          "symbol": "matches = list(re.finditer(HOTEL_DATE_PATTERN, source, re.IGNORECASE))",
+          "snippet": "def extract_hotel_dates(text):\n    source = text or \"\"\n    matches = list(re.finditer(HOTEL_DATE_PATTERN, source, re.IGNORECASE))\n    if len(matches) >= 2:\n        return [match.group(0).strip() for match in matches[:2]]\n    month = MONTH_NAME_PATTERN"
+        }
+      ],
+      "root_cause": "Hindi multilingual extraction or response selection is incomplete.",
+      "suggested_fix": "Normalize Hindi terms/numbers/dates and verify language-specific reply script.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F09",
+      "area": "slot_extraction",
+      "severity": "medium",
+      "likely_files": [
+        "webapp/hotel_slots.py",
+        "webapp/hotel_booking_responses.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 27,
+          "symbol": "r\"(?!\\s+(?:nights?|rooms?|days?|hours?|weeks?|months?))\",",
+          "snippet": "    rf\"\\b(?:we\\s+are|we're|there\\s+are|party\\s+of|group\\s+of|\"\n    rf\"family\\s+of|for)\\s+({NUMBER_TOKEN})\\b\"\n    r\"(?!\\s+(?:nights?|rooms?|days?|hours?|weeks?|months?))\",\n)\nNO_PREFERENCE_PHRASES = (\n    \"any\", \"anything\", \"whatever\", \"any room\", \"any type\","
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 69,
+          "symbol": "def extract_guest_count(text):",
+          "snippet": "\n\ndef extract_guest_count(text):\n    source = text or \"\"\n    for pattern in GUEST_PATTERNS:\n        match = re.search(pattern, source, re.IGNORECASE)"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 117,
+          "symbol": "def extract_room_type(text):",
+          "snippet": "\n\ndef extract_room_type(text):\n    source = text or \"\"\n    match = ROOM_TYPE_PATTERN.search(source)\n    if not match:"
+        },
+        {
+          "file": "webapp/hotel_slots.py",
+          "line": 164,
+          "symbol": "r\"nights?|days?|rooms?|dates?)\\b\",",
+          "snippet": "    if re.search(\n            r\"\\b(?:guests?|people|persons?|adults?|children|kids?|\"\n            r\"nights?|days?|rooms?|dates?)\\b\",\n            normalized):\n        return None\n    match = re.search("
+        },
+        {
+          "file": "webapp/hotel_booking_responses.py",
+          "line": 11,
+          "symbol": "LANGUAGE_ALIASES = (\"en\", \"hi\", \"hinglish\")",
+          "snippet": "\nDEFAULT_ROOM_NUMBER = \"512\"\nLANGUAGE_ALIASES = (\"en\", \"hi\", \"hinglish\")\nDEFAULT_BOOKING_ROOM_NUMBER = DEFAULT_ROOM_NUMBER\n\nBOOKING_PROGRESS_PREFIXES = {"
+        },
+        {
+          "file": "webapp/hotel_booking_responses.py",
+          "line": 37,
+          "symbol": "return language if language in LANGUAGE_ALIASES else \"en\"",
+          "snippet": "\ndef _lang(language):\n    return language if language in LANGUAGE_ALIASES else \"en\"\n\n\ndef _safe_str(value):"
+        }
+      ],
+      "root_cause": "Room count is missed or omitted from confirmation.",
+      "suggested_fix": "Extract numeric/word room counts consistently and surface them safely in booking details.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F02",
+      "area": "response_quality",
+      "severity": "medium",
+      "likely_files": [
+        "webapp/hotel_booking_responses.py",
+        "webapp/hotel_extractor.py",
+        "webapp/hotel_dates.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_booking_responses.py",
+          "line": 41,
+          "symbol": "return \"\" if value is None else str(value).strip()",
+          "snippet": "\ndef _safe_str(value):\n    return \"\" if value is None else str(value).strip()\n\n\ndef booking_progress_segments(slots, language=\"en\"):"
+        },
+        {
+          "file": "webapp/hotel_booking_responses.py",
+          "line": 50,
+          "symbol": "check_out = _safe_str(slots.get(\"check_out_date\"))",
+          "snippet": "    parts = []\n    check_in = _safe_str(slots.get(\"check_in_date\"))\n    check_out = _safe_str(slots.get(\"check_out_date\"))\n    guest_count = slots.get(\"guest_count\")\n    room_type = _safe_str(slots.get(\"room_type\"))\n    if check_in:"
+        },
+        {
+          "file": "webapp/hotel_booking_responses.py",
+          "line": 131,
+          "symbol": "if not segments and (base_text or \"\").strip():",
+          "snippet": "    missing_slots = list(missing_slots or [])\n    segments = booking_progress_segments(slots, language=lang)\n    if not segments and (base_text or \"\").strip():\n        segments.append(base_text.strip())\n    non_room_missing = [\n        slot for slot in missing_slots if slot != \"room_type\"]"
+        },
+        {
+          "file": "webapp/hotel_booking_responses.py",
+          "line": 132,
+          "symbol": "segments.append(base_text.strip())",
+          "snippet": "    segments = booking_progress_segments(slots, language=lang)\n    if not segments and (base_text or \"\").strip():\n        segments.append(base_text.strip())\n    non_room_missing = [\n        slot for slot in missing_slots if slot != \"room_type\"]\n    if non_room_missing:"
+        },
+        {
+          "file": "webapp/hotel_booking_responses.py",
+          "line": 137,
+          "symbol": "non_room_missing, language=lang).strip()",
+          "snippet": "    if non_room_missing:\n        prompt = format_missing_slots(\n            non_room_missing, language=lang).strip()\n        if prompt:\n            segments.append(prompt)\n    if \"room_type\" in missing_slots or room_options_requested:"
+        },
+        {
+          "file": "webapp/hotel_booking_responses.py",
+          "line": 143,
+          "symbol": "options = room_options_response(lang).strip()",
+          "snippet": "        if room_unknown:\n            segments.append(BOOKING_UNKNOWN_ROOM_ACK[lang])\n        options = room_options_response(lang).strip()\n        if options:\n            segments.append(options)\n    return [segment for segment in segments if segment]"
+        },
+        {
+          "file": "webapp/hotel_booking_responses.py",
+          "line": 167,
+          "symbol": "check_out = _safe_str(slots.get(\"check_out_date\")) or \"the selected date\"",
+          "snippet": "    lang = _lang(language)\n    check_in = _safe_str(slots.get(\"check_in_date\")) or \"the selected date\"\n    check_out = _safe_str(slots.get(\"check_out_date\")) or \"the selected date\"\n    guest_count = slots.get(\"guest_count\", \"\")\n    room_type = _safe_str(slots.get(\"room_type\")) or \"selected\"\n    room_number = _safe_str(room_number or slots.get(\"room_number\")"
+        },
+        {
+          "file": "webapp/hotel_extractor.py",
+          "line": 23,
+          "symbol": "\"check_in_date\", \"check_out_date\", \"guest_count\", \"room_type\",",
+          "snippet": "\nBOOKING_SLOT_NAMES = (\n    \"check_in_date\", \"check_out_date\", \"guest_count\", \"room_type\",\n)\nNUMERIC_SLOTS = (\"guest_count\", \"room_count\", \"passenger_count\")\nROOM_REFERENCE_PATTERN = re.compile("
+        }
+      ],
+      "root_cause": "Punctuation/response constraints are violated by raw slot interpolation.",
+      "suggested_fix": "Strip trailing sentence punctuation from extracted slot values before response templating.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F06",
+      "area": "intent_routing",
+      "severity": "medium",
+      "likely_files": [
+        "webapp/hotel_response_pool.py",
+        "intent/intent_classifier.py",
+        "webapp/app.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/hotel_response_pool.py",
+          "line": 216,
+          "symbol": "\"intent\": \"room_availability\",",
+          "snippet": "    },\n    {\n        \"intent\": \"room_availability\",\n        \"category\": \"room_booking\",\n        \"triggers\": (\"available room\", \"room availability\", \"any rooms\",\n                     \"vacancy\", \"room tonight\", \"room tomorrow\","
+        },
+        {
+          "file": "webapp/hotel_response_pool.py",
+          "line": 231,
+          "symbol": "\"next_action\": \"check_room_availability\",",
+          "snippet": "        },\n        \"required_slots\": [\"check_in_date\", \"check_out_date\", \"guest_count\"],\n        \"next_action\": \"check_room_availability\",\n        \"requires_backend\": True,\n        \"requires_human\": False,\n    },"
+        },
+        {
+          "file": "webapp/hotel_response_pool.py",
+          "line": 236,
+          "symbol": "\"intent\": \"new_booking\",",
+          "snippet": "    },\n    {\n        \"intent\": \"new_booking\",\n        \"category\": \"room_booking\",\n        \"triggers\": (\"book a room\", \"book a stay\", \"make a reservation\",\n                     \"make a booking\", \"reserve a room\", \"want to book\","
+        },
+        {
+          "file": "webapp/hotel_response_pool.py",
+          "line": 320,
+          "symbol": "\"intent\": \"room_information\",",
+          "snippet": "    },\n    {\n        \"intent\": \"room_information\",\n        \"category\": \"room_information\",\n        \"triggers\": (\"room type\", \"room size\", \"deluxe\", \"suite\", \"standard room\",\n                     \"bed type\", \"room capacity\", \"extra bed\", \"room mein kya\","
+        },
+        {
+          "file": "webapp/hotel_response_pool.py",
+          "line": 321,
+          "symbol": "\"category\": \"room_information\",",
+          "snippet": "    {\n        \"intent\": \"room_information\",\n        \"category\": \"room_information\",\n        \"triggers\": (\"room type\", \"room size\", \"deluxe\", \"suite\", \"standard room\",\n                     \"bed type\", \"room capacity\", \"extra bed\", \"room mein kya\",\n                     \"inside the suite\", \"facilities inside\", \"suite facilities\","
+        },
+        {
+          "file": "webapp/hotel_response_pool.py",
+          "line": 336,
+          "symbol": "\"next_action\": \"provide_verified_room_information\",",
+          "snippet": "        },\n        \"required_slots\": [],\n        \"next_action\": \"provide_verified_room_information\",\n        \"requires_backend\": True,\n        \"requires_human\": False,\n    },"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1797,
+          "symbol": "\"check_in\", \"check_out\", \"room_information\",",
+          "snippet": "        }\n        booking_followup_intents = {\n            \"check_in\", \"check_out\", \"room_information\",\n            \"room_availability\", \"new_booking\",\n        }\n        booking_slots_extracted = sorted("
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1798,
+          "symbol": "\"room_availability\", \"new_booking\",",
+          "snippet": "        booking_followup_intents = {\n            \"check_in\", \"check_out\", \"room_information\",\n            \"room_availability\", \"new_booking\",\n        }\n        booking_slots_extracted = sorted(\n            set(BOOKING_SLOT_NAMES) & set(preliminary_slots))"
+        }
+      ],
+      "root_cause": "Availability/room-information wording is misrouted to new_booking.",
+      "suggested_fix": "Improve trigger priority/semantic routing for room availability and room information.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F07",
+      "area": "slot_pollution",
+      "severity": "medium",
+      "likely_files": [
+        "webapp/app.py",
+        "webapp/hotel_extractor.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/app.py",
+          "line": 1473,
+          "symbol": "\"intent\": \"clarify_request\",",
+          "snippet": "            if rule is None:\n                return {\n                    \"intent\": \"clarify_request\",\n                    \"category\": \"fallback\",\n                    \"matched_trigger\": None,\n                    \"response_text\": self.FALLBACK_RESPONSE,"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1479,
+          "symbol": "\"next_action\": \"clarify_request\",",
+          "snippet": "                    \"known_slots\": known_slots,\n                    \"missing_slots\": [],\n                    \"next_action\": \"clarify_request\",\n                    \"requires_backend\": False,\n                    \"requires_human\": False,\n                    \"should_hangup\": False,"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1572,
+          "symbol": "pending_fills=preliminary_meta[\"pending_fills\"],",
+          "snippet": "        extracted_slots=preliminary_slots,\n        normalized_slots=preliminary_meta.get(\"normalized_slots\") or {},\n        pending_fills=preliminary_meta[\"pending_fills\"],\n        room_type_question=preliminary_meta[\"room_type_question\"],\n        room_type_unknown=preliminary_meta[\"room_type_unknown\"],\n        room_options_requested=preliminary_meta[\"room_options_requested\"],"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1840,
+          "symbol": "primary_task[\"intent\"] if primary_task else \"clarify_request\")",
+          "snippet": "        )\n        primary_intent = (\n            primary_task[\"intent\"] if primary_task else \"clarify_request\")\n        missing_flat = list(multi_plan.get(\"missing_slots\") or [])\n        multi_state = dict(previous_state)\n        multi_normalized = dict("
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1934,
+          "symbol": "multi_plan.get(\"next_action\") or \"clarify_request\"),",
+          "snippet": "            \"plan_status\": multi_plan.get(\"status\"),\n            \"next_action\": (\n                multi_plan.get(\"next_action\") or \"clarify_request\"),\n            \"requires_backend\": bool(multi_plan.get(\"requires_backend\")),\n            \"requires_human\": bool(multi_plan.get(\"requires_human\")),\n            \"should_hangup\": False,"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1969,
+          "symbol": "pending_fills = dict(preliminary_meta[\"pending_fills\"])",
+          "snippet": "    pending_missing_slots = list(\n        preliminary_meta[\"pending_missing_slots\"])\n    pending_fills = dict(preliminary_meta[\"pending_fills\"])\n    room_type_question = bool(preliminary_meta[\"room_type_question\"])\n    room_type_unknown = bool(preliminary_meta[\"room_type_unknown\"])\n    room_options_requested = bool("
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1985,
+          "symbol": "if pending_fills:",
+          "snippet": "        room_options_requested=room_options_requested,\n    )\n    if pending_fills:\n        rd.trace_event(\n            \"slots.pending_fill\",\n            fn=\"_rule_based_response_generation_impl.pending_slots\","
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 1989,
+          "symbol": "applied=pending_fills,",
+          "snippet": "            \"slots.pending_fill\",\n            fn=\"_rule_based_response_generation_impl.pending_slots\",\n            applied=pending_fills,\n            previous_pending_slots=previous_pending_slots,\n            pending_missing_slots=pending_missing_slots,\n        )"
+        }
+      ],
+      "root_cause": "Fallback clarification stores date/slot data from an unrelated utterance.",
+      "suggested_fix": "Do not merge extracted slots on clarify_request fallback unless pending slot fill is valid.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    },
+    {
+      "finding_id": "F12",
+      "area": "booking_flow",
+      "severity": "medium",
+      "likely_files": [
+        "webapp/app.py"
+      ],
+      "source_hits": [
+        {
+          "file": "webapp/app.py",
+          "line": 2288,
+          "symbol": "slots[\"booking_status\"] = \"confirmed\"",
+          "snippet": "            slots.get(\"room_number\") or DEFAULT_BOOKING_ROOM_NUMBER)\n        slots[\"room_number\"] = room_number\n        slots[\"booking_status\"] = \"confirmed\"\n        booking_confirmation_applied = True\n        response_language = (\n            language if language in HOTEL_COMPLETION_RESPONSES else \"en\")"
+        },
+        {
+          "file": "webapp/app.py",
+          "line": 2297,
+          "symbol": "next_action = \"confirm_booking_and_close\"",
+          "snippet": "        response_text = \" \".join(response_segments)\n        should_hangup = True\n        next_action = \"confirm_booking_and_close\"\n    elif (matched[\"intent\"] == \"new_booking\" and missing_slots\n          and not used_clarify_fallback\n          and not pending_followup_preserved):"
+        }
+      ],
+      "root_cause": "Repeated identical complete booking request is confirmed again; no duplicate guard.",
+      "suggested_fix": "Detect already-confirmed session and return a clear duplicate/status response instead of reconfirming.",
+      "verification": "Re-run affected scenarios plus full suite; run pytest tests/test_rule_agent_api.py and hotel slot/date/extractor/multi-intent tests; confirm speech cache/config intact."
+    }
+  ],
+  "llm_available": false,
+  "llm_advisory": null
+}

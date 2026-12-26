@@ -1,0 +1,242 @@
+{
+  "fixed": [
+    "B01",
+    "B03",
+    "B08",
+    "B09",
+    "B13",
+    "B17",
+    "B18",
+    "B20",
+    "C02",
+    "C05",
+    "C10",
+    "C12",
+    "C13",
+    "E01",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E20",
+    "E21",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "I05",
+    "I09",
+    "L01",
+    "L02",
+    "L04",
+    "L07",
+    "L08",
+    "M06",
+    "X03",
+    "X13"
+  ],
+  "broken": [
+    "C15"
+  ],
+  "still_failing": [],
+  "still_passing_count": 92,
+  "before": {
+    "total": 131,
+    "passed": 93,
+    "failed": 38,
+    "failed_ids": [
+      "B01",
+      "B03",
+      "B08",
+      "B09",
+      "B13",
+      "B17",
+      "B18",
+      "B20",
+      "M06",
+      "C02",
+      "C05",
+      "C10",
+      "C12",
+      "C13",
+      "X03",
+      "X13",
+      "I05",
+      "I09",
+      "E01",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E20",
+      "E21",
+      "E25",
+      "E26",
+      "E27",
+      "E28",
+      "L01",
+      "L02",
+      "L04",
+      "L07",
+      "L08"
+    ],
+    "by_category": {
+      "basic_booking": {
+        "total": 22,
+        "passed": 14,
+        "failed": 8
+      },
+      "missing_information": {
+        "total": 14,
+        "passed": 13,
+        "failed": 1
+      },
+      "corrections": {
+        "total": 15,
+        "passed": 10,
+        "failed": 5
+      },
+      "context_switching": {
+        "total": 14,
+        "passed": 12,
+        "failed": 2
+      },
+      "multi_intent": {
+        "total": 10,
+        "passed": 8,
+        "failed": 2
+      },
+      "edge_cases": {
+        "total": 29,
+        "passed": 14,
+        "failed": 15
+      },
+      "multilingual": {
+        "total": 14,
+        "passed": 9,
+        "failed": 5
+      },
+      "voice": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0
+      }
+    },
+    "total_failure_assertions": 117,
+    "total_duration_ms": 89423.9
+  },
+  "after": {
+    "total": 131,
+    "passed": 130,
+    "failed": 1,
+    "failed_ids": [
+      "C15"
+    ],
+    "by_category": {
+      "basic_booking": {
+        "total": 22,
+        "passed": 22,
+        "failed": 0
+      },
+      "missing_information": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "corrections": {
+        "total": 15,
+        "passed": 14,
+        "failed": 1
+      },
+      "context_switching": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "multi_intent": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0
+      },
+      "edge_cases": {
+        "total": 29,
+        "passed": 29,
+        "failed": 0
+      },
+      "multilingual": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "voice": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0
+      }
+    },
+    "total_failure_assertions": 1,
+    "total_duration_ms": 82765.7
+  },
+  "cache_stats": {
+    "active_voice_id": "builtin:Aaron Dreschner",
+    "bytes": 274049856,
+    "configured_voice_id": "builtin:Aaron Dreschner",
+    "corpus_version": "1",
+    "enabled": true,
+    "entries": 648,
+    "hits": 18,
+    "languages": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "last_error": null,
+    "last_evicted_entries": 0,
+    "last_evicted_voice": null,
+    "loaded_at": 1798208021.896644,
+    "misses": 0,
+    "missing_voices": [],
+    "preload_ms": 2189.4,
+    "voice_load_failures": 0,
+    "voice_switches": 0
+  },
+  "pytest": {
+    "cmd": "/Users/sujeetkumarvishwakarma/coqui-tts-demo/venv/bin/python -m pytest -q",
+    "returncode": 2,
+    "ok": false,
+    "duration_s": 6.79,
+    "stdout_tail": "ests/aux_tests/test_speaker_manager.py\nERROR TTS/tests/aux_tests/test_stft_torch.py\nERROR TTS/tests/data_tests/test_dataset_formatters.py\nERROR TTS/tests/data_tests/test_loader.py\nERROR TTS/tests/data_tests/test_samplers.py\nERROR TTS/tests/inference_tests/test_synthesize.py\nERROR TTS/tests/inference_tests/test_synthesizer.py\nERROR TTS/tests/text_tests/test_belarusian_phonemizer.py\nERROR TTS/tests/text_tests/test_characters.py\nERROR TTS/tests/text_tests/test_japanese_phonemizer.py\nERROR TTS/tests/text_tests/test_korean_phonemizer.py\nERROR TTS/tests/text_tests/test_phonemizer.py\nERROR TTS/tests/text_tests/test_punctuation.py\nERROR TTS/tests/text_tests/test_text_cleaners.py\nERROR TTS/tests/text_tests/test_tokenizer.py\nERROR TTS/tests/tts_tests/test_helpers.py\nERROR TTS/tests/tts_tests/test_losses.py\nERROR TTS/tests/tts_tests/test_neuralhmm_tts_train.py\nERROR TTS/tests/tts_tests/test_overflow.py\nERROR TTS/tests/tts_tests/test_overflow_train.py\nERROR TTS/tests/tts_tests/test_speedy_speech_train.py\nERROR TTS/tests/tts_tests/test_tacotron2_d-vectors_train.py\nERROR TTS/tests/tts_tests/test_tacotron2_model.py\nERROR TTS/tests/tts_tests/test_tacotron2_speaker_emb_train.py\nERROR TTS/tests/tts_tests/test_tacotron2_train.py\nERROR TTS/tests/tts_tests/test_tacotron_layers.py\nERROR TTS/tests/tts_tests/test_tacotron_model.py\nERROR TTS/tests/tts_tests/test_tacotron_train.py\nERROR TTS/tests/tts_tests/test_vits.py\nERROR TTS/tests/tts_tests/test_vits_d-vectors_train.py\nERROR TTS/tests/tts_tests/test_vits_multilingual_speaker_emb_train.py\nERROR TTS/tests/tts_tests/test_vits_multilingual_train-d_vectors.py\nERROR TTS/tests/tts_tests/test_vits_speaker_emb_train.py\nERROR TTS/tests/tts_tests/test_vits_train.py\nERROR TTS/tests/tts_tests2/test_align_tts_train.py\nERROR TTS/tests/tts_tests2/test_delightful_tts_d-vectors_train.py\nERROR TTS/tests/tts_tests2/test_delightful_tts_emb_spk.py\nERROR TTS/tests/tts_tests2/test_delightful_tts_layers.py\nERROR TTS/tests/tts_tests2/test_delightful_tts_train.py\nERROR TTS/tests/tts_tests2/test_fast_pitch_speaker_emb_train.py\nERROR TTS/tests/tts_tests2/test_fast_pitch_train.py\nERROR TTS/tests/tts_tests2/test_fastspeech_2_speaker_emb_train.py\nERROR TTS/tests/tts_tests2/test_fastspeech_2_train.py\nERROR TTS/tests/tts_tests2/test_feed_forward_layers.py\nERROR TTS/tests/tts_tests2/test_forward_tts.py\nERROR TTS/tests/tts_tests2/test_glow_tts.py\nERROR TTS/tests/tts_tests2/test_glow_tts_d-vectors_train.py\nERROR TTS/tests/tts_tests2/test_glow_tts_speaker_emb_train.py\nERROR TTS/tests/tts_tests2/test_glow_tts_train.py\nERROR TTS/tests/vc_tests/test_freevc.py\nERROR TTS/tests/vocoder_tests/test_fullband_melgan_train.py\nERROR TTS/tests/vocoder_tests/test_hifigan_train.py\nERROR TTS/tests/vocoder_tests/test_melgan_train.py\nERROR TTS/tests/vocoder_tests/test_multiband_melgan_train.py\nERROR TTS/tests/vocoder_tests/test_parallel_wavegan_train.py\nERROR TTS/tests/vocoder_tests/test_vocoder_gan_datasets.py\nERROR TTS/tests/vocoder_tests/test_vocoder_losses.py\nERROR TTS/tests/vocoder_tests/test_vocoder_melgan_discriminator.py\nERROR TTS/tests/vocoder_tests/test_vocoder_melgan_generator.py\nERROR TTS/tests/vocoder_tests/test_vocoder_parallel_wavegan_discriminator.py\nERROR TTS/tests/vocoder_tests/test_vocoder_parallel_wavegan_generator.py\nERROR TTS/tests/vocoder_tests/test_vocoder_pqmf.py\nERROR TTS/tests/vocoder_tests/test_vocoder_rwd.py\nERROR TTS/tests/vocoder_tests/test_vocoder_wavernn.py\nERROR TTS/tests/vocoder_tests/test_vocoder_wavernn_datasets.py\nERROR TTS/tests/vocoder_tests/test_wavegrad.py\nERROR TTS/tests/vocoder_tests/test_wavegrad_layers.py\nERROR TTS/tests/vocoder_tests/test_wavegrad_train.py\nERROR TTS/tests/vocoder_tests/test_wavernn_train.py\nERROR TTS/tests/xtts_tests/test_xtts_gpt_train.py\nERROR TTS/tests/xtts_tests/test_xtts_v2-0_gpt_train.py\nERROR TTS/tests/zoo_tests/test_models.py\nERROR test_en.py\nERROR test_hi_clone.py\nERROR test_xtts.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 86 errors during collection !!!!!!!!!!!!!!!!!!!\n86 errors in 5.72s\n",
+    "stderr_tail": ""
+  },
+  "after_cache_stats": {
+    "active_voice_id": "builtin:Aaron Dreschner",
+    "bytes": 274049856,
+    "configured_voice_id": "builtin:Aaron Dreschner",
+    "corpus_version": "1",
+    "enabled": true,
+    "entries": 648,
+    "hits": 18,
+    "languages": [
+      "en",
+      "hi",
+      "hinglish"
+    ],
+    "last_error": null,
+    "last_evicted_entries": 0,
+    "last_evicted_voice": null,
+    "loaded_at": 1798208021.896644,
+    "misses": 0,
+    "missing_voices": [],
+    "preload_ms": 2189.4,
+    "voice_load_failures": 0,
+    "voice_switches": 0
+  }
+}

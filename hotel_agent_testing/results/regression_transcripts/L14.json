@@ -1,0 +1,197 @@
+{
+  "scenario_id": "L14",
+  "name": "Hinglish correction guest count",
+  "category": "multilingual",
+  "persona": "Sonali, Hinglish caller",
+  "description": "Hinglish correction should update guests without inventing a room type.",
+  "tags": [
+    "hinglish",
+    "correction"
+  ],
+  "status": "passed",
+  "duration_ms": 188.6,
+  "greeting": {
+    "response_text": "Hello, the hotel mein aapka swagat hai. Main aapki kya help kar sakta hoon?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "hinglish",
+    "speech": {
+      "cache_key": "ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d",
+          "pcm_url": "/speech/ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d.pcm",
+          "prebuilt": true,
+          "text": "Hello, the hotel mein aapka swagat hai. Main aapki kya help kar sakta hoon?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "hinglish",
+      "stream_url": "/stream",
+      "text": "Hello, the hotel mein aapka swagat hai. Main aapki kya help kar sakta hoon?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "6b63e392"
+  },
+  "transcript": [
+    {
+      "user_text": "Mujhe room book karna hai",
+      "language": "hinglish",
+      "http_status": 200,
+      "latency_ms": 22.8,
+      "response_text": "Zaroor, booking mein help karta hoon. Pehle stay ki details lete hain. Please yeh details batayein: check-in date, check-out date, guests ki sankhya. Hamare paas paanch room types hain: Standard, do guests ke liye comfortable; Deluxe, bada room; Premium, extra space ke saath; Suite, separate living area ke saath; aur Family, family ke liye spacious. Aap kaunsa room type choose karenge?",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {},
+      "missing_slots": [
+        "check_in_date",
+        "check_out_date",
+        "guest_count",
+        "room_type"
+      ],
+      "normalized_slots": {},
+      "state": {
+        "current_intent": "new_booking",
+        "language": "hinglish",
+        "normalized_slots": {},
+        "pending_intent": "new_booking",
+        "pending_slots": [
+          "check_in_date",
+          "check_out_date",
+          "guest_count",
+          "room_type"
+        ],
+        "room_options_offered": true,
+        "slots": {},
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "0a7e7202f4130a06f0e315174eee3ff89d2223240c6b7f3f92d24cb449498331",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "3c953652959366f483467e8ba4eb32941f8789ea540ff61db98704e886c5d939",
+            "pcm_url": "/speech/3c953652959366f483467e8ba4eb32941f8789ea540ff61db98704e886c5d939.pcm",
+            "prebuilt": true,
+            "text": "Zaroor, booking mein help karta hoon. Pehle stay ki details lete hain."
+          },
+          {
+            "cache_key": "9772a45768913501dcd336fd6451a3f5f6d6b2e27538c119080f9753839a2818",
+            "pcm_url": "/speech/9772a45768913501dcd336fd6451a3f5f6d6b2e27538c119080f9753839a2818.pcm",
+            "prebuilt": true,
+            "text": "Please yeh details batayein: check-in date, check-out date, guests ki sankhya."
+          },
+          {
+            "cache_key": "a13e5ac8063a03dda9db0b804e54bb4c65bb49f9dd01f5e48cd318830ce6921b",
+            "pcm_url": "/speech/a13e5ac8063a03dda9db0b804e54bb4c65bb49f9dd01f5e48cd318830ce6921b.pcm",
+            "prebuilt": true,
+            "text": "Hamare paas paanch room types hain: Standard, do guests ke liye comfortable; Deluxe, bada room; Premium, extra space ke saath; Suite, separate living area ke saath; aur Family, family ke liye spacious. Aap kaunsa room type choose karenge?"
+          }
+        ],
+        "segments_prebuilt": true,
+        "source_language": "hinglish",
+        "stream_url": "/stream",
+        "text": "Zaroor, booking mein help karta hoon. Pehle stay ki details lete hain. Please yeh details batayein: check-in date, check-out date, guests ki sankhya. Hamare paas paanch room types hain: Standard, do guests ke liye comfortable; Deluxe, bada room; Premium, extra space ke saath; Suite, separate living area ke saath; aur Family, family ke liye spacious. Aap kaunsa room type choose karenge?",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "collect_booking_details",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "4030872b",
+      "error": null
+    },
+    {
+      "user_text": "Actually 3 guests",
+      "language": "hinglish",
+      "http_status": 200,
+      "latency_ms": 146.9,
+      "response_text": "Maine yeh details note kar li hain. 3 guests. Please yeh details batayein: check-in date, check-out date. Hamare paas paanch room types hain: Standard, do guests ke liye comfortable; Deluxe, bada room; Premium, extra space ke saath; Suite, separate living area ke saath; aur Family, family ke liye spacious. Aap kaunsa room type choose karenge?",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "guest_count": 3
+      },
+      "missing_slots": [
+        "check_in_date",
+        "check_out_date",
+        "room_type"
+      ],
+      "normalized_slots": {
+        "guest_count": 3
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "hinglish",
+        "normalized_slots": {
+          "guest_count": 3
+        },
+        "pending_intent": "new_booking",
+        "pending_slots": [
+          "check_in_date",
+          "check_out_date",
+          "room_type"
+        ],
+        "room_options_offered": true,
+        "slots": {
+          "guest_count": 3
+        },
+        "tasks": [],
+        "turn_number": 3
+      },
+      "speech": {
+        "cache_key": "654455f5d30e90872edf06cffd78c96f22d3c0b8f9f00d6056cb6f8045101f47",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "e2852d9513349a54701d3e0b571f3c9292283c1500a19c7c9895ff0e5393ce9d",
+            "pcm_url": "/speech/e2852d9513349a54701d3e0b571f3c9292283c1500a19c7c9895ff0e5393ce9d.pcm",
+            "prebuilt": true,
+            "text": "Maine yeh details note kar li hain."
+          },
+          {
+            "cache_key": "c52ee3b1c7a5732850e7e073df9ff4d849f1f810cf76581327b8f9173fbe1c85",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "3 guests."
+          },
+          {
+            "cache_key": "2cb05d6e6393ec651a44e02093b63e73e86c551e522299f8f305e4565001fcbf",
+            "pcm_url": "/speech/2cb05d6e6393ec651a44e02093b63e73e86c551e522299f8f305e4565001fcbf.pcm",
+            "prebuilt": true,
+            "text": "Please yeh details batayein: check-in date, check-out date."
+          },
+          {
+            "cache_key": "a13e5ac8063a03dda9db0b804e54bb4c65bb49f9dd01f5e48cd318830ce6921b",
+            "pcm_url": "/speech/a13e5ac8063a03dda9db0b804e54bb4c65bb49f9dd01f5e48cd318830ce6921b.pcm",
+            "prebuilt": true,
+            "text": "Hamare paas paanch room types hain: Standard, do guests ke liye comfortable; Deluxe, bada room; Premium, extra space ke saath; Suite, separate living area ke saath; aur Family, family ke liye spacious. Aap kaunsa room type choose karenge?"
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "hinglish",
+        "stream_url": "/stream",
+        "text": "Maine yeh details note kar li hain. 3 guests. Please yeh details batayein: check-in date, check-out date. Hamare paas paanch room types hain: Standard, do guests ke liye comfortable; Deluxe, bada room; Premium, extra space ke saath; Suite, separate living area ke saath; aur Family, family ke liye spacious. Aap kaunsa room type choose karenge?",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "collect_booking_details",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "fefda937",
+      "error": null
+    }
+  ],
+  "failures": []
+}

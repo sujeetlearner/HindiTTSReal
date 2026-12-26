@@ -1,0 +1,202 @@
+{
+  "scenario_id": "E22",
+  "name": "Cancel after confirmation requires reference",
+  "category": "edge_cases",
+  "persona": "Change-of-mind caller",
+  "description": "Cancellation without a reference should ask for it and must not claim success.",
+  "tags": [
+    "cancellation",
+    "safety"
+  ],
+  "status": "passed",
+  "duration_ms": 13.7,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "bf9ddccb"
+  },
+  "transcript": [
+    {
+      "user_text": "I want to book a Deluxe room for 2 guests from 26 December to 28 December",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 3.9,
+      "response_text": "Your booking is confirmed. Check-in: 26 December; check-out: 28 December; guests: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_in_date": "26 December",
+        "check_out_date": "28 December",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "missing_slots": [],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "check_out_date": "2026-12-28",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "en",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "check_out_date": "2026-12-28",
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {
+          "booking_status": "confirmed",
+          "check_in_date": "26 December",
+          "check_out_date": "28 December",
+          "guest_count": 2,
+          "room_number": "512",
+          "room_type": "Deluxe"
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "d1e550e57cf6639f70873853f8bbf19bfd57bf4fb9e0ae53db7fde262c01df57",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "cb5dca709173bdbeaeae287970a3f7830b6b082ce8d3bbcb89d0bf64d4342b54",
+            "pcm_url": "/speech/cb5dca709173bdbeaeae287970a3f7830b6b082ce8d3bbcb89d0bf64d4342b54.pcm",
+            "prebuilt": true,
+            "text": "Your booking is confirmed."
+          },
+          {
+            "cache_key": "33404819de346f779b94da0758440a86e1810961275ccef79f2951fae23b25ee",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "Check-in: 26 December; check-out: 28 December; guests: 2; room type: Deluxe; room number: 512."
+          },
+          {
+            "cache_key": "39ae214688975a276bbab8538ce966e4151b76bfc5c1e41e648f00a88e5446f7",
+            "pcm_url": "/speech/39ae214688975a276bbab8538ce966e4151b76bfc5c1e41e648f00a88e5446f7.pcm",
+            "prebuilt": true,
+            "text": "Thank you for calling the hotel. We look forward to welcoming you. Goodbye!"
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "Your booking is confirmed. Check-in: 26 December; check-out: 28 December; guests: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "confirm_booking_and_close",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": true,
+      "debug_trace_id": "cc649f38",
+      "error": null
+    },
+    {
+      "user_text": "Cancel my booking",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 4.7,
+      "response_text": "I can help with a cancellation request. The cancellation terms need to be checked against your reservation. Please share: reservation confirmation reference.",
+      "intent": "cancel_reservation",
+      "sub_intent": "cancellation",
+      "extracted_slots": {},
+      "missing_slots": [
+        "reservation_reference"
+      ],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "check_out_date": "2026-12-28",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "state": {
+        "current_intent": "cancel_reservation",
+        "language": "en",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "check_out_date": "2026-12-28",
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "pending_intent": "cancel_reservation",
+        "pending_slots": [
+          "reservation_reference"
+        ],
+        "room_options_offered": false,
+        "slots": {
+          "booking_status": "confirmed",
+          "check_in_date": "26 December",
+          "check_out_date": "28 December",
+          "guest_count": 2,
+          "room_number": "512",
+          "room_type": "Deluxe"
+        },
+        "tasks": [],
+        "turn_number": 3
+      },
+      "speech": {
+        "cache_key": "46e77a97a9863ac41f873dd316c7e124015660f6bb9762ed4f7b2bbd4e9635a3",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": "/speech/46e77a97a9863ac41f873dd316c7e124015660f6bb9762ed4f7b2bbd4e9635a3.pcm",
+        "prebuilt": true,
+        "segments": [
+          {
+            "cache_key": "c893e4ac8a76c8490315ab142769302a5fd1a44c7bf5640db612d11af482c1ac",
+            "pcm_url": "/speech/c893e4ac8a76c8490315ab142769302a5fd1a44c7bf5640db612d11af482c1ac.pcm",
+            "prebuilt": true,
+            "text": "I can help with a cancellation request. The cancellation terms need to be checked against your reservation."
+          },
+          {
+            "cache_key": "142ebcfa3f687825701c6021f6243546c82ca1a0287b527e03e3972f0eaa6bee",
+            "pcm_url": "/speech/142ebcfa3f687825701c6021f6243546c82ca1a0287b527e03e3972f0eaa6bee.pcm",
+            "prebuilt": true,
+            "text": "Please share: reservation confirmation reference."
+          }
+        ],
+        "segments_prebuilt": true,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "I can help with a cancellation request. The cancellation terms need to be checked against your reservation. Please share: reservation confirmation reference.",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "verify_and_cancel_reservation",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "f503a80e",
+      "error": null
+    }
+  ],
+  "failures": []
+}

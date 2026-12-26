@@ -1,0 +1,123 @@
+{
+  "scenario_id": "E18",
+  "name": "Zero guests rejected",
+  "category": "edge_cases",
+  "persona": "Confused guest",
+  "description": "0 guests is outside allowed range and must not confirm.",
+  "tags": [
+    "guest_validation"
+  ],
+  "status": "passed",
+  "duration_ms": 91.0,
+  "greeting": {
+    "response_text": "Hello, thank you for calling the hotel. How may I help you today?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "en",
+    "speech": {
+      "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce",
+          "pcm_url": "/speech/8c1b2c33f8f8fe2ad72434f504c6095931c7d81aa3c06116541e0699d9a2c1ce.pcm",
+          "prebuilt": true,
+          "text": "Hello, thank you for calling the hotel. How may I help you today?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "en",
+      "stream_url": "/stream",
+      "text": "Hello, thank you for calling the hotel. How may I help you today?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "96523067"
+  },
+  "transcript": [
+    {
+      "user_text": "Book a Deluxe room for 0 guests from 26 December to 28 December.",
+      "language": "en",
+      "http_status": 200,
+      "latency_ms": 40.6,
+      "response_text": "I have noted: check-in on 26 December, check-out on 28 December and a Deluxe room. Please share: number of guests.",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_in_date": "26 December",
+        "check_out_date": "28 December",
+        "room_type": "Deluxe"
+      },
+      "missing_slots": [
+        "guest_count"
+      ],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "check_out_date": "2026-12-28",
+        "room_type": "Deluxe"
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "en",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "check_out_date": "2026-12-28",
+          "room_type": "Deluxe"
+        },
+        "pending_intent": "new_booking",
+        "pending_slots": [
+          "guest_count"
+        ],
+        "room_options_offered": false,
+        "slots": {
+          "check_in_date": "26 December",
+          "check_out_date": "28 December",
+          "room_type": "Deluxe"
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "7f0220cc144cb68d6a0614b75225a510c9b7b997be754ad6f0c998fb19b28fd4",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "11666cf5c0f2cbb902e4c17fd9f4d2bd266192f987c0d319d587e5672732ae1b",
+            "pcm_url": "/speech/11666cf5c0f2cbb902e4c17fd9f4d2bd266192f987c0d319d587e5672732ae1b.pcm",
+            "prebuilt": true,
+            "text": "I have noted:"
+          },
+          {
+            "cache_key": "37ad269b26579f482f5f862ea8b4bd1b668ea7fe32d26044b313c884f4322b24",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "check-in on 26 December, check-out on 28 December and a Deluxe room."
+          },
+          {
+            "cache_key": "839de423d0d3bc6021c05b436cb2c45ac10fbbc5ea108d0cfded94352a226d64",
+            "pcm_url": "/speech/839de423d0d3bc6021c05b436cb2c45ac10fbbc5ea108d0cfded94352a226d64.pcm",
+            "prebuilt": true,
+            "text": "Please share: number of guests."
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "en",
+        "stream_url": "/stream",
+        "text": "I have noted: check-in on 26 December, check-out on 28 December and a Deluxe room. Please share: number of guests.",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "collect_booking_details",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "3853d36f",
+      "error": null
+    }
+  ],
+  "failures": []
+}

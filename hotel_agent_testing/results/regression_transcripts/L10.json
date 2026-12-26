@@ -1,0 +1,126 @@
+{
+  "scenario_id": "L10",
+  "name": "Hinglish complete booking",
+  "category": "multilingual",
+  "persona": "Riya, Mumbai professional",
+  "description": "Hinglish input confirms in Hinglish but uses the English voice model.",
+  "tags": [
+    "hinglish",
+    "happy_path"
+  ],
+  "status": "passed",
+  "duration_ms": 22.9,
+  "greeting": {
+    "response_text": "Hello, the hotel mein aapka swagat hai. Main aapki kya help kar sakta hoon?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "hinglish",
+    "speech": {
+      "cache_key": "ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d",
+      "compose_url": "/speech/compose",
+      "language": "en",
+      "pcm_url": "/speech/ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d",
+          "pcm_url": "/speech/ed977095a183bbaaeeef970d0fa11f95ecb2837caf4eb72664949abf4864169d.pcm",
+          "prebuilt": true,
+          "text": "Hello, the hotel mein aapka swagat hai. Main aapki kya help kar sakta hoon?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "hinglish",
+      "stream_url": "/stream",
+      "text": "Hello, the hotel mein aapka swagat hai. Main aapki kya help kar sakta hoon?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "27288439"
+  },
+  "transcript": [
+    {
+      "user_text": "Mujhe 26 December se 28 December tak 2 guests ke liye Deluxe room book karna hai",
+      "language": "hinglish",
+      "http_status": 200,
+      "latency_ms": 9.6,
+      "response_text": "Aapki booking confirm ho gayi hai. Check-in: 26 December; check-out: 28 December; guests: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_in_date": "26 December",
+        "check_out_date": "28 December",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "missing_slots": [],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "check_out_date": "2026-12-28",
+        "guest_count": 2,
+        "room_type": "Deluxe"
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "hinglish",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "check_out_date": "2026-12-28",
+          "guest_count": 2,
+          "room_type": "Deluxe"
+        },
+        "pending_intent": null,
+        "pending_slots": [],
+        "room_options_offered": false,
+        "slots": {
+          "booking_status": "confirmed",
+          "check_in_date": "26 December",
+          "check_out_date": "28 December",
+          "guest_count": 2,
+          "room_number": "512",
+          "room_type": "Deluxe"
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "0e8c60408357488e8cea85e70e97022396701f84dbde4f10a114cfc540c61dc6",
+        "compose_url": "/speech/compose",
+        "language": "en",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "4c3ab05befdc148f5c408f9564187a865260a81d756592f35916c3d197e7a7ff",
+            "pcm_url": "/speech/4c3ab05befdc148f5c408f9564187a865260a81d756592f35916c3d197e7a7ff.pcm",
+            "prebuilt": true,
+            "text": "Aapki booking confirm ho gayi hai."
+          },
+          {
+            "cache_key": "33404819de346f779b94da0758440a86e1810961275ccef79f2951fae23b25ee",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "Check-in: 26 December; check-out: 28 December; guests: 2; room type: Deluxe; room number: 512."
+          },
+          {
+            "cache_key": "39ae214688975a276bbab8538ce966e4151b76bfc5c1e41e648f00a88e5446f7",
+            "pcm_url": "/speech/39ae214688975a276bbab8538ce966e4151b76bfc5c1e41e648f00a88e5446f7.pcm",
+            "prebuilt": true,
+            "text": "Thank you for calling the hotel. We look forward to welcoming you. Goodbye!"
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "hinglish",
+        "stream_url": "/stream",
+        "text": "Aapki booking confirm ho gayi hai. Check-in: 26 December; check-out: 28 December; guests: 2; room type: Deluxe; room number: 512. Thank you for calling the hotel. We look forward to welcoming you. Goodbye!",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "confirm_booking_and_close",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": true,
+      "debug_trace_id": "2dd4d114",
+      "error": null
+    }
+  ],
+  "failures": []
+}

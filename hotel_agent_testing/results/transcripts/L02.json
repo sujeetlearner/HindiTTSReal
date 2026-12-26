@@ -1,0 +1,131 @@
+{
+  "scenario_id": "L02",
+  "name": "Pure Hindi booking with Devanagari Family",
+  "category": "multilingual",
+  "persona": "हिंदी परिवार, Jaipur",
+  "description": "फैमिली should resolve to Family and support four guests.",
+  "tags": [
+    "hindi",
+    "room_type"
+  ],
+  "status": "failed",
+  "duration_ms": 41.0,
+  "greeting": {
+    "response_text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+    "intent": "greeting",
+    "sub_intent": "opening",
+    "language": "hi",
+    "speech": {
+      "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+      "compose_url": "/speech/compose",
+      "language": "hi",
+      "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+      "prebuilt": true,
+      "segments": [
+        {
+          "cache_key": "5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e",
+          "pcm_url": "/speech/5b8abd0d9dd9ec2a6de064d853a741933e341b9139ddcfeffc1a475a43c3823e.pcm",
+          "prebuilt": true,
+          "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?"
+        }
+      ],
+      "segments_prebuilt": true,
+      "source_language": "hi",
+      "stream_url": "/stream",
+      "text": "नमस्ते, the hotel में आपका स्वागत है। मैं आपकी क्या मदद कर सकता हूँ?",
+      "voice_id": "builtin:Aaron Dreschner"
+    },
+    "debug_trace_id": "93893a21"
+  },
+  "transcript": [
+    {
+      "user_text": "मुझे 26 December से 28 December तक 4 मेहमान के लिए फैमिली कमरा बुक करना है",
+      "language": "hi",
+      "http_status": 200,
+      "latency_ms": 18.4,
+      "response_text": "मैंने यह जानकारी नोट कर ली है। चेक-इन 26 December, चेक-आउट 28 December और 4 मेहमान। हमारे पाँच प्रकार के कमरे हैं: स्टैंडर्ड, दो मेहमानों के लिए आरामदायक; डीलक्स, बड़ा कमरा; प्रीमियम, अतिरिक्त जगह के साथ; सुइट, अलग बैठक क्षेत्र के साथ; और फैमिली, परिवार के लिए विशाल। आप कौन-सा कमरा चुनना चाहेंगे?",
+      "intent": "new_booking",
+      "sub_intent": "room_booking",
+      "extracted_slots": {
+        "check_in_date": "26 December",
+        "check_out_date": "28 December",
+        "guest_count": 4
+      },
+      "missing_slots": [
+        "room_type"
+      ],
+      "normalized_slots": {
+        "check_in_date": "2026-12-26",
+        "check_out_date": "2026-12-28",
+        "guest_count": 4
+      },
+      "state": {
+        "current_intent": "new_booking",
+        "language": "hi",
+        "normalized_slots": {
+          "check_in_date": "2026-12-26",
+          "check_out_date": "2026-12-28",
+          "guest_count": 4
+        },
+        "pending_intent": "new_booking",
+        "pending_slots": [
+          "room_type"
+        ],
+        "room_options_offered": true,
+        "slots": {
+          "check_in_date": "26 December",
+          "check_out_date": "28 December",
+          "guest_count": 4
+        },
+        "tasks": [],
+        "turn_number": 2
+      },
+      "speech": {
+        "cache_key": "8e7bb49ae0c99a86d0fa64071ae40ff51144fc79462334a05e2dd32240cc150a",
+        "compose_url": "/speech/compose",
+        "language": "hi",
+        "pcm_url": null,
+        "prebuilt": false,
+        "segments": [
+          {
+            "cache_key": "fb1faa1696e83a7c69830e91c8458bbe633d8126d66c75671d5a6201b736058e",
+            "pcm_url": "/speech/fb1faa1696e83a7c69830e91c8458bbe633d8126d66c75671d5a6201b736058e.pcm",
+            "prebuilt": true,
+            "text": "मैंने यह जानकारी नोट कर ली है।"
+          },
+          {
+            "cache_key": "07fb99e12720f6d43c9cf718e8ce407759ab1bb99f664e74f47577b2465f418f",
+            "pcm_url": null,
+            "prebuilt": false,
+            "text": "चेक-इन 26 December, चेक-आउट 28 December और 4 मेहमान।"
+          },
+          {
+            "cache_key": "ceb9826f1010ebe975ace864cac8f5c9a64808246bf31433b9b272bea6137900",
+            "pcm_url": "/speech/ceb9826f1010ebe975ace864cac8f5c9a64808246bf31433b9b272bea6137900.pcm",
+            "prebuilt": true,
+            "text": "हमारे पाँच प्रकार के कमरे हैं: स्टैंडर्ड, दो मेहमानों के लिए आरामदायक; डीलक्स, बड़ा कमरा; प्रीमियम, अतिरिक्त जगह के साथ; सुइट, अलग बैठक क्षेत्र के साथ; और फैमिली, परिवार के लिए विशाल। आप कौन-सा कमरा चुनना चाहेंगे?"
+          }
+        ],
+        "segments_prebuilt": false,
+        "source_language": "hi",
+        "stream_url": "/stream",
+        "text": "मैंने यह जानकारी नोट कर ली है। चेक-इन 26 December, चेक-आउट 28 December और 4 मेहमान। हमारे पाँच प्रकार के कमरे हैं: स्टैंडर्ड, दो मेहमानों के लिए आरामदायक; डीलक्स, बड़ा कमरा; प्रीमियम, अतिरिक्त जगह के साथ; सुइट, अलग बैठक क्षेत्र के साथ; और फैमिली, परिवार के लिए विशाल। आप कौन-सा कमरा चुनना चाहेंगे?",
+        "voice_id": "builtin:Aaron Dreschner"
+      },
+      "next_action": "collect_booking_details",
+      "requires_backend": true,
+      "requires_human": false,
+      "should_hangup": false,
+      "debug_trace_id": "2974a413",
+      "error": null
+    }
+  ],
+  "failures": [
+    "turn[1] missing_slots: expected=[] actual=['room_type']",
+    "turn[1] slots.booking_status: expected='confirmed' actual=None",
+    "turn[1] slots.room_type: expected='Family' actual=None",
+    "turn[1] slots.room_number: expected='512' actual=None",
+    "turn[1] normalized.room_type: expected='Family' actual=None",
+    "turn[1] reply_contains.बुकिंग: expected='बुकिंग' actual='मैंने यह जानकारी नोट कर ली है। चेक-इन 26 December, चेक-आउट 28 December और 4 मेहमान। हमारे पाँच प्रकार के कमरे हैं: स्टैंडर्ड, दो मेहमानों के लिए आरामदायक; डीलक्स, बड़ा कमरा; प्रीमियम, अतिरिक्त जगह के साथ; सुइट, अलग बैठक क्षेत्र के साथ; और फैमिली, परिवार के लिए विशाल। आप कौन-सा कमरा चुनना चाहेंगे?'"
+  ]
+}
